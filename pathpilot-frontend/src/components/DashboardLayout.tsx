@@ -1,4 +1,5 @@
 import { ChangeTargetRoleModal } from './ChangeTargetRoleModal';
+import { Background3D } from './Background3D';
 import React, { useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation, NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -75,7 +76,10 @@ export const DashboardLayout: React.FC = () => {
         read: false,
         type: detail.type || 'info',
       };
-      setNotifications((prev) => [newNotif, ...prev].slice(0, 15));
+      setNotifications((prev) => {
+        const filtered = prev.filter((n) => n.title !== detail.title);
+        return [newNotif, ...filtered].slice(0, 15);
+      });
       setLastSyncedText('just now');
     };
     window.addEventListener('vertexpath:notify', handleNotify);
@@ -231,7 +235,9 @@ export const DashboardLayout: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen text-[#0F172A] flex overflow-hidden bg-[#F8F9FA]">
+    <div className="relative min-h-screen text-[#0F172A] flex overflow-hidden">
+      <Background3D variant="app" />
+
       {/* Navigation Sidebar */}
       <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
 
@@ -248,9 +254,9 @@ export const DashboardLayout: React.FC = () => {
       />
 
       {/* Main Page Area */}
-      <div className="flex-1 flex flex-col lg:pl-64 min-w-0 bg-[#F8F9FA]">
-        {/* Top Navigation Bar (Medesk Clean White Style) */}
-        <header className="h-14 flex items-center justify-between px-6 border-b border-[#E5E7EB] bg-[#FFFFFF] sticky top-0 z-30">
+      <div className="relative z-10 flex-1 flex flex-col lg:pl-64 min-w-0 bg-transparent">
+        {/* Top Navigation Bar */}
+        <header className="h-14 flex items-center justify-between px-6 border-b border-[#E2E8F0]/80 bg-white/80 backdrop-blur-xl sticky top-0 z-30">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}

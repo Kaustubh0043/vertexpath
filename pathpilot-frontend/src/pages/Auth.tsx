@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { LegalModal } from '../components/LegalModal';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { NeonLogo } from '../components/NeonLogo';
+import { Background3D } from '../components/Background3D';
+import { DateOfBirthPicker } from '../components/DateOfBirthPicker';
 import { useAuth } from '../context/AuthContext';
-import { Compass, AlertCircle, RefreshCw, KeyRound, ArrowLeft, CheckCircle } from 'lucide-react';
+import { Compass, AlertCircle, RefreshCw, KeyRound, ArrowLeft, CheckCircle, Eye, EyeOff } from 'lucide-react';
 
 export const Auth: React.FC = () => {
   const navigate = useNavigate();
@@ -18,8 +20,10 @@ export const Auth: React.FC = () => {
   // Form fields
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [parentalConsent, setParentalConsent] = useState(false);
@@ -217,7 +221,9 @@ export const Auth: React.FC = () => {
   };
 
   return (
-    <div className="auth-shell min-h-screen text-[var(--text-primary)] bg-[var(--bg-primary)]">
+    <div className="auth-shell relative isolate min-h-screen bg-transparent text-[var(--text-primary)]">
+      <Background3D variant="app" />
+
       <aside className="auth-story" aria-label="About VertexPath">
         <button onClick={() => navigate('/')} className="auth-brand" aria-label="VertexPath home">
           <NeonLogo className="w-9 h-9" />
@@ -308,7 +314,7 @@ export const Auth: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || code.length !== 6}
-                className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
               >
                 {loading ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -380,7 +386,7 @@ export const Auth: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
               >
                 {loading ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -414,7 +420,7 @@ export const Auth: React.FC = () => {
               <button
                 onClick={() => { setIsLogin(true); setError(null); setSuccessMsg(null); }}
                 className={`flex-1 pb-3 text-xs font-semibold border-b-2 cursor-pointer transition-all ${
-                  isLogin ? 'border-[var(--brand-primary)] text-[var(--text-primary)]' : 'border-transparent text-[var(--text-muted)] hover:text-slate-200'
+                  isLogin ? 'border-[var(--brand-primary)] text-[var(--text-primary)]' : 'border-transparent text-[var(--text-muted)] hover:text-[var(--brand-primary)]'
                 }`}
               >
                 Sign In
@@ -422,7 +428,7 @@ export const Auth: React.FC = () => {
               <button
                 onClick={() => { setIsLogin(false); setError(null); setSuccessMsg(null); }}
                 className={`flex-1 pb-3 text-xs font-semibold border-b-2 cursor-pointer transition-all ${
-                  !isLogin ? 'border-[var(--brand-primary)] text-[var(--text-primary)]' : 'border-transparent text-[var(--text-muted)] hover:text-slate-200'
+                  !isLogin ? 'border-[var(--brand-primary)] text-[var(--text-primary)]' : 'border-transparent text-[var(--text-muted)] hover:text-[var(--brand-primary)]'
                 }`}
               >
                 Create Account
@@ -499,28 +505,50 @@ export const Auth: React.FC = () => {
                     </button>
                   )}
                 </div>
-                <input
-                  type="password"
-                  required
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full text-xs"
-                />
+                <div className="auth-password-field relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full pr-12 text-xs"
+                  />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-blue-50 hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
               </div>
 
               {!isLogin && (
                 /* CONFIRM PASSWORD (Signup only) */
                 <div className="space-y-2">
                   <label className="text-xs font-medium text-[var(--text-secondary)]">Confirm Password</label>
-                  <input
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full text-xs"
-                  />
+                  <div className="auth-password-field relative">
+                    <input
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      required
+                      placeholder="••••••••"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      className="w-full pr-12 text-xs"
+                    />
+                    <button
+                      type="button"
+                      aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                      aria-pressed={showConfirmPassword}
+                      onClick={() => setShowConfirmPassword((visible) => !visible)}
+                      className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-blue-50 hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
+                    >
+                      {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                   {confirmPassword && password !== confirmPassword && (
                     <div className="flex items-center gap-1.5 text-xs text-[#FF6577] mt-1 font-bold">
                       <AlertCircle className="w-4 h-4" />
@@ -547,14 +575,7 @@ export const Auth: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <input
-                    type="date"
-                    required
-                    max={new Date().toISOString().split('T')[0]}
-                    value={dateOfBirth}
-                    onChange={(e) => setDateOfBirth(e.target.value)}
-                    className="w-full text-xs"
-                  />
+                  <DateOfBirthPicker id="date-of-birth" value={dateOfBirth} onChange={setDateOfBirth} />
 
                   {/* Under 13 COPPA Restriction */}
                   {userAge !== null && userAge < 13 && (
@@ -623,7 +644,7 @@ export const Auth: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || (!isLogin && (password !== confirmPassword || (userAge !== null && userAge < 13) || (userAge !== null && userAge < 18 && !parentalConsent)))}
-                className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />

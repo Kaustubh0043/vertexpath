@@ -116,7 +116,7 @@ export const JdMatch: React.FC = () => {
           <button
             type="submit"
             disabled={matchJdMutation.isPending || !selectedResumeId || !jdText.trim()}
-            className="flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded transition-all cursor-pointer"
+            className="flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded transition-all cursor-pointer"
           >
             {matchJdMutation.isPending ? (
               <Loader2 className="w-4 h-4 animate-spin" />

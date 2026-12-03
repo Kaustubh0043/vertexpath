@@ -185,7 +185,7 @@ export const Roadmaps: React.FC = () => {
       <div className="bg-[#15161C] border border-[#25262D] p-4 rounded-lg flex flex-col h-full md:col-span-1 space-y-4">
         <button
           onClick={() => { setIsCreating(true); setActiveRoadmapId(null); }}
-          className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>New Path</span>
@@ -272,7 +272,7 @@ export const Roadmaps: React.FC = () => {
                 <button
                   type="submit"
                   disabled={generateRoadmapMutation.isPending || !topicInput.trim()}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
                 >
                   <span>Generate roadmap →</span>
                 </button>

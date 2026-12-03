@@ -15,6 +15,7 @@ import {
   Mail,
   ArrowRight
 } from 'lucide-react';
+import { Background3D } from '../components/Background3D';
 
 export const PublicPortfolio: React.FC = () => {
   const { username } = useParams<{ username: string }>();
@@ -31,10 +32,11 @@ export const PublicPortfolio: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#111318] text-[#F4F4F5] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+    <div className="relative isolate min-h-screen bg-transparent text-[#F4F4F5] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+      <Background3D variant="app" />
       
       {/* Top Brand Navbar */}
-      <div className="max-w-4xl mx-auto flex items-center justify-between pb-8 border-b border-[#25262D]">
+      <div className="relative z-10 max-w-4xl mx-auto flex items-center justify-between pb-8 border-b border-[#25262D]">
         <Link to="/" className="flex items-center gap-2.5">
           <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-[var(--brand-primary)] to-[var(--brand-hover)] flex items-center justify-center shadow-[0_0_15px_rgba(194,248,79,0.24)]">
             <Sparkles className="w-4 h-4 text-[#111318]" />
@@ -54,7 +56,7 @@ export const PublicPortfolio: React.FC = () => {
         </button>
       </div>
 
-      <div className="max-w-4xl mx-auto pt-10 space-y-10">
+      <div className="relative z-10 max-w-4xl mx-auto pt-10 space-y-10">
         
         {/* Profile Hero Card */}
         <div className="relative overflow-hidden rounded-3xl bg-[#15161C] border border-[#25262D]/80 p-8 sm:p-10 shadow-2xl">
@@ -182,7 +184,7 @@ export const PublicPortfolio: React.FC = () => {
 
           <Link
             to="/auth"
-            className="px-6 py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded-xl transition-all shadow-lg shadow-[var(--brand-primary)]/20 flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-[var(--brand-primary)]/20 flex items-center gap-2 cursor-pointer"
           >
             <span>Create Your Verified Profile</span>
             <ArrowRight className="w-4 h-4" />

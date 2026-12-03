@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ath-ilot ",
+  "name": "vertexpath-app",
   "compatibility_date": "2026-11-23",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "pathpilot-frontend"
+    "directory": "pathpilot-frontend/dist"
   }
 }

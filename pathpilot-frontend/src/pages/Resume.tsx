@@ -299,7 +299,7 @@ export const Resume: React.FC = () => {
                   <button
                     type="submit"
                     disabled={uploading}
-                    className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
                   >
                     {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Upload & Evaluate</span>}
                   </button>
@@ -534,7 +534,7 @@ export const Resume: React.FC = () => {
                 <button
                   type="submit"
                   disabled={optimizeBulletMutation.isPending || !bulletInput.trim()}
-                  className="w-full py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+                  className="w-full py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
                 >
                   {optimizeBulletMutation.isPending ? (
                     <div className="flex items-center gap-2">
@@ -681,7 +681,7 @@ export const Resume: React.FC = () => {
                   <button
                     type="submit"
                     disabled={ragUploading}
-                    className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
                   >
                     {ragUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Index Document</span>}
                   </button>
@@ -789,7 +789,7 @@ export const Resume: React.FC = () => {
               <button
                 type="submit"
                 disabled={!ragQuery.trim() || ragQueryMutation.isPending || ragDocs.length === 0}
-                className="px-4 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded text-xs font-bold transition-all cursor-pointer flex items-center justify-center shadow-sm"
+                className="px-4 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer flex items-center justify-center shadow-sm"
               >
                 <span>Send</span>
               </button>

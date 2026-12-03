@@ -158,7 +158,7 @@ export const CodingChallenge: React.FC = () => {
           <button
             type="submit"
             disabled={challengeMutation.isPending}
-            className="px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+            className="px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
           >
             <Sparkles className="w-4 h-4" />
             <span>Generate Problem →</span>

@@ -2,6 +2,7 @@ import { ChangeTargetRoleModal } from '../components/ChangeTargetRoleModal';
 import { Pencil, Calendar } from 'lucide-react';
 import { UserAvatar } from '../components/UserAvatar';
 import { AvatarPickerModal } from '../components/AvatarPickerModal';
+import { Card3DTilt } from '../components/Card3DTilt';
 import React, { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../services/api';
@@ -99,17 +100,19 @@ export const Dashboard: React.FC = () => {
     mutationFn: async () => {
       return api.post('/api/dashboard/streak');
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
       queryClient.invalidateQueries({ queryKey: ['dashboardStats'] });
-      window.dispatchEvent(
-        new CustomEvent('vertexpath:notify', {
-          detail: {
-            title: 'Daily Log Synced',
-            message: 'Your study streak and activity log have been updated.',
-            type: 'streak',
-          },
-        })
-      );
+      if (!res.data?.alreadySyncedToday) {
+        window.dispatchEvent(
+          new CustomEvent('vertexpath:notify', {
+            detail: {
+              title: 'Daily Log Synced',
+              message: `Streak updated to ${res.data?.streakCount || 1} day${res.data?.streakCount === 1 ? '' : 's'}.`,
+              type: 'streak',
+            },
+          })
+        );
+      }
     },
   });
 
@@ -313,12 +316,17 @@ export const Dashboard: React.FC = () => {
           </button>
 
           <button
-            onClick={() => incrementStreakMutation.mutate()}
-            className="btn-primary text-xs py-2 px-3.5 flex items-center gap-2"
-            title="Log today's activity and maintain streak"
+            onClick={() => !stats?.syncedToday && incrementStreakMutation.mutate()}
+            disabled={stats?.syncedToday || incrementStreakMutation.isPending}
+            className={
+              stats?.syncedToday
+                ? 'inline-flex items-center gap-2 text-xs py-2 px-3.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-semibold cursor-default'
+                : 'btn-primary text-xs py-2 px-3.5 flex items-center gap-2'
+            }
+            title={stats?.syncedToday ? "Today's activity is already synced" : "Log today's activity and maintain streak"}
           >
-            <Flame className="w-3.5 h-3.5 text-[#F59E0B]" />
-            <span>Sync Daily Log</span>
+            <Flame className={`w-3.5 h-3.5 ${stats?.syncedToday ? 'text-[#2563EB]' : 'text-[#FDE047]'}`} />
+            <span>{stats?.syncedToday ? 'Synced Today ✓' : 'Sync Daily Log'}</span>
           </button>
         </div>
       </div>
@@ -388,7 +396,8 @@ export const Dashboard: React.FC = () => {
         <div className="lg:col-span-7 space-y-6">
           
           {/* Daily 5-Minute Technical Drill (Section 14) */}
-          <div id="daily-drill" data-tour="tour-daily-drill" className="card-3d p-6 space-y-4">
+          <Card3DTilt maxTilt={3} className="card-3d p-6 space-y-4">
+          <div id="daily-drill" data-tour="tour-daily-drill" className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="p-1 rounded bg-[var(--surface)] border border-[var(--border)]">
@@ -446,6 +455,7 @@ export const Dashboard: React.FC = () => {
               </div>
             )}
           </div>
+          </Card3DTilt>
 
           {/* Next Recommended Step Card (Section 44) */}
           <div className="card-3d p-6 space-y-3">
@@ -610,23 +620,23 @@ export const Dashboard: React.FC = () => {
               </button>
             </div>
 
-            {/* Badge Preview */}
-            <div className="p-5 bg-[var(--card)] border border-[var(--border)] rounded-lg text-center space-y-2.5">
-              <div className="w-10 h-10 rounded-full bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/30 flex items-center justify-center mx-auto text-[var(--brand-hover)]">
-                <Award className="w-5 h-5" />
+            {/* 3D Tilt Verified Badge Preview */}
+            <Card3DTilt maxTilt={10} className="p-6 bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#EFF6FF] border border-[#BFDBFE] rounded-xl text-center space-y-3 shadow-lg">
+              <div className="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center mx-auto shadow-md shadow-blue-500/25">
+                <Award className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                <h4 className="text-base font-extrabold text-[#0F172A]">
                   {careerGoal} Ready
                 </h4>
-                <p className="text-[11px] text-[var(--text-muted)] font-mono mt-0.5">
+                <p className="text-xs text-[#64748B] font-mono mt-1">
                   {stats?.fullName || 'Verified Developer'} • {pathProgress}% Track Complete
                 </p>
               </div>
-              <div className="text-[10px] text-[#34D399] font-mono font-medium">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[11px] text-[#2563EB] font-semibold">
                 ✓ VertexPath Neural Certified
               </div>
-            </div>
+            </Card3DTilt>
 
             {/* Actions */}
             <div className="space-y-2.5">

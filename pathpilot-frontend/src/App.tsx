@@ -1,23 +1,34 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import { DashboardLayout } from './components/DashboardLayout';
-import { Auth } from './pages/Auth';
-import { Landing } from './pages/Landing';
-import { Dashboard } from './pages/Dashboard';
-import { Chat } from './pages/Chat';
-import { Resume } from './pages/Resume';
-import { JdMatch } from './pages/JdMatch';
-import { Roadmaps } from './pages/Roadmaps';
-import { Projects } from './pages/Projects';
-import { Interviews } from './pages/Interviews';
-import { Onboarding } from './pages/Onboarding';
-import { Profile } from './pages/Profile';
-import { Outreach } from './pages/Outreach';
-import { CodingChallenge } from './pages/CodingChallenge';
-import { Compensation } from './pages/Compensation';
-import { PublicPortfolio } from './pages/PublicPortfolio';
+
+const DashboardLayout = React.lazy(() => import('./components/DashboardLayout').then(({ DashboardLayout }) => ({ default: DashboardLayout })));
+const Auth = React.lazy(() => import('./pages/Auth').then(({ Auth }) => ({ default: Auth })));
+const Landing = React.lazy(() => import('./pages/Landing').then(({ Landing }) => ({ default: Landing })));
+const Dashboard = React.lazy(() => import('./pages/Dashboard').then(({ Dashboard }) => ({ default: Dashboard })));
+const Chat = React.lazy(() => import('./pages/Chat').then(({ Chat }) => ({ default: Chat })));
+const Resume = React.lazy(() => import('./pages/Resume').then(({ Resume }) => ({ default: Resume })));
+const JdMatch = React.lazy(() => import('./pages/JdMatch').then(({ JdMatch }) => ({ default: JdMatch })));
+const Roadmaps = React.lazy(() => import('./pages/Roadmaps').then(({ Roadmaps }) => ({ default: Roadmaps })));
+const Projects = React.lazy(() => import('./pages/Projects').then(({ Projects }) => ({ default: Projects })));
+const Interviews = React.lazy(() => import('./pages/Interviews').then(({ Interviews }) => ({ default: Interviews })));
+const Onboarding = React.lazy(() => import('./pages/Onboarding').then(({ Onboarding }) => ({ default: Onboarding })));
+const Profile = React.lazy(() => import('./pages/Profile').then(({ Profile }) => ({ default: Profile })));
+const Outreach = React.lazy(() => import('./pages/Outreach').then(({ Outreach }) => ({ default: Outreach })));
+const CodingChallenge = React.lazy(() => import('./pages/CodingChallenge').then(({ CodingChallenge }) => ({ default: CodingChallenge })));
+const Compensation = React.lazy(() => import('./pages/Compensation').then(({ Compensation }) => ({ default: Compensation })));
+const PublicPortfolio = React.lazy(() => import('./pages/PublicPortfolio').then(({ PublicPortfolio }) => ({ default: PublicPortfolio })));
+
+const RouteLoader: React.FC = () => (
+  <div
+    className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center"
+    role="status"
+    aria-label="Loading page"
+  >
+    <div className="w-10 h-10 border-4 border-[var(--brand-primary)]/20 border-t-[var(--brand-primary)] rounded-full animate-spin" />
+  </div>
+);
 
 // Global Error Boundary
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean; error: Error | null }> {
@@ -50,7 +61,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { has
               this.setState({ hasError: false, error: null });
               window.location.href = '/dashboard';
             }}
-            className="px-4 py-2 bg-[var(--brand-primary)] text-black text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
+            className="px-4 py-2 bg-[var(--brand-primary)] text-white text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
           >
             Reload Dashboard
           </button>
@@ -66,11 +77,7 @@ const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   const { user, loading } = useAuth();
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-[var(--brand-primary)]/20 border-t-[var(--brand-primary)] rounded-full animate-spin" />
-      </div>
-    );
+    return <RouteLoader />;
   }
 
   if (!user) {
@@ -89,11 +96,7 @@ const OnboardingRoute: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const { user, loading } = useAuth();
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-[var(--brand-primary)]/20 border-t-[var(--brand-primary)] rounded-full animate-spin" />
-      </div>
-    );
+    return <RouteLoader />;
   }
 
   if (!user) {
@@ -113,53 +116,55 @@ function App() {
       <ThemeProvider>
         <AuthProvider>
           <ErrorBoundary>
-            <Routes>
-              {/* Public Home Landing Page */}
-              <Route path="/" element={<Landing />} />
+            <Suspense fallback={<RouteLoader />}>
+              <Routes>
+                {/* Public Home Landing Page */}
+                <Route path="/" element={<Landing />} />
 
-              {/* Public Auth Routes */}
-              <Route path="/auth" element={<Auth />} />
+                {/* Public Auth Routes */}
+                <Route path="/auth" element={<Auth />} />
 
-              {/* Public Developer Profile Portfolio */}
-              <Route path="/p/:username" element={<PublicPortfolio />} />
-              <Route path="/portfolio/:username" element={<PublicPortfolio />} />
+                {/* Public Developer Profile Portfolio */}
+                <Route path="/p/:username" element={<PublicPortfolio />} />
+                <Route path="/portfolio/:username" element={<PublicPortfolio />} />
 
-              {/* Onboarding Flow Page */}
-              <Route 
-                path="/onboarding" 
-                element={
-                  <OnboardingRoute>
-                    <Onboarding />
-                  </OnboardingRoute>
-                } 
-              />
+                {/* Onboarding Flow Page */}
+                <Route
+                  path="/onboarding"
+                  element={
+                    <OnboardingRoute>
+                      <Onboarding />
+                    </OnboardingRoute>
+                  }
+                />
 
-              {/* Secure Dashboard Shell */}
-              <Route 
-                path="/dashboard" 
-                element={
-                  <PrivateRoute>
-                    <DashboardLayout />
-                  </PrivateRoute>
-                } 
-              >
-                <Route index element={<Dashboard />} />
-                <Route path="chat" element={<Chat />} />
-                <Route path="resume" element={<Resume />} />
-                <Route path="jd-match" element={<JdMatch />} />
-                <Route path="roadmaps" element={<Roadmaps />} />
-                <Route path="learning" element={<Roadmaps />} />
-                <Route path="projects" element={<Projects />} />
-                <Route path="interviews" element={<Interviews />} />
-                <Route path="coding" element={<CodingChallenge />} />
-                <Route path="outreach" element={<Outreach />} />
-                <Route path="compensation" element={<Compensation />} />
-                <Route path="profile" element={<Profile />} />
-              </Route>
+                {/* Secure Dashboard Shell */}
+                <Route
+                  path="/dashboard"
+                  element={
+                    <PrivateRoute>
+                      <DashboardLayout />
+                    </PrivateRoute>
+                  }
+                >
+                  <Route index element={<Dashboard />} />
+                  <Route path="chat" element={<Chat />} />
+                  <Route path="resume" element={<Resume />} />
+                  <Route path="jd-match" element={<JdMatch />} />
+                  <Route path="roadmaps" element={<Roadmaps />} />
+                  <Route path="learning" element={<Roadmaps />} />
+                  <Route path="projects" element={<Projects />} />
+                  <Route path="interviews" element={<Interviews />} />
+                  <Route path="coding" element={<CodingChallenge />} />
+                  <Route path="outreach" element={<Outreach />} />
+                  <Route path="compensation" element={<Compensation />} />
+                  <Route path="profile" element={<Profile />} />
+                </Route>
 
-              {/* Fallback Catch-all Route */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+                {/* Fallback Catch-all Route */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </ErrorBoundary>
         </AuthProvider>
       </ThemeProvider>

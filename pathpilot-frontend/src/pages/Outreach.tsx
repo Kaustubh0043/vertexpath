@@ -210,7 +210,7 @@ Best,
             <button
               type="submit"
               disabled={outreachMutation.isPending || !company.trim() || !role.trim()}
-              className="w-full py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+              className="w-full py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
             >
               <Send className="w-4 h-4" />
               <span>Generate 3 High-Impact Outreach Scripts →</span>

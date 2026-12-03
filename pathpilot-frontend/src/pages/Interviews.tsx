@@ -337,7 +337,7 @@ export const Interviews: React.FC = () => {
             <button
               type="submit"
               disabled={generateQuestionMutation.isPending || !roleInput.trim()}
-              className="w-full py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+              className="w-full py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
             >
               {generateQuestionMutation.isPending ? (
                 <div className="flex items-center gap-2">
@@ -473,7 +473,7 @@ export const Interviews: React.FC = () => {
                     <button
                       type="submit"
                       disabled={evaluateAnswerMutation.isPending || !userAnswer.trim()}
-                      className="px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+                      className="px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
                     >
                       {evaluateAnswerMutation.isPending ? (
                         <div className="flex items-center gap-2">
@@ -542,7 +542,7 @@ export const Interviews: React.FC = () => {
                   <button
                     onClick={handleNext}
                     disabled={generateQuestionMutation.isPending}
-                    className="flex items-center gap-1.5 px-5 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded-lg cursor-pointer transition-all shadow-lg shadow-[var(--brand-primary)]/20"
+                    className="flex items-center gap-1.5 px-5 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded-lg cursor-pointer transition-all shadow-lg shadow-[var(--brand-primary)]/20"
                   >
                     <span>Next Question #{questionIndex + 1}</span>
                     <ArrowRight className="w-4 h-4" />

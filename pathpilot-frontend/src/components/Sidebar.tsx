@@ -153,8 +153,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
                     className={({ isActive }) => `
                       relative flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all duration-150 group
                       ${isActive && !item.path.includes('#')
-                        ? 'text-[#0F172A] bg-[#F1F5F9] font-semibold'
-                        : 'text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] font-medium'}
+                        ? 'text-[#2563EB] bg-[#EFF6FF] font-semibold border border-[#DBEAFE]'
+                        : 'text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#F8FAFC] font-medium border border-transparent'}
                     `}
                   >
                     {({ isActive }) => (
@@ -162,7 +162,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
                         <item.icon
                           className={`w-4 h-4 shrink-0 transition-colors ${
                             isActive && !item.path.includes('#')
-                              ? 'text-[#0F172A] fill-[#0F172A]/10'
+                              ? 'text-[#2563EB] fill-[#2563EB]/10'
                               : 'text-[#64748B] group-hover:text-[#0F172A]'
                           }`}
                         />

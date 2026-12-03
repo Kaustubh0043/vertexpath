@@ -90,7 +90,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ open, activeTab, onTabCh
         </div>
 
         <footer className="flex justify-end border-t border-[var(--border)] px-5 py-4 sm:px-7">
-          <button type="button" onClick={onClose} className="rounded-lg bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-[#111318] transition-colors hover:bg-[var(--brand-hover)]">Close</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)]">Close</button>
         </footer>
       </section>
     </div>

@@ -97,7 +97,7 @@ export const Projects: React.FC = () => {
           <button
             type="submit"
             disabled={generateProjectMutation.isPending || !stackInput.trim()}
-            className="px-5 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="px-5 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded transition-all cursor-pointer flex items-center justify-center gap-2"
           >
             {generateProjectMutation.isPending ? (
               <Loader2 className="w-4 h-4 animate-spin" />

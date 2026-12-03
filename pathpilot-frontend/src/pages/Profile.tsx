@@ -338,7 +338,7 @@ export const Profile: React.FC = () => {
                 <button 
                   type="button"
                   onClick={handleAddCustomTech}
-                  className="p-2 bg-[var(--brand-primary)] text-[#111318] hover:bg-[var(--brand-hover)] rounded flex items-center justify-center cursor-pointer shrink-0"
+                  className="p-2 bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-hover)] rounded flex items-center justify-center cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -448,7 +448,7 @@ export const Profile: React.FC = () => {
             <button
               type="submit"
               disabled={updateProfileMutation.isPending}
-              className="flex items-center gap-1.5 px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded cursor-pointer transition-all"
+              className="flex items-center gap-1.5 px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded cursor-pointer transition-all"
             >
               {updateProfileMutation.isPending ? (
                 <RefreshCw className="w-4 h-4 animate-spin text-[#111318]" />

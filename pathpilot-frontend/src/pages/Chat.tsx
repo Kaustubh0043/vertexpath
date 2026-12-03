@@ -348,7 +348,7 @@ export const Chat: React.FC = () => {
           />
           <button 
             type="submit" 
-            className="px-3 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded transition-all cursor-pointer flex items-center justify-center shrink-0"
+            className="px-3 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded transition-all cursor-pointer flex items-center justify-center shrink-0"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -529,7 +529,7 @@ export const Chat: React.FC = () => {
               <button 
                 type="submit" 
                 disabled={!inputText.trim() || sendMessageMutation.isPending}
-                className="px-6 py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center shadow-lg shadow-[var(--brand-primary)]/20 shrink-0"
+                className="px-6 py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center shadow-lg shadow-[var(--brand-primary)]/20 shrink-0"
               >
                 <span>Send</span>
               </button>

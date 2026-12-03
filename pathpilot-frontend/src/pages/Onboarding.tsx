@@ -11,6 +11,7 @@ import {
   Compass
 } from 'lucide-react';
 import { NeonLogo } from '../components/NeonLogo';
+import { Background3D } from '../components/Background3D';
 
 export const Onboarding: React.FC = () => {
   const { user, setUser } = useAuth();
@@ -257,7 +258,8 @@ export const Onboarding: React.FC = () => {
 
   if (showSummary) {
     return (
-      <div className="min-h-screen text-[#F4F4F5] flex flex-col items-center justify-center p-6 bg-[#111318] relative selection:bg-[var(--brand-primary)]/30 selection:text-[#111318]">
+      <div className="relative isolate min-h-screen bg-transparent text-[#F4F4F5] flex flex-col items-center justify-center p-6 selection:bg-[var(--brand-primary)]/30 selection:text-white">
+        <Background3D variant="app" />
         <div className="aurora-container">
           <div className="cyber-grid-2d" />
         </div>
@@ -343,7 +345,7 @@ export const Onboarding: React.FC = () => {
             <button
               onClick={handleComplete}
               disabled={isSubmitting}
-              className="flex-1 flex items-center justify-center gap-1.5 px-6 py-3.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded cursor-pointer transition-all"
+              className="flex-1 flex items-center justify-center gap-1.5 px-6 py-3.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded cursor-pointer transition-all"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -368,7 +370,8 @@ export const Onboarding: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen text-[#F4F4F5] flex flex-col items-center justify-center p-6 bg-[#111318] relative selection:bg-[var(--brand-primary)]/30 selection:text-[#111318]">
+    <div className="relative isolate min-h-screen bg-transparent text-[#F4F4F5] flex flex-col items-center justify-center p-6 selection:bg-[var(--brand-primary)]/30 selection:text-white">
+      <Background3D variant="app" />
       
       {/* Background patterns */}
       <div className="aurora-container">
@@ -497,7 +500,7 @@ export const Onboarding: React.FC = () => {
                   />
                   <button 
                     type="submit"
-                    className="p-2 bg-[var(--brand-primary)] text-[#111318] hover:bg-[var(--brand-hover)] rounded flex items-center justify-center cursor-pointer shrink-0"
+                    className="p-2 bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-hover)] rounded flex items-center justify-center cursor-pointer shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -632,7 +635,7 @@ export const Onboarding: React.FC = () => {
           <button
             onClick={handleNext}
             disabled={!isStepValid()}
-            className="flex items-center gap-1 px-4 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-[#111318] text-xs font-bold rounded disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-all"
+            className="flex items-center gap-1 px-4 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-all"
           >
             <span>{currentStep === 5 ? 'SUMMARY' : 'NEXT'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
