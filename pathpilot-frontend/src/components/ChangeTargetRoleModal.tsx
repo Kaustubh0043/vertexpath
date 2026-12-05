@@ -49,7 +49,7 @@ const ROLES: RoleOption[] = [
     id: 'ai-ml',
     name: 'AI / ML Engineer',
     icon: BrainCircuit,
-    color: 'from-fuchsia-500/20 to-pink-500/20 text-[#F472B6] border-[#EC4899]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'LLMs • PyTorch • RAG • Agents',
     desc: 'Generative AI pipelines, model fine-tuning, and vector stores',
   },
@@ -57,7 +57,7 @@ const ROLES: RoleOption[] = [
     id: 'frontend',
     name: 'Frontend Developer',
     icon: Layout,
-    color: 'from-cyan-500/20 to-blue-500/20 text-[#38BDF8] border-[#0284C7]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'React • TypeScript • Next.js • Tailwind',
     desc: 'High-performance UI/UX, animations, and state systems',
   },
@@ -65,7 +65,7 @@ const ROLES: RoleOption[] = [
     id: 'backend',
     name: 'Backend Developer',
     icon: Server,
-    color: 'from-emerald-500/20 to-teal-500/20 text-[#34D399] border-[#059669]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'Java • Go • Distributed Systems • Redis',
     desc: 'High-concurrency microservices, DB design, and caching',
   },
@@ -73,7 +73,7 @@ const ROLES: RoleOption[] = [
     id: 'devops',
     name: 'DevOps / Cloud Engineer',
     icon: Cloud,
-    color: 'from-sky-500/20 to-indigo-500/20 text-[#60A5FA] border-[#3B82F6]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'K8s • Docker • AWS • Terraform',
     desc: 'Infrastructure as code, CI/CD pipelines, and cloud security',
   },
@@ -81,7 +81,7 @@ const ROLES: RoleOption[] = [
     id: 'mobile',
     name: 'Mobile Developer',
     icon: Smartphone,
-    color: 'from-amber-500/20 to-orange-500/20 text-[#FBBF24] border-[#D97706]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'Flutter • React Native • iOS • Android',
     desc: 'Cross-platform mobile applications and native integrations',
   },
@@ -89,7 +89,7 @@ const ROLES: RoleOption[] = [
     id: 'data',
     name: 'Data Scientist',
     icon: Database,
-    color: 'from-teal-500/20 to-emerald-500/20 text-[#2DD4BF] border-[#0D9488]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'Python • Pandas • ML • Analytics',
     desc: 'Statistical modeling, data warehousing, and predictions',
   },
@@ -97,7 +97,7 @@ const ROLES: RoleOption[] = [
     id: 'security',
     name: 'Cybersecurity Engineer',
     icon: ShieldCheck,
-    color: 'from-rose-500/20 to-red-500/20 text-[#FB7185] border-[#E11D48]/30',
+    color: 'from-paper to-sand text-mocha border-line',
     badge: 'AppSec • PenTesting • Auth • SOC2',
     desc: 'Application vulnerability audits and cloud infrastructure defense',
   },
@@ -164,7 +164,7 @@ export const ChangeTargetRoleModal: React.FC<ChangeTargetRoleModalProps> = ({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-xl shadow-panel overflow-hidden flex flex-col max-h-[90vh]">
         
         {/* Header Bar */}
         <div className="px-6 py-4.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface)]/40">
@@ -291,11 +291,11 @@ export const ChangeTargetRoleModal: React.FC<ChangeTargetRoleModalProps> = ({
 
             {/* Warning Alert Banner */}
             <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-[var(--brand-glow)] to-transparent border border-amber-500/30 flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 text-caution flex items-center justify-center shrink-0 mt-0.5">
                 <AlertCircle className="w-4.5 h-4.5" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-xs font-bold text-amber-300">
+                <h4 className="text-xs font-bold text-caution">
                   Your journey for {currentRole} is not completed yet.
                 </h4>
                 <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
@@ -307,7 +307,7 @@ export const ChangeTargetRoleModal: React.FC<ChangeTargetRoleModalProps> = ({
             {/* Transition Details */}
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-3 p-3 rounded-lg bg-[var(--surface)]/40 border border-[var(--border)]">
-                <RotateCcw className="w-4 h-4 text-[#EF4444] shrink-0" />
+                <RotateCcw className="w-4 h-4 text-critical shrink-0" />
                 <span className="text-[var(--text-secondary)]">
                   <strong className="text-[var(--text-primary)]">Career Profile Completion resets to 0%</strong> (Fresh 7-step journey).
                 </span>
@@ -335,7 +335,7 @@ export const ChangeTargetRoleModal: React.FC<ChangeTargetRoleModalProps> = ({
                 type="button"
                 onClick={handleConfirmSwitch}
                 disabled={isSubmitting}
-                className="btn-primary text-xs py-2.5 px-5 justify-center font-semibold bg-gradient-to-r from-[var(--brand-darker)] to-[var(--brand-darker)] shadow-lg shadow-black/40"
+                className="btn-primary text-xs py-2.5 px-5 justify-center font-semibold bg-gradient-to-r from-[var(--brand-darker)] to-[var(--brand-darker)] shadow-panel shadow-black/40"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>{isSubmitting ? 'Switching...' : `Confirm & Begin 0% Journey`}</span>

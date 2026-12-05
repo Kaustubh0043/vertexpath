@@ -37,7 +37,7 @@ export const Card3DTilt: React.FC<Card3DTiltProps> = ({
       onClick={onClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`vp-tilt-card relative overflow-hidden transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08),0_4px_10px_-4px_rgba(37,99,235,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-[0_18px_40px_-12px_rgba(37,99,235,0.18),0_6px_16px_-4px_rgba(15,23,42,0.08)] ${className}`}
+      className={`vp-tilt-card relative overflow-hidden transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-panel ${className}`}
     >
       <div className="relative z-10 h-full">{children}</div>
     </div>

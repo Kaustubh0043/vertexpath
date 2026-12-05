@@ -176,7 +176,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
             }
             setIsOpen((open) => !open);
           }}
-          className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-blue-50 hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
+          className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-paper hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
         >
           <CalendarDays className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -193,7 +193,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
           id={`${id}-calendar`}
           role="dialog"
           aria-label="Date of birth calendar"
-          className="absolute bottom-full left-0 z-50 mb-2 w-full min-w-[300px] max-w-[340px] overflow-hidden rounded-2xl border border-white/80 bg-white/95 p-4 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.32),0_8px_24px_-12px_rgba(37,99,235,0.25)] backdrop-blur-xl"
+          className="absolute bottom-full left-0 z-50 mb-2 w-full min-w-[300px] max-w-[340px] overflow-hidden rounded-2xl border border-white/80 bg-panel/95 p-4 shadow-[0_24px_70px_-20px_rgba(14,22,40,0.32),0_8px_24px_-12px_rgba(14,22,40,0.25)] backdrop-blur-xl"
         >
           <div className="mb-4 flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
@@ -203,7 +203,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
                 onChange={(event) =>
                   setVisibleMonth(new Date(visibleMonth.getFullYear(), Number(event.target.value), 1))
                 }
-                className="min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className="min-w-0 rounded-lg border border-line bg-paper px-2 py-2 text-sm font-semibold text-ink outline-none focus:border-mocha focus:ring-2 focus:ring-champagne"
               >
                 {monthOptions.map((month) => (
                   <option
@@ -221,7 +221,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
                 onChange={(event) =>
                   setVisibleMonth(new Date(Number(event.target.value), visibleMonth.getMonth(), 1))
                 }
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 text-sm font-semibold text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                className="rounded-lg border border-line bg-paper px-2 py-2 text-sm font-semibold text-ink outline-none focus:border-mocha focus:ring-2 focus:ring-champagne"
               >
                 {yearOptions.map((year) => (
                   <option key={year} value={year}>{year}</option>
@@ -234,7 +234,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
                 aria-label="Previous month"
                 onClick={() => moveMonth(-1)}
                 disabled={visibleMonth.getFullYear() === 1900 && visibleMonth.getMonth() === 0}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-line hover:bg-paper hover:text-espresso disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -243,7 +243,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
                 aria-label="Next month"
                 onClick={() => moveMonth(1)}
                 disabled={visibleMonthStart >= currentMonth}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-line hover:bg-paper hover:text-espresso disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -252,7 +252,7 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
 
           <div className="grid grid-cols-7 gap-1 text-center">
             {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((day) => (
-              <span key={day} className="py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <span key={day} className="py-2 text-[11px] font-semibold uppercase tracking-wide text-muted">
                 {day}
               </span>
             ))}
@@ -273,10 +273,10 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
                   onClick={() => selectDate(date)}
                   className={`grid aspect-square place-items-center rounded-lg text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
                     isSelected
-                      ? 'bg-blue-600 font-bold text-white shadow-[0_5px_14px_rgba(37,99,235,0.3)]'
+                      ? 'bg-espresso font-bold text-white shadow-[0_5px_14px_rgba(14,22,40,0.3)]'
                       : isCurrentMonth
-                        ? 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'
-                        : 'text-slate-300 hover:bg-slate-50'
+                        ? 'text-ink hover:bg-paper hover:text-espresso'
+                        : 'text-muted hover:bg-paper'
                   } ${isToday && !isSelected ? 'ring-1 ring-inset ring-blue-300' : ''} ${
                     isFuture || isBeforeMinimum ? 'cursor-not-allowed opacity-35' : ''
                   }`}
@@ -295,14 +295,14 @@ export const DateOfBirthPicker: React.FC<DateOfBirthPickerProps> = ({ id, value,
                 setInputError('');
                 onChange('');
               }}
-              className="rounded-lg px-2 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+              className="rounded-lg px-2 py-1.5 text-xs font-medium text-muted transition hover:bg-paper hover:text-ink"
             >
               Clear
             </button>
             <button
               type="button"
               onClick={() => selectDate(todayStart)}
-              className="rounded-lg px-2 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-50"
+              className="rounded-lg px-2 py-1.5 text-xs font-semibold text-espresso transition hover:bg-paper"
             >
               Today
             </button>

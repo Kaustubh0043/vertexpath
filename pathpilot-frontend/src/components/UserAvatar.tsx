@@ -70,12 +70,8 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
 
   const getGradient = (n: string) => {
     const gradients = [
-      'from-purple-600 to-indigo-600',
-      'from-violet-600 to-fuchsia-600',
-      'from-cyan-600 to-blue-600',
-      'from-emerald-600 to-teal-600',
-      'from-amber-500 to-rose-600',
-      'from-indigo-600 to-pink-600',
+      'from-[#293552] to-[#182136]',
+      'from-[#35435a] to-[#202633]',
     ];
     let sum = 0;
     for (let i = 0; i < n.length; i++) sum += n.charCodeAt(i);

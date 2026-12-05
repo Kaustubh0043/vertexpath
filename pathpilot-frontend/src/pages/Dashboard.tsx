@@ -271,32 +271,32 @@ export const Dashboard: React.FC = () => {
   });
 
   return (
-    <div className="space-y-8">
+    <div className="career-overview space-y-8">
       
       {/* 1. Dashboard Hero Header (Medesk Clean Style) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#E5E7EB]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-hairline">
         <div className="space-y-1.5">
-          <h2 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] tracking-tight">
+          <h2 className="text-2xl sm:text-[28px] font-bold text-espresso tracking-tight">
             {greetingText} {stats?.fullName || 'Developer'}
           </h2>
-          <div className="text-xs text-[#64748B] flex items-center gap-2.5 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#64748B]">
-              <Calendar className="w-3.5 h-3.5 text-[#94A3B8]" />
+          <div className="text-xs text-muted flex items-center gap-2.5 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 font-medium text-muted">
+              <Calendar className="w-3.5 h-3.5 text-muted" />
               <span>{formattedDate}</span>
             </span>
-            <span className="text-[#CBD5E1]">•</span>
-            <span>Career profile — <span className="text-[#0F172A] font-semibold">{pathProgress}%</span></span>
-            <span className="text-[#CBD5E1]">•</span>
+            <span className="text-muted">•</span>
+            <span>Career profile — <span className="text-espresso font-semibold">{pathProgress}%</span></span>
+            <span className="text-muted">•</span>
             <div className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-              <span className="text-[#64748B]">Target:</span>
+              <span className="text-muted">Target:</span>
               <button
                 type="button"
                 onClick={() => setShowTargetModal(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F5F9] border border-[#E5E7EB] text-[#0F172A] hover:bg-[#E2E8F0] font-semibold text-xs transition-colors cursor-pointer group"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sand border border-hairline text-espresso hover:bg-line font-semibold text-xs transition-colors cursor-pointer group"
                 title="Change Target Career Track"
               >
                 <span>{careerGoal || 'Software Engineer'}</span>
-                <Pencil className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity text-[#0F172A]" />
+                <Pencil className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity text-espresso" />
               </button>
             </div>
           </div>
@@ -311,7 +311,7 @@ export const Dashboard: React.FC = () => {
             className="btn-secondary text-xs py-2 px-3.5 flex items-center gap-2"
             title="View & Share Verified Career Badge"
           >
-            <Award className="w-3.5 h-3.5 text-[#0F172A]" />
+            <Award className="w-3.5 h-3.5 text-espresso" />
             <span>Career Badge</span>
           </button>
 
@@ -320,12 +320,12 @@ export const Dashboard: React.FC = () => {
             disabled={stats?.syncedToday || incrementStreakMutation.isPending}
             className={
               stats?.syncedToday
-                ? 'inline-flex items-center gap-2 text-xs py-2 px-3.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-semibold cursor-default'
+                ? 'inline-flex items-center gap-2 text-xs py-2 px-3.5 rounded-lg bg-sand border border-line text-espresso font-semibold cursor-default'
                 : 'btn-primary text-xs py-2 px-3.5 flex items-center gap-2'
             }
             title={stats?.syncedToday ? "Today's activity is already synced" : "Log today's activity and maintain streak"}
           >
-            <Flame className={`w-3.5 h-3.5 ${stats?.syncedToday ? 'text-[#2563EB]' : 'text-[#FDE047]'}`} />
+            <Flame className={`w-3.5 h-3.5 ${stats?.syncedToday ? 'text-espresso' : 'text-caution'}`} />
             <span>{stats?.syncedToday ? 'Synced Today ✓' : 'Sync Daily Log'}</span>
           </button>
         </div>
@@ -363,7 +363,7 @@ export const Dashboard: React.FC = () => {
                   {/* Indicator Dot with solid opaque background */}
                   <div className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-bold transition-all duration-150 shadow-sm ${
                     m.isDone
-                      ? 'bg-[var(--card)] border-[#34D399] text-[#34D399]'
+                      ? 'bg-[var(--card)] border-positive text-positive'
                       : m.isActive
                       ? 'bg-[var(--card)] border-[var(--brand-primary)] text-[var(--brand-primary)] ring-4 ring-[var(--brand-primary)]/20'
                       : 'bg-[var(--card)] border-[var(--border)] text-[var(--text-muted)] group-hover:border-[var(--brand-purple)]'
@@ -395,13 +395,38 @@ export const Dashboard: React.FC = () => {
         {/* Left Column: Daily Drill & Next Step */}
         <div className="lg:col-span-7 space-y-6">
           
+          {/* Next Recommended Step Card (Section 44) */}
+          <div className="next-step-panel card-3d p-6 space-y-3">
+            <p className="eyebrow-text">YOUR NEXT STEP</p>
+            <h3 className="next-step-title card-title text-[var(--text-primary)]">
+              {nextStepTitle}
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              {nextStepDesc}
+            </p>
+            <div className="pt-2">
+              <Link
+                to={nextStepLink.startsWith('#') ? '/dashboard' : nextStepLink}
+                onClick={() => {
+                  if (nextStepLink === '#skills-section') {
+                    document.getElementById('skills-section')?.scrollIntoView({ behavior: 'smooth' });
+                    setShowAddSkill(true);
+                  }
+                }}
+                className="btn-primary text-xs"
+              >
+                <span>{nextStepBtn}</span>
+              </Link>
+            </div>
+          </div>
+
           {/* Daily 5-Minute Technical Drill (Section 14) */}
           <Card3DTilt maxTilt={3} className="card-3d p-6 space-y-4">
           <div id="daily-drill" data-tour="tour-daily-drill" className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="p-1 rounded bg-[var(--surface)] border border-[var(--border)]">
-                  <Zap className="w-3.5 h-3.5 text-[#F59E0B]" />
+                  <Zap className="w-3.5 h-3.5 text-caution" />
                 </span>
                 <span className="text-xs font-semibold text-[var(--text-primary)]">Daily Technical Drill</span>
               </div>
@@ -435,12 +460,12 @@ export const Dashboard: React.FC = () => {
                   }}
                   className={`w-full text-left p-3 rounded-lg text-xs transition-all cursor-pointer border ${
                     drillAnswered && idx === 1
-                      ? 'bg-[#34D399]/10 border-[#34D399]/40 text-[#34D399]'
+                      ? 'bg-positive/10 border-positive/40 text-positive'
                       : drillAnswered && selectedDrillOption === idx && idx !== 1
-                      ? 'bg-[#EF4444]/10 border-[#EF4444]/30 text-[#EF4444]'
+                      ? 'bg-critical/10 border-critical/30 text-critical'
                       : selectedDrillOption === idx
                       ? 'bg-[var(--brand-primary)]/15 border-[var(--brand-primary)] text-[var(--text-primary)]'
-                      : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-[#353842] hover:text-[var(--text-primary)]'
+                      : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-secondary)] hover:border-line hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {option}
@@ -449,38 +474,13 @@ export const Dashboard: React.FC = () => {
             </div>
 
             {drillAnswered && (
-              <div className="p-3 bg-[#34D399]/10 border border-[#34D399]/20 rounded-lg text-xs text-[#34D399] flex items-start gap-2">
+              <div className="p-3 bg-positive/10 border border-positive/20 rounded-lg text-xs text-positive flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>Correct! Cache invalidation and cache-aside synchronization are the primary engineering hurdles. +25 XP awarded!</span>
               </div>
             )}
           </div>
           </Card3DTilt>
-
-          {/* Next Recommended Step Card (Section 44) */}
-          <div className="card-3d p-6 space-y-3">
-            <p className="eyebrow-text">YOUR NEXT STEP</p>
-            <h3 className="card-title text-[var(--text-primary)]">
-              {nextStepTitle}
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              {nextStepDesc}
-            </p>
-            <div className="pt-2">
-              <Link
-                to={nextStepLink.startsWith('#') ? '/dashboard' : nextStepLink}
-                onClick={() => {
-                  if (nextStepLink === '#skills-section') {
-                    document.getElementById('skills-section')?.scrollIntoView({ behavior: 'smooth' });
-                    setShowAddSkill(true);
-                  }
-                }}
-                className="btn-primary text-xs"
-              >
-                <span>{nextStepBtn}</span>
-              </Link>
-            </div>
-          </div>
 
         </div>
 
@@ -505,7 +505,7 @@ export const Dashboard: React.FC = () => {
               </div>
               <div className="p-3 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
                 <p className="text-[var(--text-muted)] text-[10px] font-mono uppercase">Streak</p>
-                <p className="font-semibold text-[#F59E0B] mt-1">🔥 {stats?.streakCount || 1} days</p>
+                <p className="font-semibold text-caution mt-1">🔥 {stats?.streakCount || 1} days</p>
               </div>
             </div>
           </div>
@@ -603,8 +603,8 @@ export const Dashboard: React.FC = () => {
 
       {/* Shareable Career Badge Modal */}
       {showBadgeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#09090B]/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper/80 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="relative w-full max-w-md bg-[var(--surface)] border border-[var(--border)] rounded-xl p-6 shadow-panel space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Award className="w-4 h-4 text-[var(--brand-primary)]" />
@@ -621,19 +621,19 @@ export const Dashboard: React.FC = () => {
             </div>
 
             {/* 3D Tilt Verified Badge Preview */}
-            <Card3DTilt maxTilt={10} className="p-6 bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#EFF6FF] border border-[#BFDBFE] rounded-xl text-center space-y-3 shadow-lg">
-              <div className="w-12 h-12 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center mx-auto shadow-md shadow-blue-500/25">
+            <Card3DTilt maxTilt={10} className="p-6 bg-gradient-to-br from-panel via-paper to-sand border border-line rounded-xl text-center space-y-3 shadow-panel">
+              <div className="w-12 h-12 rounded-2xl bg-espresso text-white flex items-center justify-center mx-auto shadow-md shadow-mocha/25">
                 <Award className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-base font-extrabold text-[#0F172A]">
+                <h4 className="text-base font-extrabold text-espresso">
                   {careerGoal} Ready
                 </h4>
-                <p className="text-xs text-[#64748B] font-mono mt-1">
+                <p className="text-xs text-muted font-mono mt-1">
                   {stats?.fullName || 'Verified Developer'} • {pathProgress}% Track Complete
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[11px] text-[#2563EB] font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand border border-line text-[11px] text-espresso font-semibold">
                 ✓ VertexPath Neural Certified
               </div>
             </Card3DTilt>

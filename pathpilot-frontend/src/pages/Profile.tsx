@@ -185,7 +185,7 @@ export const Profile: React.FC = () => {
     <div className="space-y-8 max-w-4xl">
       
       {/* Title Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div className="tool-heading flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div className="space-y-1">
           <p className="eyebrow-text">PROFILE / IDENTITY & PREFERENCES</p>
           <h3 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight font-display">Manage Career Profile</h3>
@@ -217,7 +217,7 @@ export const Profile: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 justify-center sm:justify-start">
               <h2 className="text-lg font-bold text-[var(--text-primary)]">{user?.fullName || 'Developer'}</h2>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#34D399]/15 border border-[#34D399]/30 text-[#34D399] font-medium">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-positive/15 border border-positive/30 text-positive font-medium">
                 ● Active
               </span>
             </div>
@@ -239,17 +239,17 @@ export const Profile: React.FC = () => {
       </div>
 
       {successMsg && (
-        <div className="p-3.5 bg-[#55D39A]/10 border border-[#55D39A]/20 text-[#55D39A] text-xs rounded">
+        <div className="p-3.5 bg-positive/10 border border-positive/20 text-positive text-xs rounded">
           <span>{successMsg}</span>
         </div>
       )}
 
       {isEditing ? (
-        <form onSubmit={handleSubmit} className="space-y-8 bg-[#15161C]/30 border border-[#25262D] p-6 rounded-lg">
+        <form onSubmit={handleSubmit} className="space-y-8 bg-white/30 border border-line p-6 rounded-lg">
           
           {/* STEP 1: CAREER GOAL */}
           <div className="space-y-3">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">01 — Target Career Goal</span>
+            <span className="text-[10px] font-bold text-muted uppercase tracking-widest">01 — Target Career Goal</span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {careerGoalOptions.map(opt => (
                 <button
@@ -258,8 +258,8 @@ export const Profile: React.FC = () => {
                   onClick={() => setCareerGoal(opt)}
                   className={`p-2.5 text-left border rounded text-xs transition-all cursor-pointer ${
                     careerGoal === opt 
-                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                      : 'border-[#25262D] bg-transparent text-slate-500 hover:border-[#25262D]'
+                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                      : 'border-line bg-transparent text-muted hover:border-line'
                   }`}
                 >
                   {opt}
@@ -269,7 +269,7 @@ export const Profile: React.FC = () => {
 
             {careerGoal === 'Other' && (
               <div className="space-y-1 pt-2">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Custom Target Role</span>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Custom Target Role</span>
                 <input
                   type="text"
                   required
@@ -283,9 +283,9 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* STEP 2: EXPERIENCE & TECH */}
-          <div className="space-y-4 pt-4 border-t border-[#25262D]/60">
+          <div className="space-y-4 pt-4 border-t border-line/60">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">02 — Experience Level</span>
+              <span className="text-[10px] font-bold text-muted uppercase tracking-widest">02 — Experience Level</span>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {experienceOptions.map(opt => (
                   <button
@@ -294,8 +294,8 @@ export const Profile: React.FC = () => {
                     onClick={() => setExperienceLevel(opt)}
                     className={`p-2.5 text-left border rounded text-xs transition-all cursor-pointer ${
                       experienceLevel === opt 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-500 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -305,8 +305,8 @@ export const Profile: React.FC = () => {
             </div>
 
             <div className="space-y-3 pt-2">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Current Technologies Stack</span>
-              <div className="flex flex-wrap gap-2 max-h-[140px] overflow-y-auto p-1 border border-[#25262D] rounded bg-slate-950/20 custom-scrollbar">
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Current Technologies Stack</span>
+              <div className="flex flex-wrap gap-2 max-h-[140px] overflow-y-auto p-1 border border-line rounded bg-paper custom-scrollbar">
                 {techOptions.map(tech => {
                   const isSelected = selectedTechs.includes(tech);
                   return (
@@ -317,7 +317,7 @@ export const Profile: React.FC = () => {
                       className={`px-3 py-1.5 border rounded-full text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                         isSelected 
                           ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/15 text-[var(--brand-primary)]' 
-                          : 'border-[#25262D] bg-transparent text-slate-555 hover:border-[#25262D]'
+                          : 'border-line bg-transparent text-slate-555 hover:border-line'
                       }`}
                     >
                       {isSelected && <Check className="w-3 h-3" />}
@@ -347,8 +347,8 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* STEP 3: CAREER OBJECTIVE */}
-          <div className="space-y-3 pt-4 border-t border-[#25262D]/60">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">03 — Career Objective</span>
+          <div className="space-y-3 pt-4 border-t border-line/60">
+            <span className="text-[10px] font-bold text-muted uppercase tracking-widest">03 — Career Objective</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {objectiveOptions.map(opt => (
                 <button
@@ -357,8 +357,8 @@ export const Profile: React.FC = () => {
                   onClick={() => setCareerObjective(opt)}
                   className={`p-2.5 text-left border rounded text-xs transition-all cursor-pointer ${
                     careerObjective === opt 
-                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                      : 'border-[#25262D] bg-transparent text-slate-500 hover:border-[#25262D]'
+                      ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                      : 'border-line bg-transparent text-muted hover:border-line'
                   }`}
                 >
                   {opt}
@@ -368,8 +368,8 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* STEP 4: GAPS */}
-          <div className="space-y-3 pt-4 border-t border-[#25262D]/60">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">04 — Gaps / Focus Areas</span>
+          <div className="space-y-3 pt-4 border-t border-line/60">
+            <span className="text-[10px] font-bold text-muted uppercase tracking-widest">04 — Gaps / Focus Areas</span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {gapOptions.map(opt => {
                 const isSelected = selectedGaps.includes(opt);
@@ -380,8 +380,8 @@ export const Profile: React.FC = () => {
                     onClick={() => handleGapToggle(opt)}
                     className={`p-2.5 text-left border rounded text-xs transition-all cursor-pointer ${
                       isSelected 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-500 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -392,9 +392,9 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* STEP 5: COMMITMENT */}
-          <div className="space-y-4 pt-4 border-t border-[#25262D]/60">
+          <div className="space-y-4 pt-4 border-t border-line/60">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">05 — Weekly Commitment</span>
+              <span className="text-[10px] font-bold text-muted uppercase tracking-widest">05 — Weekly Commitment</span>
               <div className="grid grid-cols-2 gap-2">
                 {commitmentOptions.map(opt => (
                   <button
@@ -403,8 +403,8 @@ export const Profile: React.FC = () => {
                     onClick={() => setWeeklyCommitment(opt)}
                     className={`p-2.5 text-center border rounded text-xs transition-all cursor-pointer ${
                       weeklyCommitment === opt 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-500 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -415,7 +415,7 @@ export const Profile: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-1">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Learning Style Preference</span>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Learning Style Preference</span>
                 <select
                   value={learningStyle}
                   onChange={(e) => setLearningStyle(e.target.value)}
@@ -431,7 +431,7 @@ export const Profile: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Job Location Preference</span>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Job Location Preference</span>
                 <input
                   type="text"
                   placeholder="e.g. Remote, India"
@@ -444,14 +444,14 @@ export const Profile: React.FC = () => {
           </div>
 
           {/* Form Actions */}
-          <div className="flex gap-4 pt-4 border-t border-[#25262D]">
+          <div className="flex gap-4 pt-4 border-t border-line">
             <button
               type="submit"
               disabled={updateProfileMutation.isPending}
               className="flex items-center gap-1.5 px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded cursor-pointer transition-all"
             >
               {updateProfileMutation.isPending ? (
-                <RefreshCw className="w-4 h-4 animate-spin text-[#111318]" />
+                <RefreshCw className="w-4 h-4 animate-spin text-white" />
               ) : (
                 <>
                   <span>Save Profile</span>
@@ -461,7 +461,7 @@ export const Profile: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsEditing(false)}
-              className="px-6 py-2.5 bg-transparent border border-[#25262D] hover:border-[#25262D] text-[#F4F4F5] text-xs font-bold rounded transition-all cursor-pointer"
+              className="px-6 py-2.5 bg-transparent border border-line hover:border-line text-ink text-xs font-bold rounded transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -470,42 +470,42 @@ export const Profile: React.FC = () => {
         </form>
       ) : (
         /* READ ONLY PROFILE VIEW */
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 bg-[#15161C]/20 border border-[#25262D] p-6 rounded-lg text-xs leading-relaxed">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 bg-white/20 border border-line p-6 rounded-lg text-xs leading-relaxed">
           <div className="space-y-5">
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Target Career Goal</span>
-              <p className="font-semibold text-base text-[#F4F4F5]">{profile?.careerGoal || 'Not set'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Target Career Goal</span>
+              <p className="font-semibold text-base text-ink">{profile?.careerGoal || 'Not set'}</p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Experience Level</span>
-              <p className="font-semibold text-sm text-[#F4F4F5]">{profile?.experienceLevel || 'Not set'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Experience Level</span>
+              <p className="font-semibold text-sm text-ink">{profile?.experienceLevel || 'Not set'}</p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Primary Objective</span>
-              <p className="font-semibold text-[#F4F4F5]">{profile?.careerObjective || 'Not set'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Primary Objective</span>
+              <p className="font-semibold text-ink">{profile?.careerObjective || 'Not set'}</p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Weekly Time Commitment</span>
-              <p className="font-semibold text-[#F4F4F5]">{profile?.weeklyCommitment || 'Not set'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Weekly Time Commitment</span>
+              <p className="font-semibold text-ink">{profile?.weeklyCommitment || 'Not set'}</p>
             </div>
           </div>
 
           <div className="space-y-5">
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Skill Gaps / Focus Areas</span>
-              <p className="font-semibold text-[#F4F4F5]">{profile?.skillGaps || 'None set'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Skill Gaps / Focus Areas</span>
+              <p className="font-semibold text-ink">{profile?.skillGaps || 'None set'}</p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Currently Working With (Technologies)</span>
-              <p className="font-semibold text-[#F4F4F5]">{profile?.technologies || 'None'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Currently Working With (Technologies)</span>
+              <p className="font-semibold text-ink">{profile?.technologies || 'None'}</p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Learning Style Preference</span>
-              <p className="font-semibold text-[#F4F4F5]">{profile?.optionalLearningStyle || 'Mixed'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Learning Style Preference</span>
+              <p className="font-semibold text-ink">{profile?.optionalLearningStyle || 'Mixed'}</p>
             </div>
             <div className="space-y-0.5">
-              <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Job Location Preference</span>
-              <p className="font-semibold text-[#F4F4F5]">{profile?.optionalJobPreference || 'Open'}</p>
+              <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Job Location Preference</span>
+              <p className="font-semibold text-ink">{profile?.optionalJobPreference || 'Open'}</p>
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { Brand } from './components/Brand';
 import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -6,6 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 const DashboardLayout = React.lazy(() => import('./components/DashboardLayout').then(({ DashboardLayout }) => ({ default: DashboardLayout })));
 const Auth = React.lazy(() => import('./pages/Auth').then(({ Auth }) => ({ default: Auth })));
 const Landing = React.lazy(() => import('./pages/Landing').then(({ Landing }) => ({ default: Landing })));
+const About = React.lazy(() => import('./pages/About').then(({ About }) => ({ default: About })));
 const Dashboard = React.lazy(() => import('./pages/Dashboard').then(({ Dashboard }) => ({ default: Dashboard })));
 const Chat = React.lazy(() => import('./pages/Chat').then(({ Chat }) => ({ default: Chat })));
 const Resume = React.lazy(() => import('./pages/Resume').then(({ Resume }) => ({ default: Resume })));
@@ -26,7 +28,7 @@ const RouteLoader: React.FC = () => (
     role="status"
     aria-label="Loading page"
   >
-    <div className="w-10 h-10 border-4 border-[var(--brand-primary)]/20 border-t-[var(--brand-primary)] rounded-full animate-spin" />
+    <Brand size={44} />
   </div>
 );
 
@@ -48,12 +50,12 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { has
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0C0D10] text-[#F5F5F2] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="min-h-screen bg-paper text-ink flex flex-col items-center justify-center p-6 text-center space-y-4">
           <div className="w-12 h-12 rounded-full bg-[var(--brand-primary)]/15 border border-[var(--brand-primary)]/30 flex items-center justify-center text-[var(--brand-primary)] text-xl font-bold">
             !
           </div>
           <h2 className="text-xl font-bold">Something went wrong</h2>
-          <p className="text-sm text-slate-400 max-w-md">
+          <p className="text-sm text-muted max-w-md">
             {this.state.error?.message || 'An unexpected rendering error occurred.'}
           </p>
           <button
@@ -120,6 +122,7 @@ function App() {
               <Routes>
                 {/* Public Home Landing Page */}
                 <Route path="/" element={<Landing />} />
+                <Route path="/about" element={<About />} />
 
                 {/* Public Auth Routes */}
                 <Route path="/auth" element={<Auth />} />

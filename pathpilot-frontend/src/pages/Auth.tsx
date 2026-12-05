@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LegalModal } from '../components/LegalModal';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { NeonLogo } from '../components/NeonLogo';
+import { Brand } from '../components/Brand';
 import { Background3D } from '../components/Background3D';
 import { DateOfBirthPicker } from '../components/DateOfBirthPicker';
 import { useAuth } from '../context/AuthContext';
@@ -226,14 +226,13 @@ export const Auth: React.FC = () => {
 
       <aside className="auth-story" aria-label="About VertexPath">
         <button onClick={() => navigate('/')} className="auth-brand" aria-label="VertexPath home">
-          <NeonLogo className="w-9 h-9" />
-          <span>VertexPath</span>
+          <Brand showText size={36} />
         </button>
         <div className="auth-story-copy">
           <span className="auth-eyebrow flex items-center gap-2">
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EAB308] opacity-80" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FACC15] shadow-[0_0_8px_#FACC15]" />
+              <span className="absolute inset-0 rounded-full bg-champagne/30" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-bronze" />
             </span>
             Your next chapter starts here
           </span>
@@ -253,8 +252,7 @@ export const Auth: React.FC = () => {
       <main className="auth-main">
         <div className="auth-content">
           <div className="auth-mobile-brand">
-            <NeonLogo className="w-9 h-9" />
-            <span>VertexPath</span>
+            <Brand showText size={36} />
           </div>
 
         {/* Back to Home Button */}
@@ -271,7 +269,7 @@ export const Auth: React.FC = () => {
         {/* Auth Panels */}
         {isVerify ? (
           /* Verification Screen */
-          <div className="auth-panel bg-[var(--card)] border border-[var(--border)] p-8 rounded-lg space-y-6">
+          <div className="auth-panel space-y-6">
             <div className="flex items-center gap-3 text-[var(--brand-primary)]">
               <div className="p-1.5 rounded bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/20">
                 <KeyRound className="w-4 h-4" />
@@ -280,14 +278,14 @@ export const Auth: React.FC = () => {
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 p-3 bg-[#FF6577]/10 border border-[#FF6577]/20 text-[#FF6577] text-xs rounded">
+              <div className="flex items-start gap-2 p-3 bg-critical/10 border border-critical/20 text-critical text-xs rounded">
                 <AlertCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="flex items-start gap-2 p-3 bg-[#55D39A]/10 border border-[#55D39A]/20 text-[#55D39A] text-xs rounded">
+              <div className="flex items-start gap-2 p-3 bg-positive/10 border border-positive/20 text-positive text-xs rounded">
                 <CheckCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
@@ -299,7 +297,7 @@ export const Auth: React.FC = () => {
 
             <form onSubmit={handleVerify} className="space-y-5">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Verification Code</label>
+                <label className="text-[10px] font-bold text-muted uppercase tracking-widest">Verification Code</label>
                 <input
                   type="text"
                   required
@@ -327,7 +325,7 @@ export const Auth: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => { setIsVerify(false); setError(null); setSuccessMsg(null); }}
-                  className="flex items-center gap-1 text-slate-500 hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-1 text-muted hover:text-espresso transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Sign In</span>
@@ -344,7 +342,7 @@ export const Auth: React.FC = () => {
           </div>
         ) : isForgotPassword ? (
           /* Forgot Password Screen */
-          <div className="auth-panel bg-[var(--card)] border border-[var(--border)] p-8 rounded-lg space-y-6">
+          <div className="auth-panel space-y-6">
             <div className="flex items-center gap-3 text-[var(--brand-primary)]">
               <div className="p-1.5 rounded bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/20">
                 <Compass className="w-4 h-4" />
@@ -353,14 +351,14 @@ export const Auth: React.FC = () => {
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 p-3 bg-[#FF6577]/10 border border-[#FF6577]/20 text-[#FF6577] text-xs rounded">
+              <div className="flex items-start gap-2 p-3 bg-critical/10 border border-critical/20 text-critical text-xs rounded">
                 <AlertCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="flex items-start gap-2 p-3 bg-[#55D39A]/10 border border-[#55D39A]/20 text-[#55D39A] text-xs rounded">
+              <div className="flex items-start gap-2 p-3 bg-positive/10 border border-positive/20 text-positive text-xs rounded">
                 <CheckCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
@@ -372,8 +370,8 @@ export const Auth: React.FC = () => {
 
             <form onSubmit={handleForgotPassword} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Email Address</label>
-                <input
+                <label htmlFor="recovery-email" className="text-[10px] font-bold text-muted uppercase tracking-widest">Email Address</label>
+                <input id="recovery-email"
                   type="email"
                   required
                   placeholder="name@domain.com"
@@ -399,7 +397,7 @@ export const Auth: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => { setIsForgotPassword(false); setError(null); setSuccessMsg(null); }}
-                  className="flex items-center gap-1.5 text-slate-500 hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 text-muted hover:text-espresso transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back to Sign In</span>
@@ -409,7 +407,7 @@ export const Auth: React.FC = () => {
           </div>
         ) : (
           /* Login/Signup Screen */
-          <div className="auth-panel bg-[var(--card)] border border-[var(--border)] p-5 sm:p-8 rounded-xl space-y-6">
+          <div className="auth-panel space-y-6">
             <div className="auth-form-heading">
               <span className="text-xs font-semibold text-[var(--brand-primary)] uppercase tracking-wider">{isLogin ? 'Welcome back' : 'Your next step'}</span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mt-2 mb-1">{isLogin ? 'Sign in to VertexPath' : 'Create your account'}</h2>
@@ -448,14 +446,14 @@ export const Auth: React.FC = () => {
             <div className="auth-email-divider"><span>or continue with email</span></div>
 
             {error && (
-              <div className="flex items-start gap-2 p-3 bg-[#FF6577]/10 border border-[#FF6577]/20 text-[#FF6577] text-xs rounded">
+              <div className="flex items-start gap-2 p-3 bg-critical/10 border border-critical/20 text-critical text-xs rounded">
                 <AlertCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="flex items-start gap-2 p-3 bg-[#55D39A]/10 border border-[#55D39A]/20 text-[#55D39A] text-xs rounded">
+              <div className="flex items-start gap-2 p-3 bg-positive/10 border border-positive/20 text-positive text-xs rounded">
                 <CheckCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
@@ -466,8 +464,8 @@ export const Auth: React.FC = () => {
               {!isLogin && (
                 /* FULL NAME (Signup only) */
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-[var(--text-secondary)]">Full Name</label>
-                  <input
+                  <label htmlFor="auth-full-name" className="text-xs font-medium text-[var(--text-secondary)]">Full Name</label>
+                  <input id="auth-full-name"
                     type="text"
                     required
                     placeholder="Enter your name"
@@ -480,8 +478,8 @@ export const Auth: React.FC = () => {
 
               {/* EMAIL */}
               <div className="space-y-2">
-                <label className="text-xs font-medium text-[var(--text-secondary)]">Email Address</label>
-                <input
+                <label htmlFor="auth-email" className="text-xs font-medium text-[var(--text-secondary)]">Email Address</label>
+                <input id="auth-email"
                   type="email"
                   required
                   placeholder="name@domain.com"
@@ -494,7 +492,7 @@ export const Auth: React.FC = () => {
               {/* PASSWORD */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="text-xs font-medium text-[var(--text-secondary)]">Password</label>
+                  <label htmlFor="auth-password" className="text-xs font-medium text-[var(--text-secondary)]">Password</label>
                   {isLogin && (
                     <button
                       type="button"
@@ -506,7 +504,7 @@ export const Auth: React.FC = () => {
                   )}
                 </div>
                 <div className="auth-password-field relative">
-                  <input
+                  <input id="auth-password"
                     type={showPassword ? 'text' : 'password'}
                     required
                     placeholder="••••••••"
@@ -519,7 +517,7 @@ export const Auth: React.FC = () => {
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((visible) => !visible)}
-                    className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-blue-50 hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
+                    className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-paper hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -529,9 +527,9 @@ export const Auth: React.FC = () => {
               {!isLogin && (
                 /* CONFIRM PASSWORD (Signup only) */
                 <div className="space-y-2">
-                  <label className="text-xs font-medium text-[var(--text-secondary)]">Confirm Password</label>
+                  <label htmlFor="auth-confirm-password" className="text-xs font-medium text-[var(--text-secondary)]">Confirm Password</label>
                   <div className="auth-password-field relative">
-                    <input
+                    <input id="auth-confirm-password"
                       type={showConfirmPassword ? 'text' : 'password'}
                       required
                       placeholder="••••••••"
@@ -544,13 +542,13 @@ export const Auth: React.FC = () => {
                       aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
                       aria-pressed={showConfirmPassword}
                       onClick={() => setShowConfirmPassword((visible) => !visible)}
-                      className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-blue-50 hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
+                      className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-[var(--text-muted)] transition-colors hover:bg-paper hover:text-[var(--brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
                     >
                       {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
                   {confirmPassword && password !== confirmPassword && (
-                    <div className="flex items-center gap-1.5 text-xs text-[#FF6577] mt-1 font-bold">
+                    <div className="flex items-center gap-1.5 text-xs text-critical mt-1 font-bold">
                       <AlertCircle className="w-4 h-4" />
                       <span>Passwords do not match</span>
                     </div>
@@ -566,10 +564,10 @@ export const Auth: React.FC = () => {
                     {userAge !== null && (
                       <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
                         userAge < 13
-                          ? 'bg-rose-500/10 border-rose-500/30 text-rose-400'
+                          ? 'bg-rose-500/10 border-rose-500/30 text-critical'
                           : userAge < 18
-                          ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-                          : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                          ? 'bg-amber-500/10 border-amber-500/30 text-caution'
+                          : 'bg-emerald-500/10 border-emerald-500/30 text-positive'
                       }`}>
                         {userAge < 13 ? `Age ${userAge} • Under 13` : userAge < 18 ? `Age ${userAge} • Minor Developer` : `Age ${userAge} • Verified 18+`}
                       </span>
@@ -579,9 +577,9 @@ export const Auth: React.FC = () => {
 
                   {/* Under 13 COPPA Restriction */}
                   {userAge !== null && userAge < 13 && (
-                    <div className="p-3 bg-rose-500/10 border border-rose-500/25 rounded-lg text-xs text-rose-300 space-y-1">
-                      <p className="font-semibold text-rose-400">Government Age Restriction (COPPA / GDPR / DPDP)</p>
-                      <p className="text-[11px] leading-relaxed text-rose-200/80">
+                    <div className="p-3 bg-rose-500/10 border border-rose-500/25 rounded-lg text-xs text-critical space-y-1">
+                      <p className="font-semibold text-critical">Government Age Restriction (COPPA / GDPR / DPDP)</p>
+                      <p className="text-[11px] leading-relaxed text-critical">
                         In accordance with digital child data privacy regulations, users under 13 cannot register for an independent career account.
                       </p>
                     </div>
@@ -589,9 +587,9 @@ export const Auth: React.FC = () => {
 
                   {/* Minor 13-17 DPDP Consent Notice */}
                   {userAge !== null && userAge >= 13 && userAge < 18 && (
-                    <div className="p-3 bg-amber-500/10 border border-amber-500/25 rounded-lg text-xs text-amber-200 space-y-2">
-                      <p className="font-semibold text-amber-300">Parental / Guardian Consent Required</p>
-                      <p className="text-[11px] leading-relaxed text-amber-200/80">
+                    <div className="p-3 bg-amber-500/10 border border-amber-500/25 rounded-lg text-xs text-caution space-y-2">
+                      <p className="font-semibold text-caution">Parental / Guardian Consent Required</p>
+                      <p className="text-[11px] leading-relaxed text-caution">
                         Under Digital Personal Data Protection (DPDP) and child privacy guidelines, minors under 18 may use VertexPath for educational career training with parental or guardian consent.
                       </p>
                       <label className="flex items-start gap-2 pt-1 cursor-pointer select-none">
@@ -602,7 +600,7 @@ export const Auth: React.FC = () => {
                           onChange={(e) => setParentalConsent(e.target.checked)}
                           className="w-3.5 h-3.5 rounded border-[var(--border)] bg-[var(--bg-primary)] text-[var(--brand-primary)] focus:ring-[var(--brand-primary)] mt-0.5"
                         />
-                        <span className="text-[11px] font-medium text-amber-100">
+                        <span className="text-[11px] font-medium text-caution">
                           My parent or legal guardian has reviewed and approved my registration.
                         </span>
                       </label>
@@ -619,7 +617,7 @@ export const Auth: React.FC = () => {
                     type="checkbox"
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
-                    className="w-4 h-4 rounded border-[var(--border)] bg-[var(--bg-primary)] text-[var(--brand-primary)] focus:ring-[var(--brand-primary)] focus:ring-offset-[#111318] cursor-pointer mt-0.5"
+                    className="w-4 h-4 rounded border-[var(--border)] bg-[var(--bg-primary)] text-[var(--brand-primary)] focus:ring-[var(--brand-primary)] focus:ring-offset-white cursor-pointer mt-0.5"
                   />
                   <label htmlFor="agreeTerms" className="text-xs text-[var(--text-secondary)] leading-normal select-none">
                     I agree to the{' '}

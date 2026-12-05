@@ -122,7 +122,7 @@ export const Chat: React.FC = () => {
         return (
           <strong 
             key={index} 
-            className="font-extrabold text-[#F4F4F5]"
+            className="font-extrabold text-ink"
           >
             {part}
           </strong>
@@ -138,19 +138,19 @@ export const Chat: React.FC = () => {
       const trimmed = line.trim();
 
       if (trimmed === '---') {
-        return <hr key={lineIndex} className="border-[#25262D] my-4" />;
+        return <hr key={lineIndex} className="border-line my-4" />;
       }
 
       if (trimmed.startsWith('#### ')) {
         return (
-          <h6 key={lineIndex} className="text-[10px] font-bold text-[#A1A1AA] mt-3 mb-1.5 uppercase tracking-widest">
+          <h6 key={lineIndex} className="text-[10px] font-bold text-muted mt-3 mb-1.5 uppercase tracking-widest">
             {parseInlineFormatting(trimmed.substring(5))}
           </h6>
         );
       }
       if (trimmed.startsWith('### ')) {
         return (
-          <h5 key={lineIndex} className="text-xs font-bold text-[#F4F4F5] mt-4 mb-2">
+          <h5 key={lineIndex} className="text-xs font-bold text-ink mt-4 mb-2">
             {parseInlineFormatting(trimmed.substring(4))}
           </h5>
         );
@@ -165,7 +165,7 @@ export const Chat: React.FC = () => {
 
       if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
         return (
-          <li key={lineIndex} className="ml-4 my-1 text-[#A1A1AA] leading-relaxed text-xs list-disc">
+          <li key={lineIndex} className="ml-4 my-1 text-muted leading-relaxed text-xs list-disc">
             {parseInlineFormatting(trimmed.substring(2))}
           </li>
         );
@@ -176,7 +176,7 @@ export const Chat: React.FC = () => {
       }
 
       return (
-        <p key={lineIndex} className="text-[#A1A1AA] leading-relaxed text-xs my-1">
+        <p key={lineIndex} className="text-muted leading-relaxed text-xs my-1">
           {parseInlineFormatting(line)}
         </p>
       );
@@ -225,26 +225,26 @@ export const Chat: React.FC = () => {
         const tableData = parseMarkdownTable(currentTableLines.join('\n'));
         if (tableData) {
           blocks.push(
-            <div key={`table-${blocks.length}`} className="my-4 overflow-x-auto border border-[#25262D] bg-[#111318] rounded-lg">
-              <table className="min-w-full divide-y divide-slate-900 text-xs">
-                <thead className="bg-[#11151D]">
+            <div key={`table-${blocks.length}`} className="my-4 overflow-x-auto border border-line bg-sand rounded-lg">
+              <table className="min-w-full divide-y divide-hairline text-xs">
+                <thead className="bg-sand">
                   <tr>
                     {tableData.headers.map((h, i) => (
-                      <th key={i} className="px-4 py-2 text-left font-bold text-[#F4F4F5] uppercase tracking-wider">
+                      <th key={i} className="px-4 py-2 text-left font-bold text-ink uppercase tracking-wider">
                         {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-900 font-medium">
+                <tbody className="divide-y divide-hairline font-medium">
                   {tableData.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="hover:bg-[#11151D]/20">
+                    <tr key={rIdx} className="hover:bg-sand/20">
                       {row.map((cell, cIdx) => {
                         const isAction = cell.includes('[') && cell.includes(']');
                         const cleanCell = cell.replace(/\[(.*?)\]/g, '$1');
 
                         return (
-                          <td key={cIdx} className="px-4 py-2.5 text-[#A1A1AA] whitespace-nowrap">
+                          <td key={cIdx} className="px-4 py-2.5 text-muted whitespace-nowrap">
                             {isAction ? (
                               <button className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--brand-primary)] hover:text-[var(--brand-hover)] cursor-pointer">
                                 {cleanCell}
@@ -300,24 +300,24 @@ export const Chat: React.FC = () => {
         const blockId = `${msgId}-code-${index}`;
 
         return (
-          <div key={index} className="my-4 rounded border border-[#25262D] bg-[#111318] font-mono text-[11px]">
-            <div className="flex items-center justify-between px-4 py-1.5 bg-[#11151D] border-b border-[#25262D] text-slate-400">
+          <div key={index} className="my-4 rounded border border-line bg-sand font-mono text-[11px]">
+            <div className="flex items-center justify-between px-4 py-1.5 bg-sand border-b border-line text-muted">
               <span className="flex items-center gap-1.5 text-[9px] uppercase font-bold text-[var(--brand-primary)]">
                 <Terminal className="w-3.5 h-3.5" />
                 {codeLang}
               </span>
               <button 
                 onClick={() => copyToClipboard(codeText, blockId)}
-                className="flex items-center gap-1 hover:text-[#F4F4F5] transition-colors cursor-pointer text-[10px]"
+                className="flex items-center gap-1 hover:text-ink transition-colors cursor-pointer text-[10px]"
               >
                 {copiedId === blockId ? (
-                  <span className="text-[#55D39A]">Copied</span>
+                  <span className="text-positive">Copied</span>
                 ) : (
                   <span>Copy</span>
                 )}
               </button>
             </div>
-            <pre className="p-4 overflow-x-auto text-[#cbd5e1]"><code>{codeText.trim()}</code></pre>
+            <pre className="p-4 overflow-x-auto text-muted"><code>{codeText.trim()}</code></pre>
           </div>
         );
       }
@@ -334,7 +334,7 @@ export const Chat: React.FC = () => {
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 h-[calc(100vh-10rem)] min-h-[500px] items-start">
       
       {/* Sidebar Panel - Conversation List (Hidden on Mobile) */}
-      <div className="hidden md:flex bg-[#15161C] border border-[#25262D] p-4 rounded-lg flex-col h-full md:col-span-1 space-y-4">
+      <div className="hidden md:flex bg-panel border border-line p-4 rounded-lg flex-col h-full md:col-span-1 space-y-4">
         
         {/* Create Chat */}
         <form onSubmit={handleCreateChat} className="flex gap-2">
@@ -344,7 +344,7 @@ export const Chat: React.FC = () => {
             placeholder="New chat title..."
             value={newChatTitle}
             onChange={(e) => setNewChatTitle(e.target.value)}
-            className="flex-1 min-w-0 px-3 py-2 bg-[#111318] border border-[#25262D] rounded text-xs text-[#F4F4F5]"
+            className="flex-1 min-w-0 px-3 py-2 bg-sand border border-line rounded text-xs text-ink"
           />
           <button 
             type="submit" 
@@ -361,7 +361,7 @@ export const Chat: React.FC = () => {
             </div>
           ) : !conversations || conversations.length === 0 ? (
             <div className="text-center py-6">
-              <p className="text-[11px] text-slate-500">No chats initiated yet.</p>
+              <p className="text-[11px] text-muted">No chats initiated yet.</p>
             </div>
           ) : (
             conversations.map((conv: any) => (
@@ -371,8 +371,8 @@ export const Chat: React.FC = () => {
                 className={`
                   flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold cursor-pointer border transition-all group
                   ${activeConvId === conv.id 
-                    ? 'bg-[#11151D] border-[#25262D] text-[#F4F4F5]' 
-                    : 'text-[#A1A1AA] bg-transparent border-transparent hover:text-[#F4F4F5] hover:bg-[#11151D]/40'}
+                    ? 'bg-sand border-line text-ink'
+                    : 'text-muted bg-transparent border-transparent hover:text-ink hover:bg-sand/40'}
                 `}
               >
                 <div className="flex items-center gap-2 truncate">
@@ -384,7 +384,7 @@ export const Chat: React.FC = () => {
                     e.stopPropagation();
                     deleteConvMutation.mutate(conv.id);
                   }}
-                  className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-[#FF6577] p-1 transition-opacity cursor-pointer"
+                  className="opacity-0 group-hover:opacity-100 text-muted hover:text-critical p-1 transition-opacity cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -395,13 +395,13 @@ export const Chat: React.FC = () => {
       </div>
 
       {/* Main Chat Terminal */}
-      <div className="bg-[#15161C] border border-[#25262D] flex flex-col h-full md:col-span-3 rounded-lg overflow-hidden">
+      <div className="bg-panel border border-line flex flex-col h-full md:col-span-3 rounded-lg overflow-hidden">
         
         {/* Desktop & Mobile Header Bar */}
-        <div className="p-3 border-b border-[#25262D] flex items-center justify-between gap-3 bg-[#111318]">
+        <div className="p-3 border-b border-line flex items-center justify-between gap-3 bg-sand">
           <div className="flex items-center gap-2">
             <Bot className="w-4 h-4 text-[var(--brand-primary)]" />
-            <span className="text-xs font-bold text-[#F4F4F5]">
+            <span className="text-xs font-bold text-ink">
               {conversations?.find((c: any) => c.id === activeConvId)?.title || "Career Coach Assistant"}
             </span>
           </div>
@@ -422,7 +422,7 @@ export const Chat: React.FC = () => {
                   a.click();
                   URL.revokeObjectURL(url);
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-slate-400 hover:text-[#F4F4F5] bg-[#11151D] hover:bg-[#1A202C] border border-[#25262D] rounded transition-all cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-muted hover:text-ink bg-sand hover:bg-sand border border-line rounded transition-all cursor-pointer"
                 title="Export session as Markdown"
               >
                 <Download className="w-3 h-3 text-[var(--brand-primary)]" />
@@ -436,11 +436,11 @@ export const Chat: React.FC = () => {
         <div ref={messageContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 custom-scrollbar">
           {!activeConvId ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-16 space-y-3">
-              <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-lg">
+              <div className="p-3 bg-sand border border-line rounded-lg">
                 <MessageSquare className="w-8 h-8 text-[var(--brand-primary)]" />
               </div>
-              <h4 className="text-base font-bold text-[#F4F4F5]">VertexPath Career Coach</h4>
-              <p className="text-xs text-[#A1A1AA] max-w-xs leading-normal">
+              <h4 className="text-base font-bold text-ink">VertexPath Career Coach</h4>
+              <p className="text-xs text-muted max-w-xs leading-normal">
                 Select a conversation history from the sidebar or start a new chat below to begin coaching.
               </p>
             </div>
@@ -450,12 +450,12 @@ export const Chat: React.FC = () => {
             </div>
           ) : !messages || messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-12 space-y-4">
-              <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-xl w-fit mx-auto shadow-inner">
+              <div className="p-3 bg-sand border border-line rounded-xl w-fit mx-auto shadow-inner">
                 <Sparkles className="w-6 h-6 text-[var(--brand-primary)]" />
               </div>
               <div className="space-y-1">
-                <h5 className="text-sm font-bold text-[#F4F4F5]">Ask your Career Coach anything</h5>
-                <p className="text-[11px] text-[#A1A1AA] max-w-sm">Tap any prompt below to jumpstart your career strategy session:</p>
+                <h5 className="text-sm font-bold text-ink">Ask your Career Coach anything</h5>
+                <p className="text-[11px] text-muted max-w-sm">Tap any prompt below to jumpstart your career strategy session:</p>
               </div>
 
               {/* Quick Prompt Chips */}
@@ -474,7 +474,7 @@ export const Chat: React.FC = () => {
                         sendMessageMutation.mutate({ convId: activeConvId, content: promptText });
                       }
                     }}
-                    className="p-3 bg-[#11151D] hover:bg-[#1A202C] border border-[#25262D] hover:border-[var(--brand-primary)]/40 text-left text-[11px] text-[#F4F4F5] rounded-lg transition-all cursor-pointer shadow-sm hover:shadow-[var(--brand-primary)]/10"
+                    className="p-3 bg-sand hover:bg-sand border border-line hover:border-[var(--brand-primary)]/40 text-left text-[11px] text-ink rounded-lg transition-all cursor-pointer shadow-sm hover:shadow-[var(--brand-primary)]/10"
                   >
                     {promptText}
                   </button>
@@ -492,8 +492,8 @@ export const Chat: React.FC = () => {
                   <div className={`
                     max-w-[85%] rounded-lg p-3.5 text-xs leading-relaxed border shadow-md
                     ${isAi 
-                      ? 'bg-[#111318] border-[#25262D]/80 rounded-tl-none text-[#F4F4F5]' 
-                      : 'bg-[#11151D] border-[#25262D] text-[#F4F4F5] rounded-tr-none'}
+                      ? 'bg-sand border-line/80 rounded-tl-none text-ink'
+                      : 'bg-sand border-line text-ink rounded-tr-none'}
                   `}>
                     {renderMessageContent(msg.content, msg.id)}
                   </div>
@@ -505,7 +505,7 @@ export const Chat: React.FC = () => {
           {/* Pending response loader */}
           {sendMessageMutation.isPending && (
             <div className="flex gap-3 items-start justify-start">
-              <div className="bg-[#111318] border border-[#25262D] rounded-lg rounded-tl-none p-3.5 flex items-center gap-2 shadow-md">
+              <div className="bg-sand border border-line rounded-lg rounded-tl-none p-3.5 flex items-center gap-2 shadow-md">
                 <Loader2 className="w-4 h-4 animate-spin text-[var(--brand-primary)]" />
                 <span className="text-[11px] text-[var(--brand-primary)] font-semibold animate-pulse">VertexPath is thinking & formulating response...</span>
               </div>
@@ -515,7 +515,7 @@ export const Chat: React.FC = () => {
 
         {/* Input Form Bar */}
         {activeConvId && (
-          <div className="p-4 border-t border-[#25262D] bg-[#111318]/50">
+          <div className="p-4 border-t border-line bg-sand/50">
             <form onSubmit={handleSendMessage} className="flex gap-2">
               <input
                 type="text"
@@ -524,12 +524,12 @@ export const Chat: React.FC = () => {
                 placeholder="Ask Career Coach coaching tips or architectural tradeoffs..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                className="flex-1 min-w-0 px-4 py-3 bg-[#111318] border border-[#25262D] rounded-lg text-xs text-[#F4F4F5] focus:outline-none focus:border-[var(--brand-primary)] placeholder-slate-600"
+                className="flex-1 min-w-0 px-4 py-3 bg-sand border border-line rounded-lg text-xs text-ink focus:outline-none focus:border-[var(--brand-primary)] placeholder-slate-600"
               />
               <button 
                 type="submit" 
                 disabled={!inputText.trim() || sendMessageMutation.isPending}
-                className="px-6 py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center shadow-lg shadow-[var(--brand-primary)]/20 shrink-0"
+                className="px-6 py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center shadow-panel shadow-[var(--brand-primary)]/20 shrink-0"
               >
                 <span>Send</span>
               </button>

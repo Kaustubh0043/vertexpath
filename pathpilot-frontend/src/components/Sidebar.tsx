@@ -19,7 +19,7 @@ import {
   User,
   LogOut
 } from 'lucide-react';
-import { NeonLogo } from './NeonLogo';
+import { Brand } from './Brand';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -104,16 +104,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
 
       <aside
         className={`
-          fixed top-0 bottom-0 left-0 z-50 flex flex-col w-64 bg-[#FFFFFF] border-r border-[#E5E7EB] transition-transform duration-200 ease-out
+          fixed top-0 bottom-0 left-0 z-50 flex flex-col w-64 bg-panel border-r border-hairline transition-transform duration-200 ease-out
           lg:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
         {/* Logo Section */}
-        <div className="flex items-center justify-between px-5 h-16 border-b border-[#E5E7EB] shrink-0">
+        <div className="flex items-center justify-between px-5 h-16 border-b border-hairline shrink-0">
           <NavLink to="/dashboard" className="flex items-center gap-2">
-            <NeonLogo size={34} showText />
+            <Brand size={34} showText />
           </NavLink>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#F1F5F9] border border-[#E5E7EB] text-[#64748B]">
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sand border border-hairline text-muted">
             v2.4
           </span>
         </div>
@@ -122,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
         <nav className="flex-1 px-3 py-4 space-y-4 overflow-y-auto custom-scrollbar">
           {navSections.map((section) => (
             <div key={section.title} className="space-y-1">
-              <h4 className="px-2.5 text-[11px] font-medium text-[#94A3B8] tracking-wide">
+              <h4 className="px-2.5 text-[11px] font-medium text-muted tracking-wide">
                 {section.title}
               </h4>
               <div className="space-y-0.5">
@@ -153,8 +153,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
                     className={({ isActive }) => `
                       relative flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all duration-150 group
                       ${isActive && !item.path.includes('#')
-                        ? 'text-[#2563EB] bg-[#EFF6FF] font-semibold border border-[#DBEAFE]'
-                        : 'text-[#64748B] hover:text-[#1D4ED8] hover:bg-[#F8FAFC] font-medium border border-transparent'}
+                        ? 'text-espresso bg-sand font-semibold border border-line'
+                        : 'text-muted hover:text-espresso hover:bg-paper font-medium border border-transparent'}
                     `}
                   >
                     {({ isActive }) => (
@@ -162,8 +162,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
                         <item.icon
                           className={`w-4 h-4 shrink-0 transition-colors ${
                             isActive && !item.path.includes('#')
-                              ? 'text-[#2563EB] fill-[#2563EB]/10'
-                              : 'text-[#64748B] group-hover:text-[#0F172A]'
+                              ? 'text-espresso fill-espresso/10'
+                              : 'text-muted group-hover:text-espresso'
                           }`}
                         />
                         <span className="truncate">{item.name}</span>
@@ -177,9 +177,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
         </nav>
 
         {/* Bottom Account & Sign Out Section (Medesk style) */}
-        <div className="mt-auto border-t border-[#E5E7EB] bg-[#FFFFFF] shrink-0 p-3 space-y-2">
-          <p className="px-2 text-[11px] font-medium text-[#94A3B8]">Account</p>
-          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-[#F8FAFC] transition-colors">
+        <div className="mt-auto border-t border-hairline bg-panel shrink-0 p-3 space-y-2">
+          <p className="px-2 text-[11px] font-medium text-muted">Account</p>
+          <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-lg hover:bg-paper transition-colors">
             <button
               type="button"
               onClick={() => setShowAvatarModal(true)}
@@ -192,13 +192,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
               </span>
             </button>
             <NavLink to="/dashboard/profile" className="min-w-0 flex-1">
-              <p className="font-semibold text-xs text-[#0F172A] truncate">{user?.fullName || 'Developer'}</p>
-              <p className="text-[11px] text-[#64748B] truncate">{user?.email}</p>
+              <p className="font-semibold text-xs text-espresso truncate">{user?.fullName || 'Developer'}</p>
+              <p className="text-[11px] text-muted truncate">{user?.email}</p>
             </NavLink>
             <button
               onClick={handleLogout}
               title="Sign Out"
-              className="p-1.5 text-[#64748B] hover:text-[#EF4444] hover:bg-[#FEF2F2] rounded-md transition-colors cursor-pointer shrink-0"
+              className="p-1.5 text-muted hover:text-critical hover:bg-critical/10 rounded-md transition-colors cursor-pointer shrink-0"
             >
               <LogOut className="w-4 h-4" />
             </button>

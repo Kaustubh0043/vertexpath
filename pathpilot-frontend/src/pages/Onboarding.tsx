@@ -10,7 +10,7 @@ import {
   Loader2, 
   Compass
 } from 'lucide-react';
-import { NeonLogo } from '../components/NeonLogo';
+import { Brand } from '../components/Brand';
 import { Background3D } from '../components/Background3D';
 
 export const Onboarding: React.FC = () => {
@@ -258,49 +258,49 @@ export const Onboarding: React.FC = () => {
 
   if (showSummary) {
     return (
-      <div className="relative isolate min-h-screen bg-transparent text-[#F4F4F5] flex flex-col items-center justify-center p-6 selection:bg-[var(--brand-primary)]/30 selection:text-white">
+      <div className="relative isolate min-h-screen bg-transparent text-ink flex flex-col items-center justify-center p-6 selection:bg-[var(--brand-primary)]/30 selection:text-ink">
         <Background3D variant="app" />
         <div className="aurora-container">
           <div className="cyber-grid-2d" />
         </div>
 
-        <div className="w-full max-w-2xl bg-[#15161C]/45 border border-[#25262D] rounded-lg p-8 space-y-8 relative z-10 animate-fade-up-header backdrop-blur-md">
-          <div className="space-y-2 text-center pb-4 border-b border-[#25262D]">
+        <div className="w-full max-w-2xl bg-panel/45 border border-line rounded-lg p-8 space-y-8 relative z-10 animate-fade-up-header backdrop-blur-md">
+          <div className="space-y-2 text-center pb-4 border-b border-line">
             <span className="text-[10px] font-bold text-[var(--brand-primary)] tracking-[0.2em] uppercase">Onboarding Complete</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F4F4F5] tracking-tight">Your path is ready.</h2>
-            <p className="text-xs text-[#A1A1AA] max-w-md mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Your path is ready.</h2>
+            <p className="text-xs text-muted max-w-md mx-auto">
               VertexPath has configured a personalized dashboard, checklist blueprint, and interview mock coach to align with your targets.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs border-b border-[#25262D] pb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs border-b border-line pb-6">
             <div className="space-y-4">
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Target Role</span>
-                <p className="font-semibold text-[#F4F4F5]">{careerGoal === 'Other' ? customCareerGoal : careerGoal}</p>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Target Role</span>
+                <p className="font-semibold text-ink">{careerGoal === 'Other' ? customCareerGoal : careerGoal}</p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Experience Level</span>
-                <p className="font-semibold text-[#F4F4F5]">{experienceLevel}</p>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Experience Level</span>
+                <p className="font-semibold text-ink">{experienceLevel}</p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Primary Objective</span>
-                <p className="font-semibold text-[#F4F4F5]">{careerObjective}</p>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Primary Objective</span>
+                <p className="font-semibold text-ink">{careerObjective}</p>
               </div>
             </div>
 
             <div className="space-y-4">
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Focus Areas / Gaps</span>
-                <p className="font-semibold text-[#F4F4F5]">{selectedGaps.slice(0, 3).join(', ')}</p>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Focus Areas / Gaps</span>
+                <p className="font-semibold text-ink">{selectedGaps.slice(0, 3).join(', ')}</p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Weekly Time Commitment</span>
-                <p className="font-semibold text-[#F4F4F5]">{weeklyCommitment}</p>
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Weekly Time Commitment</span>
+                <p className="font-semibold text-ink">{weeklyCommitment}</p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Draft Technologies</span>
-                <p className="font-semibold text-[#F4F4F5] truncate max-w-[200px]">
+                <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Draft Technologies</span>
+                <p className="font-semibold text-ink truncate max-w-[200px]">
                   {selectedTechs.length > 0 ? selectedTechs.join(', ') : 'None selected'}
                 </p>
               </div>
@@ -310,32 +310,32 @@ export const Onboarding: React.FC = () => {
           <div className="space-y-4">
             <span className="text-[10px] font-mono font-bold text-[var(--brand-primary)] tracking-wider uppercase">YOUR FIRST PATH</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3.5 bg-[#111318] border border-[#25262D] rounded flex gap-3 items-start">
+              <div className="p-3.5 bg-sand border border-line rounded flex gap-3 items-start">
                 <span className="text-[var(--brand-primary)] font-mono text-xs font-bold">01</span>
                 <div className="space-y-0.5">
-                  <p className="text-xs font-bold text-[#F4F4F5]">Analyze Baseline Profile</p>
-                  <p className="text-[10px] text-slate-500">Scan technical signals on your resume</p>
+                  <p className="text-xs font-bold text-ink">Analyze Baseline Profile</p>
+                  <p className="text-[10px] text-muted">Scan technical signals on your resume</p>
                 </div>
               </div>
-              <div className="p-3.5 bg-[#111318] border border-[#25262D] rounded flex gap-3 items-start">
+              <div className="p-3.5 bg-sand border border-line rounded flex gap-3 items-start">
                 <span className="text-[var(--brand-primary)] font-mono text-xs font-bold">02</span>
                 <div className="space-y-0.5">
-                  <p className="text-xs font-bold text-[#F4F4F5]">Close Skill Gaps</p>
-                  <p className="text-[10px] text-slate-500">Build structure around {selectedGaps[0] || 'Technical Skills'}</p>
+                  <p className="text-xs font-bold text-ink">Close Skill Gaps</p>
+                  <p className="text-[10px] text-muted">Build structure around {selectedGaps[0] || 'Technical Skills'}</p>
                 </div>
               </div>
-              <div className="p-3.5 bg-[#111318] border border-[#25262D] rounded flex gap-3 items-start">
+              <div className="p-3.5 bg-sand border border-line rounded flex gap-3 items-start">
                 <span className="text-[var(--brand-primary)] font-mono text-xs font-bold">03</span>
                 <div className="space-y-0.5">
-                  <p className="text-xs font-bold text-[#F4F4F5]">Build Blueprint Proof</p>
-                  <p className="text-[10px] text-slate-500">Generate scaffolding for a target stack</p>
+                  <p className="text-xs font-bold text-ink">Build Blueprint Proof</p>
+                  <p className="text-[10px] text-muted">Generate scaffolding for a target stack</p>
                 </div>
               </div>
-              <div className="p-3.5 bg-[#111318] border border-[#25262D] rounded flex gap-3 items-start">
+              <div className="p-3.5 bg-sand border border-line rounded flex gap-3 items-start">
                 <span className="text-[var(--brand-primary)] font-mono text-xs font-bold">04</span>
                 <div className="space-y-0.5">
-                  <p className="text-xs font-bold text-[#F4F4F5]">Technical Simulations</p>
-                  <p className="text-[10px] text-slate-500">Practice mock questions with strict grader</p>
+                  <p className="text-xs font-bold text-ink">Technical Simulations</p>
+                  <p className="text-[10px] text-muted">Practice mock questions with strict grader</p>
                 </div>
               </div>
             </div>
@@ -359,7 +359,7 @@ export const Onboarding: React.FC = () => {
             <button
               onClick={() => setShowSummary(false)}
               disabled={isSubmitting}
-              className="px-6 py-3.5 bg-transparent border border-[#25262D] hover:border-[#25262D] text-[#F4F4F5] text-xs font-bold rounded transition-all cursor-pointer"
+              className="px-6 py-3.5 bg-transparent border border-line hover:border-line text-ink text-xs font-bold rounded transition-all cursor-pointer"
             >
               EDIT MY ANSWERS
             </button>
@@ -370,7 +370,7 @@ export const Onboarding: React.FC = () => {
   }
 
   return (
-    <div className="relative isolate min-h-screen bg-transparent text-[#F4F4F5] flex flex-col items-center justify-center p-6 selection:bg-[var(--brand-primary)]/30 selection:text-white">
+    <div className="relative isolate min-h-screen bg-transparent text-ink flex flex-col items-center justify-center p-6 selection:bg-[var(--brand-primary)]/30 selection:text-ink">
       <Background3D variant="app" />
       
       {/* Background patterns */}
@@ -378,19 +378,19 @@ export const Onboarding: React.FC = () => {
         <div className="cyber-grid-2d" />
       </div>
 
-      <div className="w-full max-w-3xl bg-[#15161C]/45 border border-[#25262D] rounded-lg p-8 space-y-8 relative z-10 animate-fade-up-header backdrop-blur-md">
+      <div className="w-full max-w-3xl bg-panel/45 border border-line rounded-lg p-8 space-y-8 relative z-10 animate-fade-up-header backdrop-blur-md">
         
         {/* Onboarding Header */}
-        <div className="flex justify-between items-center border-b border-[#25262D] pb-4">
+        <div className="flex justify-between items-center border-b border-line pb-4">
           <div className="flex items-center gap-2.5">
-            <NeonLogo className="w-7 h-7" />
-            <span className="text-sm font-bold tracking-tight text-[#F4F4F5]">VertexPath Setup</span>
+            <Brand className="w-7 h-7" />
+            <span className="text-sm font-bold tracking-tight text-ink">VertexPath Setup</span>
           </div>
-          <span className="text-xs text-slate-400 font-semibold">{progressSteps[currentStep - 1].num} / 05</span>
+          <span className="text-xs text-muted font-semibold">{progressSteps[currentStep - 1].num} / 05</span>
         </div>
 
         {/* Minimal Progress Line */}
-        <div className="w-full h-[1px] bg-slate-900 relative">
+        <div className="w-full h-[1px] bg-line relative">
           <div 
             className="absolute left-0 top-0 h-full bg-[var(--brand-primary)] transition-all duration-300"
             style={{ width: `${(currentStep / 5) * 100}%` }}
@@ -404,8 +404,8 @@ export const Onboarding: React.FC = () => {
           {currentStep === 1 && (
             <div className="space-y-6">
               <div className="space-y-1.5 text-left">
-                <h3 className="onboarding-step-heading text-[#F4F4F5]">Where do you want your career to go?</h3>
-                <p className="text-xs text-slate-400 font-medium">Choose the direction you're currently aiming for. You can change this later.</p>
+                <h3 className="onboarding-step-heading text-ink">Where do you want your career to go?</h3>
+                <p className="text-xs text-muted font-medium">Choose the direction you're currently aiming for. You can change this later.</p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -415,8 +415,8 @@ export const Onboarding: React.FC = () => {
                     onClick={() => setCareerGoal(opt)}
                     className={`p-3 text-left border rounded text-xs transition-all cursor-pointer ${
                       careerGoal === opt 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-400 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -426,7 +426,7 @@ export const Onboarding: React.FC = () => {
 
               {careerGoal === 'Other' && (
                 <div className="space-y-1 text-left animate-fade-in">
-                  <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">What role are you targeting?</span>
+                  <span className="text-[10px] font-semibold text-muted uppercase tracking-wider">What role are you targeting?</span>
                   <input
                     type="text"
                     required
@@ -444,8 +444,8 @@ export const Onboarding: React.FC = () => {
           {currentStep === 2 && (
             <div className="space-y-6">
               <div className="space-y-1.5 text-left">
-                <h3 className="onboarding-step-heading text-[#F4F4F5]">Where are you right now?</h3>
-                <p className="text-xs text-slate-400 font-medium">Select your experience level parameters.</p>
+                <h3 className="onboarding-step-heading text-ink">Where are you right now?</h3>
+                <p className="text-xs text-muted font-medium">Select your experience level parameters.</p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -455,8 +455,8 @@ export const Onboarding: React.FC = () => {
                     onClick={() => setExperienceLevel(opt)}
                     className={`p-3 text-left border rounded text-xs transition-all cursor-pointer ${
                       experienceLevel === opt 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-400 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -464,13 +464,13 @@ export const Onboarding: React.FC = () => {
                 ))}
               </div>
 
-              <div className="space-y-3 text-left border-t border-[#25262D] pt-6">
+              <div className="space-y-3 text-left border-t border-line pt-6">
                 <div>
-                  <h4 className="text-xs font-bold text-[#F4F4F5]">What are you currently working with?</h4>
-                  <p className="text-[10px] text-slate-400 font-medium">Select languages or frameworks you know. (Optional)</p>
+                  <h4 className="text-xs font-bold text-ink">What are you currently working with?</h4>
+                  <p className="text-[10px] text-muted font-medium">Select languages or frameworks you know. (Optional)</p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 max-h-[140px] overflow-y-auto p-1 border border-[#25262D] rounded bg-slate-950/20 custom-scrollbar">
+                <div className="flex flex-wrap gap-2 max-h-[140px] overflow-y-auto p-1 border border-line rounded bg-paper custom-scrollbar">
                   {techOptions.map(tech => {
                     const isSelected = selectedTechs.includes(tech);
                     return (
@@ -480,7 +480,7 @@ export const Onboarding: React.FC = () => {
                         className={`px-3 py-1.5 border rounded-full text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                           isSelected 
                             ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/15 text-[var(--brand-primary)]' 
-                            : 'border-[#25262D] bg-transparent text-slate-400 hover:border-[#25262D]'
+                            : 'border-line bg-transparent text-muted hover:border-line'
                         }`}
                       >
                         {isSelected && <Check className="w-3 h-3" />}
@@ -513,8 +513,8 @@ export const Onboarding: React.FC = () => {
           {currentStep === 3 && (
             <div className="space-y-6">
               <div className="space-y-1.5 text-left">
-                <h3 className="onboarding-step-heading text-[#F4F4F5]">What are you trying to achieve next?</h3>
-                <p className="text-xs text-slate-400 font-medium">Choose your primary next destination goal.</p>
+                <h3 className="onboarding-step-heading text-ink">What are you trying to achieve next?</h3>
+                <p className="text-xs text-muted font-medium">Choose your primary next destination goal.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -524,8 +524,8 @@ export const Onboarding: React.FC = () => {
                     onClick={() => setCareerObjective(opt)}
                     className={`p-3 text-left border rounded text-xs transition-all cursor-pointer ${
                       careerObjective === opt 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-400 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -539,8 +539,8 @@ export const Onboarding: React.FC = () => {
           {currentStep === 4 && (
             <div className="space-y-6">
               <div className="space-y-1.5 text-left">
-                <h3 className="onboarding-step-heading text-[#F4F4F5]">What's holding you back?</h3>
-                <p className="text-xs text-slate-400 font-medium">Choose the areas where you want VertexPath to help most.</p>
+                <h3 className="onboarding-step-heading text-ink">What's holding you back?</h3>
+                <p className="text-xs text-muted font-medium">Choose the areas where you want VertexPath to help most.</p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -552,8 +552,8 @@ export const Onboarding: React.FC = () => {
                       onClick={() => handleGapToggle(opt)}
                       className={`p-3 text-left border rounded text-xs transition-all cursor-pointer ${
                         isSelected 
-                          ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                          : 'border-[#25262D] bg-transparent text-slate-400 hover:border-[#25262D]'
+                          ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                          : 'border-line bg-transparent text-muted hover:border-line'
                       }`}
                     >
                       {opt}
@@ -568,8 +568,8 @@ export const Onboarding: React.FC = () => {
           {currentStep === 5 && (
             <div className="space-y-6">
               <div className="space-y-1.5 text-left">
-                <h3 className="onboarding-step-heading text-[#F4F4F5]">How much time can you realistically commit?</h3>
-                <p className="text-xs text-slate-400 font-medium">Choose what you can consistently maintain, not your ideal schedule.</p>
+                <h3 className="onboarding-step-heading text-ink">How much time can you realistically commit?</h3>
+                <p className="text-xs text-muted font-medium">Choose what you can consistently maintain, not your ideal schedule.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -579,8 +579,8 @@ export const Onboarding: React.FC = () => {
                     onClick={() => setWeeklyCommitment(opt)}
                     className={`p-3 text-center border rounded text-xs transition-all cursor-pointer ${
                       weeklyCommitment === opt 
-                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-[#F4F4F5]' 
-                        : 'border-[#25262D] bg-transparent text-slate-400 hover:border-[#25262D]'
+                        ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)]/5 text-ink'
+                        : 'border-line bg-transparent text-muted hover:border-line'
                     }`}
                   >
                     {opt}
@@ -588,9 +588,9 @@ export const Onboarding: React.FC = () => {
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[#25262D] pt-6 text-left">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-line pt-6 text-left">
                 <div className="space-y-1">
-                  <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Preferred Learning Style (Optional)</span>
+                  <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Preferred Learning Style (Optional)</span>
                   <select
                     value={learningStyle}
                     onChange={(e) => setLearningStyle(e.target.value)}
@@ -606,7 +606,7 @@ export const Onboarding: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Job Location Preference (Optional)</span>
+                  <span className="text-[9px] font-bold text-muted uppercase tracking-widest">Job Location Preference (Optional)</span>
                   <input
                     type="text"
                     placeholder="e.g. Remote, India, Relocation"
@@ -622,11 +622,11 @@ export const Onboarding: React.FC = () => {
         </div>
 
         {/* Wizard Controls */}
-        <div className="flex justify-between items-center border-t border-[#25262D] pt-4">
+        <div className="flex justify-between items-center border-t border-line pt-4">
           <button
             onClick={handleBack}
             disabled={currentStep === 1}
-            className="flex items-center gap-1 text-xs font-bold text-slate-450 hover:text-white disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
+            className="flex items-center gap-1 text-xs font-bold text-muted hover:text-espresso disabled:opacity-30 disabled:pointer-events-none cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>BACK</span>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { NeonLogo } from './NeonLogo';
+import { Brand } from './Brand';
 
 interface LandingIntroProps {
   userName?: string;
@@ -115,7 +115,7 @@ export const LandingIntro: React.FC<LandingIntroProps> = ({ userName, onComplete
 
       <div className="relative z-10 flex flex-col items-center text-center max-w-2xl">
         <div ref={logoRef} className="mb-6">
-          <NeonLogo size={54} />
+          <Brand size={54} />
         </div>
 
         <h1

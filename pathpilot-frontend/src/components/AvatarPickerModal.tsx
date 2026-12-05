@@ -72,7 +72,7 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-lg shadow-panel overflow-hidden flex flex-col max-h-[90vh]">
         
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--border)] flex items-center justify-between">
@@ -230,7 +230,7 @@ export const AvatarPickerModal: React.FC<AvatarPickerModalProps> = ({
               window.dispatchEvent(new Event('userAvatarUpdated'));
               onClose();
             }}
-            className="text-xs text-[var(--text-muted)] hover:text-[#EF4444] transition-colors"
+            className="text-xs text-[var(--text-muted)] hover:text-critical transition-colors"
           >
             Reset to Default
           </button>

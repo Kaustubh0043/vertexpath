@@ -112,10 +112,10 @@ Best,
     <div className="space-y-10">
       
       {/* Header */}
-      <div className="space-y-2">
+      <div className="tool-heading space-y-2">
         <p className="eyebrow-text">Outreach / 07</p>
-        <h3 className="text-2xl font-extrabold text-[#F4F4F5] tracking-tight">Recruiter & Executive Outreach Copilot</h3>
-        <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-2xl">
+        <h3 className="text-2xl font-extrabold text-ink tracking-tight">Recruiter & Executive Outreach Copilot</h3>
+        <p className="text-xs text-muted leading-relaxed max-w-2xl">
           Generate hyper-personalized cold emails, LinkedIn InMail messages, and peer referral requests that convert at 15-20% reply rates instead of generic job board rejections.
         </p>
       </div>
@@ -123,15 +123,15 @@ Best,
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left Form Panel */}
-        <div className="lg:col-span-5 bg-[#15161C] border border-[#25262D]/80 p-6 rounded-2xl space-y-6 shadow-xl">
-          <div className="flex items-center gap-2 border-b border-[#25262D] pb-3">
+        <div className="lg:col-span-5 bg-panel border border-line/80 p-6 rounded-2xl space-y-6 shadow-panel">
+          <div className="flex items-center gap-2 border-b border-line pb-3">
             <Mail className="w-4 h-4 text-[var(--brand-primary)]" />
-            <span className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">Target Opportunity Details</span>
+            <span className="text-xs font-bold text-ink uppercase tracking-wider">Target Opportunity Details</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
                 Target Company *
               </label>
@@ -146,7 +146,7 @@ Best,
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
                 <Briefcase className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
                 Target Role *
               </label>
@@ -162,7 +162,7 @@ Best,
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
                   Recipient Name
                 </label>
@@ -176,14 +176,14 @@ Best,
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
                   <Sliders className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
                   Recipient Role
                 </label>
                 <select
                   value={recipientType}
                   onChange={(e) => setRecipientType(e.target.value)}
-                  className="w-full text-xs bg-[#111318] border border-[#25262D] text-[#F4F4F5] rounded-lg p-2.5 focus:border-[var(--brand-primary)]"
+                  className="w-full text-xs bg-sand border border-line text-ink rounded-lg p-2.5 focus:border-[var(--brand-primary)]"
                 >
                   <option value="Hiring Manager">Engineering Manager / Lead</option>
                   <option value="Technical Recruiter">Technical Recruiter / Sourcer</option>
@@ -194,7 +194,7 @@ Best,
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+              <label className="text-[10px] font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
                 Featured Project or Superpower
               </label>
@@ -210,7 +210,7 @@ Best,
             <button
               type="submit"
               disabled={outreachMutation.isPending || !company.trim() || !role.trim()}
-              className="w-full py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+              className="w-full py-3 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-panel shadow-[var(--brand-primary)]/20"
             >
               <Send className="w-4 h-4" />
               <span>Generate 3 High-Impact Outreach Scripts →</span>
@@ -218,12 +218,12 @@ Best,
           </form>
 
           {/* Tips Box */}
-          <div className="bg-[#11151D] p-4 rounded-xl border border-[#25262D] space-y-1.5 text-xs text-slate-400">
-            <span className="text-[10px] font-bold text-[#55D39A] uppercase tracking-wider flex items-center gap-1">
+          <div className="bg-sand p-4 rounded-xl border border-line space-y-1.5 text-xs text-muted">
+            <span className="text-[10px] font-bold text-positive uppercase tracking-wider flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Pro Outreach Strategy
             </span>
-            <p className="text-[11px] text-[#A1A1AA] leading-relaxed">
+            <p className="text-[11px] text-muted leading-relaxed">
               Always send cold outreach on Tuesday, Wednesday, or Thursday mornings between 8:00 AM - 9:30 AM in the recipient's local timezone for maximum response velocity.
             </p>
           </div>
@@ -246,12 +246,12 @@ Best,
           )}
 
           {!outreachMutation.isPending && templates.length === 0 && (
-            <div className="bg-[#15161C] border border-[#25262D]/80 rounded-2xl p-12 flex flex-col items-center justify-center text-center space-y-3 min-h-[380px] shadow-xl">
-              <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-xl">
+            <div className="bg-panel border border-line/80 rounded-2xl p-12 flex flex-col items-center justify-center text-center space-y-3 min-h-[380px] shadow-panel">
+              <div className="p-3 bg-sand border border-line rounded-xl">
                 <Mail className="w-8 h-8 text-[var(--brand-primary)]" />
               </div>
-              <h5 className="text-base font-bold text-[#F4F4F5]">No Outreach Templates Generated Yet</h5>
-              <p className="text-xs text-[#A1A1AA] max-w-sm leading-relaxed">
+              <h5 className="text-base font-bold text-ink">No Outreach Templates Generated Yet</h5>
+              <p className="text-xs text-muted max-w-sm leading-relaxed">
                 Fill in your target company and role details on the left to generate 3 customized outreach templates ready to copy and paste.
               </p>
             </div>
@@ -262,15 +262,15 @@ Best,
               {templates.map((tpl: any, idx: number) => {
                 const isCopied = copiedIdx === idx;
                 return (
-                  <div key={idx} className="bg-[#15161C] border border-[#25262D]/80 hover:border-[var(--brand-primary)]/30 p-6 rounded-2xl space-y-4 shadow-xl transition-all">
+                  <div key={idx} className="bg-panel border border-line/80 hover:border-[var(--brand-primary)]/30 p-6 rounded-2xl space-y-4 shadow-panel transition-all">
                     
                     {/* Header bar */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#25262D] pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line pb-3">
                       <div className="flex items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded text-[10px] font-bold font-mono bg-[var(--brand-primary)]/15 text-[var(--brand-primary)] border border-[var(--brand-primary)]/30">
                           {tpl.type}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-mono">{tpl.channel}</span>
+                        <span className="text-[10px] text-muted font-mono">{tpl.channel}</span>
                       </div>
 
                       <button
@@ -278,12 +278,12 @@ Best,
                         onClick={() => handleCopy(`Subject: ${tpl.subject}
 
 ${tpl.body}`, idx)}
-                        className="flex items-center gap-1.5 px-3 py-1 bg-[#11151D] hover:bg-[#1A202C] text-slate-300 hover:text-[#F4F4F5] text-xs font-bold rounded-lg border border-[#25262D] transition-all cursor-pointer self-start sm:self-auto"
+                        className="flex items-center gap-1.5 px-3 py-1 bg-sand hover:bg-sand text-muted hover:text-ink text-xs font-bold rounded-lg border border-line transition-all cursor-pointer self-start sm:self-auto"
                       >
                         {isCopied ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-[#55D39A]" />
-                            <span className="text-[#55D39A]">Copied Full Email!</span>
+                            <Check className="w-3.5 h-3.5 text-positive" />
+                            <span className="text-positive">Copied Full Email!</span>
                           </>
                         ) : (
                           <>
@@ -296,28 +296,28 @@ ${tpl.body}`, idx)}
 
                     {/* Subject Line */}
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Subject Line</span>
-                      <div className="p-2.5 bg-[#111318] border border-[#25262D] rounded-lg text-xs text-[#F4F4F5] font-mono select-text">
+                      <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Subject Line</span>
+                      <div className="p-2.5 bg-sand border border-line rounded-lg text-xs text-ink font-mono select-text">
                         {tpl.subject}
                       </div>
                     </div>
 
                     {/* Email Body */}
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Message Body</span>
-                      <div className="p-4 bg-[#111318] border border-[#25262D] rounded-lg text-xs text-slate-300 leading-relaxed font-sans whitespace-pre-line select-text">
+                      <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Message Body</span>
+                      <div className="p-4 bg-sand border border-line rounded-lg text-xs text-muted leading-relaxed font-sans whitespace-pre-line select-text">
                         {tpl.body}
                       </div>
                     </div>
 
                     {/* Strategy and Best For */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-[11px]">
-                      <div className="p-2.5 rounded-lg bg-[#11151D] border border-[#25262D] text-[#A1A1AA]">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Hook Strategy</span>
+                      <div className="p-2.5 rounded-lg bg-sand border border-line text-muted">
+                        <span className="text-[10px] uppercase font-bold text-muted block mb-0.5">Hook Strategy</span>
                         {tpl.hook_strategy}
                       </div>
-                      <div className="p-2.5 rounded-lg bg-[#11151D] border border-[#25262D] text-[#A1A1AA]">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Best Sent To</span>
+                      <div className="p-2.5 rounded-lg bg-sand border border-line text-muted">
+                        <span className="text-[10px] uppercase font-bold text-muted block mb-0.5">Best Sent To</span>
                         {tpl.best_for}
                       </div>
                     </div>

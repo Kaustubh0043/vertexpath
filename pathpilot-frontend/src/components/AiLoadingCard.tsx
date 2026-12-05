@@ -43,7 +43,7 @@ export const AiLoadingCard: React.FC<AiLoadingCardProps> = ({
             aria-label="Generation in progress"
             aria-valuetext="Waiting for the result"
           >
-            <span className="ai-loading-sweep block h-full w-[38%] rounded-full bg-[var(--brand-primary)]" />
+            <span className="ai-loading-sweep bg-gradient-to-r from-mocha to-champagne block h-full w-[38%] rounded-full bg-[var(--brand-primary)]" />
           </div>
 
           <ol className="mt-5 flex flex-wrap gap-x-5 gap-y-2">

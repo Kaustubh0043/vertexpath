@@ -76,23 +76,23 @@ export const Projects: React.FC = () => {
     <div className="space-y-12">
       
       {/* Title & Query Box (Points 30, 35, 36) */}
-      <div className="space-y-6">
+      <div className="tool-heading space-y-6">
         <div className="space-y-2">
           <p className="eyebrow-text">Build / 06</p>
-          <h3 className="text-2xl font-extrabold text-[#F4F4F5] tracking-tight">What do you want to build?</h3>
-          <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-xl">
+          <h3 className="text-2xl font-extrabold text-ink tracking-tight">What do you want to build?</h3>
+          <p className="text-xs text-muted leading-relaxed max-w-xl">
             Provide a stack definition or specific product idea. VertexPath will model the directory layouts, relational SQL database schemas, and REST API controller gateway endpoints.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-2xl bg-[#15161C] p-2 border border-[#25262D] rounded-lg">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-2xl bg-panel p-2 border border-line rounded-lg">
           <input
             type="text"
             required
             placeholder="e.g. ecommerce app with React, Spring Boot, and PostgreSQL"
             value={stackInput}
             onChange={(e) => setStackInput(e.target.value)}
-            className="flex-1 bg-[#111318] border-none text-xs text-[#F4F4F5] px-3 focus:outline-none placeholder-slate-600 focus:ring-0 focus:border-none"
+            className="flex-1 bg-sand border-none text-xs text-ink px-3 focus:outline-none placeholder-slate-600 focus:ring-0 focus:border-none"
           />
           <button
             type="submit"
@@ -107,7 +107,7 @@ export const Projects: React.FC = () => {
           </button>
         </form>
         {generateProjectMutation.isError && (
-          <div className="flex items-start gap-2 p-3 bg-[#FF6577]/10 border border-[#FF6577]/20 text-[#FF6577] text-xs rounded max-w-2xl mt-4 animate-fade-in">
+          <div className="flex items-start gap-2 p-3 bg-critical/10 border border-critical/20 text-critical text-xs rounded max-w-2xl mt-4 animate-fade-in">
             <span>
               Error: {((generateProjectMutation.error as any)?.response?.data?.message) || 
                      ((generateProjectMutation.error as any)?.message) || 
@@ -133,9 +133,9 @@ export const Projects: React.FC = () => {
         <div id="project-results" className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start animate-fade-up-header">
           
           {/* Concept Overview Box */}
-          <div className="bg-[#15161C] border border-[#25262D] p-6 rounded-lg md:col-span-2 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#25262D]/60 pb-3">
-              <h5 className="text-xs font-bold text-[#F4F4F5] flex items-center gap-2">
+          <div className="bg-panel border border-line p-6 rounded-lg md:col-span-2 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line/60 pb-3">
+              <h5 className="text-xs font-bold text-ink flex items-center gap-2">
                 <Cpu className="w-4.5 h-4.5 text-[var(--brand-primary)]" />
                 <span>Project Concept & Overview</span>
               </h5>
@@ -162,76 +162,76 @@ export const Projects: React.FC = () => {
                 <span>Download Spec (.MD)</span>
               </button>
             </div>
-            <p className="text-xs text-[#A1A1AA] leading-relaxed font-sans select-text">
+            <p className="text-xs text-muted leading-relaxed font-sans select-text">
               {result.ideas}
             </p>
           </div>
 
           {/* Directory Blueprint */}
-          <div className="bg-[#15161C] border border-[#25262D] flex flex-col h-[380px] rounded-lg">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#25262D] bg-[#11151D]/40">
-              <h5 className="text-[11px] font-bold text-[#A1A1AA] flex items-center gap-2 uppercase tracking-wide">
+          <div className="bg-panel border border-line flex flex-col h-[380px] rounded-lg">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-sand/40">
+              <h5 className="text-[11px] font-bold text-muted flex items-center gap-2 uppercase tracking-wide">
                 <FolderTree className="w-4 h-4 text-[var(--brand-primary)]" />
                 <span>Directory Layout</span>
               </h5>
               <button 
                 onClick={() => copyText(result.folder_structure, 'folder')}
-                className="text-[10px] text-slate-500 hover:text-[#F4F4F5] flex items-center gap-1 cursor-pointer transition-colors font-semibold"
+                className="text-[10px] text-muted hover:text-ink flex items-center gap-1 cursor-pointer transition-colors font-semibold"
               >
                 {copiedSection === 'folder' ? (
-                  <span className="text-[#55D39A]">Copied</span>
+                  <span className="text-positive">Copied</span>
                 ) : (
                   <span>Copy</span>
                 )}
               </button>
             </div>
-            <pre className="p-4 overflow-auto flex-1 font-mono text-[11px] text-[var(--brand-primary)] leading-relaxed select-text bg-[#111318] custom-scrollbar">
+            <pre className="p-4 overflow-auto flex-1 font-mono text-[11px] text-[var(--brand-primary)] leading-relaxed select-text bg-sand custom-scrollbar">
               <code>{result.folder_structure}</code>
             </pre>
           </div>
 
           {/* API Controller Specs */}
-          <div className="bg-[#15161C] border border-[#25262D] flex flex-col h-[380px] rounded-lg">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#25262D] bg-[#11151D]/40">
-              <h5 className="text-[11px] font-bold text-[#A1A1AA] flex items-center gap-2 uppercase tracking-wide">
-                <Terminal className="w-4 h-4 text-[#55C8E8]" />
+          <div className="bg-panel border border-line flex flex-col h-[380px] rounded-lg">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-sand/40">
+              <h5 className="text-[11px] font-bold text-muted flex items-center gap-2 uppercase tracking-wide">
+                <Terminal className="w-4 h-4 text-mocha" />
                 <span>REST Controllers Gateway</span>
               </h5>
               <button 
                 onClick={() => copyText(result.api_suggestions, 'api')}
-                className="text-[10px] text-slate-500 hover:text-[#F4F4F5] flex items-center gap-1 cursor-pointer transition-colors font-semibold"
+                className="text-[10px] text-muted hover:text-ink flex items-center gap-1 cursor-pointer transition-colors font-semibold"
               >
                 {copiedSection === 'api' ? (
-                  <span className="text-[#55D39A]">Copied</span>
+                  <span className="text-positive">Copied</span>
                 ) : (
                   <span>Copy</span>
                 )}
               </button>
             </div>
-            <pre className="p-4 overflow-auto flex-1 font-mono text-[11px] text-[#CBD5E1] leading-relaxed select-text bg-[#111318] custom-scrollbar">
+            <pre className="p-4 overflow-auto flex-1 font-mono text-[11px] text-muted leading-relaxed select-text bg-sand custom-scrollbar">
               <code>{result.api_suggestions}</code>
             </pre>
           </div>
 
           {/* Database SQL Design Schema */}
-          <div className="bg-[#15161C] border border-[#25262D] flex flex-col h-[380px] md:col-span-2 rounded-lg">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#25262D] bg-[#11151D]/40">
-              <h5 className="text-[11px] font-bold text-[#A1A1AA] flex items-center gap-2 uppercase tracking-wide">
-                <Database className="w-4 h-4 text-[#E9B84B]" />
+          <div className="bg-panel border border-line flex flex-col h-[380px] md:col-span-2 rounded-lg">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-sand/40">
+              <h5 className="text-[11px] font-bold text-muted flex items-center gap-2 uppercase tracking-wide">
+                <Database className="w-4 h-4 text-caution" />
                 <span>Relational Schema (SQL / DDL)</span>
               </h5>
               <button 
                 onClick={() => copyText(result.database_design, 'db')}
-                className="text-[10px] text-slate-500 hover:text-[#F4F4F5] flex items-center gap-1 cursor-pointer transition-colors font-semibold"
+                className="text-[10px] text-muted hover:text-ink flex items-center gap-1 cursor-pointer transition-colors font-semibold"
               >
                 {copiedSection === 'db' ? (
-                  <span className="text-[#55D39A]">Copied</span>
+                  <span className="text-positive">Copied</span>
                 ) : (
                   <span>Copy</span>
                 )}
               </button>
             </div>
-            <pre className="p-4 overflow-auto flex-1 font-mono text-[11px] text-[#E9B84B]/90 leading-relaxed select-text bg-[#111318] custom-scrollbar">
+            <pre className="p-4 overflow-auto flex-1 font-mono text-[11px] text-caution/90 leading-relaxed select-text bg-sand custom-scrollbar">
               <code>{result.database_design}</code>
             </pre>
           </div>

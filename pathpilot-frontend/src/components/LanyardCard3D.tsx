@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Sparkles, ShieldCheck, Cpu } from 'lucide-react';
-import { NeonLogo } from './NeonLogo';
+import { Brand } from './Brand';
 
 interface LanyardCard3DProps {
   name?: string;
@@ -215,7 +215,7 @@ export const LanyardCard3D: React.FC<LanyardCard3DProps> = ({
           {/* Top Slot Punch + Brand */}
           <div className="relative z-10 flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <NeonLogo size={24} />
+              <Brand size={24} />
               <span className="text-[11px] font-bold tracking-wider uppercase text-blue-200">
                 VertexPath
               </span>

@@ -308,13 +308,13 @@ export const ProductTour: React.FC = () => {
       
       {/* Dark overlay with crisp contrast */}
       <div 
-        className="fixed inset-0 bg-[#09090B]/75 pointer-events-auto transition-opacity duration-300"
+        className="fixed inset-0 bg-paper/75 pointer-events-auto transition-opacity duration-300"
         onClick={handleSkip}
       />
 
       {/* Popover Card */}
       <div
-        className="fixed pointer-events-auto z-50 bg-[#15161C] border border-[var(--brand-primary)]/50 rounded-xl p-5 shadow-[0_12px_48px_rgba(0,0,0,0.9),0_0_24px_rgba(139,92,246,0.25)] space-y-3.5 animate-in fade-in zoom-in-95 duration-200"
+        className="fixed pointer-events-auto z-50 bg-panel border border-[var(--brand-primary)]/50 rounded-xl p-5 shadow-[0_12px_48px_rgba(0,0,0,0.9),0_0_24px_rgba(139,92,246,0.25)] space-y-3.5 animate-in fade-in zoom-in-95 duration-200"
         style={{
           top: `${popoverTop}px`,
           left: `${popoverLeft}px`,
@@ -340,7 +340,7 @@ export const ProductTour: React.FC = () => {
                 top: `-${arrowSize}px`,
                 borderTop: `${arrowSize}px solid transparent`,
                 borderBottom: `${arrowSize}px solid transparent`,
-                borderRight: `${arrowSize}px solid #15161C`,
+                borderRight: `${arrowSize}px solid var(--card)`,
               }}
             />
           </div>
@@ -364,7 +364,7 @@ export const ProductTour: React.FC = () => {
                 left: `-${arrowSize}px`,
                 borderLeft: `${arrowSize}px solid transparent`,
                 borderRight: `${arrowSize}px solid transparent`,
-                borderBottom: `${arrowSize}px solid #15161C`,
+                borderBottom: `${arrowSize}px solid var(--card)`,
               }}
             />
           </div>
@@ -388,7 +388,7 @@ export const ProductTour: React.FC = () => {
                 left: `-${arrowSize}px`,
                 borderLeft: `${arrowSize}px solid transparent`,
                 borderRight: `${arrowSize}px solid transparent`,
-                borderTop: `${arrowSize}px solid #15161C`,
+                borderTop: `${arrowSize}px solid var(--card)`,
               }}
             />
           </div>
@@ -404,12 +404,13 @@ export const ProductTour: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono text-[#71717A] font-semibold">
+            <span className="text-[10px] font-mono text-muted font-semibold">
               {currentStep + 1} / {steps.length}
             </span>
             <button
               onClick={handleSkip}
-              className="text-[#71717A] hover:text-[#F4F4F5] p-1 rounded-md hover:bg-[#111318] cursor-pointer transition-colors"
+              aria-label="Close product tour"
+              className="text-muted hover:text-ink p-1 rounded-md hover:bg-sand cursor-pointer transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -418,19 +419,19 @@ export const ProductTour: React.FC = () => {
 
         {/* Card Title & Content */}
         <div className="space-y-1.5">
-          <h4 className="text-sm font-bold text-[#F4F4F5] tracking-tight leading-snug">
+          <h4 className="text-sm font-bold text-ink tracking-tight leading-snug">
             {current.title}
           </h4>
-          <p className="text-xs text-[#A1A1AA] leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             {current.description}
           </p>
         </div>
 
         {/* Step Progress & Buttons */}
-        <div className="flex items-center justify-between pt-2 border-t border-[#25262D]">
+        <div className="flex items-center justify-between pt-2 border-t border-line">
           <button
             onClick={handleSkip}
-            className="text-[11px] font-medium text-[#71717A] hover:text-[#A1A1AA] cursor-pointer transition-colors"
+            className="text-[11px] font-medium text-muted hover:text-muted cursor-pointer transition-colors"
           >
             Skip
           </button>
@@ -439,7 +440,7 @@ export const ProductTour: React.FC = () => {
             {currentStep > 0 && (
               <button
                 onClick={handlePrev}
-                className="px-2.5 py-1.5 bg-[#111318] hover:bg-[#25262D] text-[#F4F4F5] text-xs font-semibold rounded-lg border border-[#25262D] cursor-pointer transition-colors"
+                className="px-2.5 py-1.5 bg-sand hover:bg-sand text-ink text-xs font-semibold rounded-lg border border-line cursor-pointer transition-colors"
               >
                 Back
               </button>

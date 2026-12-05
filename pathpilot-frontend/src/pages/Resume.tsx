@@ -222,9 +222,9 @@ export const Resume: React.FC = () => {
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 80) return 'text-[#55D39A]';
-    if (score >= 60) return 'text-[#E9B84B]';
-    return 'text-[#FF6577]';
+    if (score >= 80) return 'text-positive';
+    if (score >= 60) return 'text-caution';
+    return 'text-critical';
   };
 
   React.useEffect(() => {
@@ -279,21 +279,21 @@ export const Resume: React.FC = () => {
           
           {/* Left panel - Upload & List (Point 32) */}
           <div className="md:col-span-4 space-y-8">
-            <div className="bg-[#15161C] border border-[#25262D] p-6 rounded-lg space-y-4">
-              <h4 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">Upload Resume</h4>
+            <div className="bg-panel border border-line p-6 rounded-lg space-y-4">
+              <h4 className="text-xs font-bold text-ink uppercase tracking-wider">Upload Resume</h4>
               <form onSubmit={handleResumeUpload} className="space-y-4">
-                <div className="border border-dashed border-[#25262D] hover:border-[var(--brand-primary)]/50 rounded p-6 text-center transition-all bg-[#111318] relative cursor-pointer group">
+                <div className="border border-dashed border-line hover:border-[var(--brand-primary)]/50 rounded p-6 text-center transition-all bg-sand relative cursor-pointer group">
                   <input
                     type="file"
                     accept=".pdf,.docx"
                     onChange={(e) => e.target.files && setSelectedFile(e.target.files[0])}
                     className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                   />
-                  <Upload className="w-6 h-6 text-slate-500 group-hover:text-[var(--brand-primary)] mx-auto transition-colors" />
-                  <p className="text-xs text-slate-300 font-semibold mt-3 truncate">
+                  <Upload className="w-6 h-6 text-muted group-hover:text-[var(--brand-primary)] mx-auto transition-colors" />
+                  <p className="text-xs text-muted font-semibold mt-3 truncate">
                     {selectedFile ? selectedFile.name : 'Select PDF or Word File'}
                   </p>
-                  <p className="text-[10px] text-slate-500 mt-1">PDF or DOCX layout only</p>
+                  <p className="text-[10px] text-muted mt-1">PDF or DOCX layout only</p>
                 </div>
                 {selectedFile && (
                   <button
@@ -307,13 +307,13 @@ export const Resume: React.FC = () => {
               </form>
             </div>
 
-            <div className="bg-[#15161C] border border-[#25262D] p-6 rounded-lg space-y-4">
-              <h4 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">Processed Resumes</h4>
+            <div className="bg-panel border border-line p-6 rounded-lg space-y-4">
+              <h4 className="text-xs font-bold text-ink uppercase tracking-wider">Processed Resumes</h4>
               <div className="space-y-1.5 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                 {loadingDocs ? (
                   <Loader2 className="w-4 h-4 animate-spin text-[var(--brand-primary)] mx-auto py-4" />
                 ) : resumes.length === 0 ? (
-                  <p className="text-xs text-slate-500 text-center py-4">No resumes uploaded yet.</p>
+                  <p className="text-xs text-muted text-center py-4">No resumes uploaded yet.</p>
                 ) : (
                   resumes.map((doc: any) => (
                     <div
@@ -322,8 +322,8 @@ export const Resume: React.FC = () => {
                       className={`
                         flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold cursor-pointer border transition-all group
                         ${activeDocId === doc.id 
-                          ? 'bg-[#11151D] border-[#25262D] text-[#F4F4F5]' 
-                          : 'text-[#A1A1AA] bg-transparent border-transparent hover:text-[#F4F4F5] hover:bg-[#11151D]/40'}
+                          ? 'bg-sand border-line text-ink'
+                          : 'text-muted bg-transparent border-transparent hover:text-ink hover:bg-sand/40'}
                       `}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -335,7 +335,7 @@ export const Resume: React.FC = () => {
                           e.stopPropagation();
                           deleteDocMutation.mutate(doc.id);
                         }}
-                        className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-[#FF6577] p-1 transition-opacity cursor-pointer"
+                        className="opacity-0 group-hover:opacity-100 text-muted hover:text-critical p-1 transition-opacity cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -347,62 +347,62 @@ export const Resume: React.FC = () => {
           </div>
 
           {/* Right panel - Analysis details Workspace (Point 32) */}
-          <div className="md:col-span-8 min-h-[400px] flex flex-col space-y-8 bg-[#15161C] border border-[#25262D] p-8 rounded-lg">
+          <div className="md:col-span-8 min-h-[400px] flex flex-col space-y-8 bg-panel border border-line p-8 rounded-lg">
             {!activeDocId ? (
               /* Empty state */
               <div className="flex-1 flex flex-col items-center justify-center text-center py-16 space-y-3">
-                <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-lg">
+                <div className="p-3 bg-sand border border-line rounded-lg">
                   <FileCheck className="w-8 h-8 text-[var(--brand-primary)]" />
                 </div>
-                <h4 className="text-base font-bold text-[#F4F4F5]">ATS Scorecard & Gaps</h4>
-                <p className="text-xs text-[#A1A1AA] max-w-xs leading-normal">
+                <h4 className="text-base font-bold text-ink">ATS Scorecard & Gaps</h4>
+                <p className="text-xs text-muted max-w-xs leading-normal">
                   Select a processed resume or upload a new one to evaluate parsing compatibility and view recommendations.
                 </p>
               </div>
             ) : loadingAnalysis ? (
-              <div className="flex-1 flex flex-col items-center justify-center p-8 bg-[#15161C]/45 border border-[#25262D] rounded-lg space-y-4 py-16 animate-fade-in text-center">
+              <div className="flex-1 flex flex-col items-center justify-center p-8 bg-panel/45 border border-line rounded-lg space-y-4 py-16 animate-fade-in text-center">
                 <Loader2 className="w-8 h-8 text-[var(--brand-primary)] animate-spin" />
                 <div className="space-y-1.5">
-                  <p className="text-xs font-bold text-[#F4F4F5] font-display min-h-[16px]">
+                  <p className="text-xs font-bold text-ink font-display min-h-[16px]">
                     {resumeLoadingMessages[resumeLoadingIndex]}
                   </p>
-                  <p className="text-[9px] text-slate-500 font-bold uppercase tracking-wider">
+                  <p className="text-[9px] text-muted font-bold uppercase tracking-wider">
                     VertexPath is parsing resume details. Please stand by.
                   </p>
                 </div>
               </div>
             ) : !analysis ? (
               <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
-                <p className="text-xs text-slate-400">Unable to load evaluation details.</p>
+                <p className="text-xs text-muted">Unable to load evaluation details.</p>
               </div>
             ) : (
               /* Rich analysis screen */
               <div className="space-y-8 animate-fade-in text-left">
                 
                 {/* Score panel */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-[#25262D]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-line">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">ATS Score</span>
+                    <span className="text-[10px] font-bold text-muted uppercase tracking-widest">ATS Score</span>
                     <div className="flex items-baseline gap-2">
                       <span className={`text-4xl font-extrabold tracking-tight ${getScoreColor(analysis.ats_score)}`}>
                         {analysis.ats_score}%
                       </span>
                       {analysis.ats_score > 60 && (
-                        <span className="text-[10px] text-[#55D39A] font-bold bg-[#55D39A]/10 px-2 py-0.5 rounded">
+                        <span className="text-[10px] text-positive font-bold bg-positive/10 px-2 py-0.5 rounded">
                           +12 from baseline
                         </span>
                       )}
                     </div>
                   </div>
-                  <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-md">
+                  <p className="text-xs text-muted leading-relaxed max-w-md">
                     <strong>Summary:</strong> {analysis.summary}
                   </p>
                 </div>
 
                 {/* Keyword Coverage / Missing Skills */}
                 <div className="space-y-4">
-                  <h5 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-[#E9B84B]" />
+                  <h5 className="text-xs font-bold text-ink uppercase tracking-wider flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4 text-caution" />
                     <span>Keyword Gap Coverage</span>
                   </h5>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -411,35 +411,35 @@ export const Resume: React.FC = () => {
                         // Mock keyword densities as placeholders dynamically (Point 13)
                         const mockProgress = 100 - (idx * 15) - 20;
                         return (
-                          <div key={idx} className="space-y-1 bg-[#11151D] p-3 border border-[#25262D] rounded">
+                          <div key={idx} className="space-y-1 bg-sand p-3 border border-line rounded">
                             <div className="flex justify-between text-[11px]">
-                              <span className="font-semibold text-slate-300">{skill}</span>
-                              <span className="text-slate-500 font-mono">{Math.max(mockProgress, 25)}% density</span>
+                              <span className="font-semibold text-muted">{skill}</span>
+                              <span className="text-muted font-mono">{Math.max(mockProgress, 25)}% density</span>
                             </div>
-                            <div className="w-full h-1 bg-[#111318] rounded overflow-hidden">
-                              <div className="h-full bg-[#E9B84B]" style={{ width: `${Math.max(mockProgress, 25)}%` }} />
+                            <div className="w-full h-1 bg-sand rounded overflow-hidden">
+                              <div className="h-full bg-caution" style={{ width: `${Math.max(mockProgress, 25)}%` }} />
                             </div>
                           </div>
                         );
                       })
                     ) : (
-                      <span className="text-xs text-slate-500">Perfect keyword coverage mapped!</span>
+                      <span className="text-xs text-muted">Perfect keyword coverage mapped!</span>
                     )}
                   </div>
                 </div>
 
                 {/* Numbered Recommendations (Point 32) */}
-                <div className="space-y-4 pt-6 border-t border-[#25262D]/60">
-                  <h5 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">
+                <div className="space-y-4 pt-6 border-t border-line/60">
+                  <h5 className="text-xs font-bold text-ink uppercase tracking-wider">
                     <span>Recommendations Checksheet</span>
                   </h5>
                   <div className="space-y-3">
                     {analysis.improvement_suggestions?.map((item: string, idx: number) => {
                       const numberPrefix = String(idx + 1).padStart(2, '0');
                       return (
-                        <div key={idx} className="flex gap-4 items-start p-3 bg-[#11151D] border border-[#25262D] rounded">
+                        <div key={idx} className="flex gap-4 items-start p-3 bg-sand border border-line rounded">
                           <span className="font-mono text-xs font-bold text-[var(--brand-primary)]">{numberPrefix}</span>
-                          <p className="text-xs text-[#A1A1AA] leading-relaxed">{item}</p>
+                          <p className="text-xs text-muted leading-relaxed">{item}</p>
                         </div>
                       );
                     })}
@@ -447,7 +447,7 @@ export const Resume: React.FC = () => {
                 </div>
 
                 {/* Feedback note */}
-                <div className="p-4 rounded bg-[#11151D] border border-[#25262D] text-xs text-[#A1A1AA] leading-relaxed">
+                <div className="p-4 rounded bg-sand border border-line text-xs text-muted leading-relaxed">
                   <strong>Evaluator Review:</strong> {analysis.feedback}
                 </div>
 
@@ -462,15 +462,15 @@ export const Resume: React.FC = () => {
           
           {/* Left Form Panel */}
           <div className="md:col-span-5 space-y-6">
-            <div className="bg-[#15161C] border border-[#25262D] p-6 rounded-xl space-y-5 shadow-xl">
+            <div className="bg-panel border border-line p-6 rounded-xl space-y-5 shadow-panel">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <div className="p-2 bg-[var(--brand-primary)]/15 text-[var(--brand-primary)] rounded-lg">
                     <Wand2 className="w-4 h-4" />
                   </div>
-                  <h4 className="text-sm font-bold text-[#F4F4F5]">Google XYZ Formula Optimizer</h4>
+                  <h4 className="text-sm font-bold text-ink">Google XYZ Formula Optimizer</h4>
                 </div>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                <p className="text-xs text-muted leading-relaxed">
                   Turn weak, passive resume bullet points into high-impact, quantified ATS statements.
                 </p>
               </div>
@@ -484,7 +484,7 @@ export const Resume: React.FC = () => {
                 className="space-y-4"
               >
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                  <label className="text-[10px] font-bold text-muted uppercase tracking-widest">
                     Target Role / Domain (Optional)
                   </label>
                   <input
@@ -492,12 +492,12 @@ export const Resume: React.FC = () => {
                     placeholder="e.g. Senior Java Engineer, Data Analyst, Cloud DevOps"
                     value={targetRoleInput}
                     onChange={(e) => setTargetRoleInput(e.target.value)}
-                    className="w-full text-xs bg-[#111318] border border-[#25262D] rounded px-3 py-2 text-[#F4F4F5] focus:border-[var(--brand-primary)]"
+                    className="w-full text-xs bg-sand border border-line rounded px-3 py-2 text-ink focus:border-[var(--brand-primary)]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                  <label className="text-[10px] font-bold text-muted uppercase tracking-widest">
                     Original Resume Bullet Point
                   </label>
                   <textarea
@@ -506,13 +506,13 @@ export const Resume: React.FC = () => {
                     placeholder="e.g. Created backend APIs for users and worked on fixing database queries in PostgreSQL."
                     value={bulletInput}
                     onChange={(e) => setBulletInput(e.target.value)}
-                    className="w-full text-xs bg-[#111318] border border-[#25262D] rounded p-3 text-[#F4F4F5] focus:border-[var(--brand-primary)] leading-relaxed"
+                    className="w-full text-xs bg-sand border border-line rounded p-3 text-ink focus:border-[var(--brand-primary)] leading-relaxed"
                   />
                 </div>
 
                 {/* Example Quick Presets */}
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Try an example:</span>
+                  <span className="text-[10px] font-bold text-muted uppercase tracking-widest block">Try an example:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {[
                       "Made frontend components in React",
@@ -523,7 +523,7 @@ export const Resume: React.FC = () => {
                         key={sample}
                         type="button"
                         onClick={() => setBulletInput(sample)}
-                        className="px-2 py-1 text-[10px] bg-[#11151D] hover:bg-[#1A202C] text-slate-400 hover:text-[#F4F4F5] border border-[#25262D] rounded transition-all cursor-pointer truncate max-w-full"
+                        className="px-2 py-1 text-[10px] bg-sand hover:bg-sand text-muted hover:text-ink border border-line rounded transition-all cursor-pointer truncate max-w-full"
                       >
                         "{sample}"
                       </button>
@@ -534,7 +534,7 @@ export const Resume: React.FC = () => {
                 <button
                   type="submit"
                   disabled={optimizeBulletMutation.isPending || !bulletInput.trim()}
-                  className="w-full py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+                  className="w-full py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-panel shadow-[var(--brand-primary)]/20"
                 >
                   {optimizeBulletMutation.isPending ? (
                     <div className="flex items-center gap-2">
@@ -566,12 +566,12 @@ export const Resume: React.FC = () => {
                 />
               </div>
             ) : !bulletResult ? (
-              <div className="bg-[#15161C] border border-[#25262D] rounded-xl p-12 flex flex-col items-center justify-center text-center space-y-3 min-h-[350px]">
-                <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-xl">
+              <div className="bg-panel border border-line rounded-xl p-12 flex flex-col items-center justify-center text-center space-y-3 min-h-[350px]">
+                <div className="p-3 bg-sand border border-line rounded-xl">
                   <Sparkles className="w-8 h-8 text-[var(--brand-primary)]" />
                 </div>
-                <h5 className="text-sm font-bold text-[#F4F4F5]">AI-Powered Resume Enhancer</h5>
-                <p className="text-xs text-[#A1A1AA] max-w-xs leading-relaxed">
+                <h5 className="text-sm font-bold text-ink">AI-Powered Resume Enhancer</h5>
+                <p className="text-xs text-muted max-w-xs leading-relaxed">
                   Enter a bullet point from your resume on the left to generate metric-rich, action-driven variations tailored for recruiters and ATS scanners.
                 </p>
               </div>
@@ -580,12 +580,12 @@ export const Resume: React.FC = () => {
                 
                 {/* Critique Box */}
                 {bulletResult.critique && (
-                  <div className="p-4 rounded-xl bg-[#15161C] border border-[#25262D]/80 space-y-1">
-                    <span className="text-[10px] font-bold text-[#FF6577] uppercase tracking-widest flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-panel border border-line/80 space-y-1">
+                    <span className="text-[10px] font-bold text-critical uppercase tracking-widest flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       ATS Weakness Identified
                     </span>
-                    <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                    <p className="text-xs text-muted leading-relaxed">
                       {bulletResult.critique}
                     </p>
                   </div>
@@ -593,9 +593,9 @@ export const Resume: React.FC = () => {
 
                 {/* 3 Variations */}
                 <div className="space-y-4">
-                  <h5 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center justify-between">
+                  <h5 className="text-xs font-bold text-ink uppercase tracking-wider flex items-center justify-between">
                     <span>Optimized Production-Grade Variations</span>
-                    <span className="text-[10px] text-slate-500 font-mono">Google XYZ Standard</span>
+                    <span className="text-[10px] text-muted font-mono">Google XYZ Standard</span>
                   </h5>
 
                   {bulletResult.variations?.map((v: any, idx: number) => {
@@ -603,7 +603,7 @@ export const Resume: React.FC = () => {
                     return (
                       <div 
                         key={idx}
-                        className="p-5 bg-[#15161C] border border-[#25262D] hover:border-[var(--brand-primary)]/40 rounded-xl space-y-3 transition-all shadow-md group"
+                        className="p-5 bg-panel border border-line hover:border-[var(--brand-primary)]/40 rounded-xl space-y-3 transition-all shadow-md group"
                       >
                         <div className="flex items-center justify-between">
                           <span className="px-2.5 py-0.5 rounded text-[10px] font-bold font-mono bg-[var(--brand-primary)]/15 text-[var(--brand-primary)] border border-[var(--brand-primary)]/30">
@@ -617,12 +617,12 @@ export const Resume: React.FC = () => {
                               setCopiedBulletIdx(idx);
                               setTimeout(() => setCopiedBulletIdx(null), 2000);
                             }}
-                            className="flex items-center gap-1.5 px-3 py-1 bg-[#11151D] hover:bg-[#1A202C] text-slate-300 hover:text-[#F4F4F5] text-xs font-bold rounded border border-[#25262D] transition-all cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1 bg-sand hover:bg-sand text-muted hover:text-ink text-xs font-bold rounded border border-line transition-all cursor-pointer"
                           >
                             {isCopied ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-[#55D39A]" />
-                                <span className="text-[#55D39A]">Copied!</span>
+                                <Check className="w-3.5 h-3.5 text-positive" />
+                                <span className="text-positive">Copied!</span>
                               </>
                             ) : (
                               <>
@@ -633,14 +633,14 @@ export const Resume: React.FC = () => {
                           </button>
                         </div>
 
-                        <p className="text-xs text-[#F4F4F5] leading-relaxed font-sans select-text">
+                        <p className="text-xs text-ink leading-relaxed font-sans select-text">
                           • {v.bullet}
                         </p>
 
                         {v.metric_highlight && (
-                          <div className="flex items-center gap-2 pt-1 text-[11px] text-[#55D39A]">
-                            <span className="text-[10px] uppercase font-bold text-slate-500">Key Metric:</span>
-                            <span className="font-semibold bg-[#55D39A]/10 px-2 py-0.5 rounded border border-[#55D39A]/20">
+                          <div className="flex items-center gap-2 pt-1 text-[11px] text-positive">
+                            <span className="text-[10px] uppercase font-bold text-muted">Key Metric:</span>
+                            <span className="font-semibold bg-positive/10 px-2 py-0.5 rounded border border-positive/20">
                               {v.metric_highlight}
                             </span>
                           </div>
@@ -661,21 +661,21 @@ export const Resume: React.FC = () => {
           
           {/* Left panel - RAG Docs */}
           <div className="md:col-span-4 space-y-8">
-            <div className="bg-[#15161C] border border-[#25262D] p-6 rounded-lg space-y-4">
-              <h4 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">Index Reference Files</h4>
+            <div className="bg-panel border border-line p-6 rounded-lg space-y-4">
+              <h4 className="text-xs font-bold text-ink uppercase tracking-wider">Index Reference Files</h4>
               <form onSubmit={handleRagUpload} className="space-y-4">
-                <div className="border border-dashed border-[#25262D] hover:border-[var(--brand-primary)]/50 rounded p-6 text-center transition-all bg-[#111318] relative cursor-pointer group">
+                <div className="border border-dashed border-line hover:border-[var(--brand-primary)]/50 rounded p-6 text-center transition-all bg-sand relative cursor-pointer group">
                   <input
                     type="file"
                     accept=".pdf,.docx,.pptx,.txt"
                     onChange={(e) => e.target.files && setRagFile(e.target.files[0])}
                     className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                   />
-                  <Upload className="w-6 h-6 text-slate-500 group-hover:text-[var(--brand-primary)] mx-auto transition-colors" />
-                  <p className="text-xs text-slate-300 font-semibold mt-3 truncate">
+                  <Upload className="w-6 h-6 text-muted group-hover:text-[var(--brand-primary)] mx-auto transition-colors" />
+                  <p className="text-xs text-muted font-semibold mt-3 truncate">
                     {ragFile ? ragFile.name : 'Select Study Materials'}
                   </p>
-                  <p className="text-[10px] text-slate-500 mt-1">Chunked & vectorized in ChromaDB</p>
+                  <p className="text-[10px] text-muted mt-1">Chunked & vectorized in ChromaDB</p>
                 </div>
                 {ragFile && (
                   <button
@@ -689,26 +689,26 @@ export const Resume: React.FC = () => {
               </form>
             </div>
 
-            <div className="bg-[#15161C] border border-[#25262D] p-6 rounded-lg space-y-4">
-              <h4 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">Active Reference Docs</h4>
+            <div className="bg-panel border border-line p-6 rounded-lg space-y-4">
+              <h4 className="text-xs font-bold text-ink uppercase tracking-wider">Active Reference Docs</h4>
               <div className="space-y-1.5 max-h-[220px] overflow-y-auto pr-1 custom-scrollbar">
                 {loadingDocs ? (
                   <Loader2 className="w-4 h-4 animate-spin text-[var(--brand-primary)] mx-auto py-4" />
                 ) : ragDocs.length === 0 ? (
-                  <p className="text-xs text-slate-500 text-center py-4">No reference files indexed.</p>
+                  <p className="text-xs text-muted text-center py-4">No reference files indexed.</p>
                 ) : (
                   ragDocs.map((doc: any) => (
                     <div
                       key={doc.id}
-                      className="flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold border border-[#25262D] bg-[#11151D] text-[#cbd5e1]"
+                      className="flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold border border-line bg-sand text-muted"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <FolderOpen className="w-4 h-4 shrink-0 text-[#55C8E8]" />
+                        <FolderOpen className="w-4 h-4 shrink-0 text-mocha" />
                         <span className="truncate">{doc.filename}</span>
                       </div>
                       <button
                         onClick={() => deleteDocMutation.mutate(doc.id)}
-                        className="text-slate-500 hover:text-[#FF6577] p-1 cursor-pointer"
+                        className="text-muted hover:text-critical p-1 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -720,17 +720,17 @@ export const Resume: React.FC = () => {
           </div>
 
           {/* Right panel - Interactive RAG Q&A Console */}
-          <div className="md:col-span-8 min-h-[400px] flex flex-col justify-between bg-[#15161C] border border-[#25262D] p-8 rounded-lg">
+          <div className="md:col-span-8 min-h-[400px] flex flex-col justify-between bg-panel border border-line p-8 rounded-lg">
             
             {/* QA Thread */}
             <div className="flex-1 overflow-y-auto space-y-4 mb-4 pr-1 max-h-[350px] custom-scrollbar">
               {ragThread.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center py-12 space-y-3">
-                  <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-lg">
-                    <BookOpen className="w-8 h-8 text-[#55C8E8]" />
+                  <div className="p-3 bg-sand border border-line rounded-lg">
+                    <BookOpen className="w-8 h-8 text-mocha" />
                   </div>
-                  <h4 className="text-base font-bold text-[#F4F4F5]">Ask your Context Files</h4>
-                  <p className="text-xs text-[#A1A1AA] max-w-xs leading-normal">
+                  <h4 className="text-base font-bold text-ink">Ask your Context Files</h4>
+                  <p className="text-xs text-muted max-w-xs leading-normal">
                     Query your files. VertexPath will search documents inside ChromaDB and return contextual Q&A facts.
                   </p>
                 </div>
@@ -742,17 +742,17 @@ export const Resume: React.FC = () => {
                       <div className={`
                         max-w-[85%] rounded p-3 text-xs leading-relaxed border
                         ${isUser 
-                          ? 'bg-[#11151D] border-[#25262D] text-[#F4F4F5] rounded-tr-none' 
-                          : 'bg-[#111318] border-[#25262D] rounded-tl-none text-[#A1A1AA]'}
+                          ? 'bg-sand border-line text-ink rounded-tr-none'
+                          : 'bg-sand border-line rounded-tl-none text-muted'}
                       `}>
                         <p className="whitespace-pre-line">{msg.content}</p>
                         
                         {/* Source citations */}
                         {!isUser && msg.sources && msg.sources.length > 0 && (
-                          <div className="mt-3 pt-2 border-t border-[#25262D]/60 flex flex-wrap gap-1.5 items-center">
-                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Citations:</span>
+                          <div className="mt-3 pt-2 border-t border-line/60 flex flex-wrap gap-1.5 items-center">
+                            <span className="text-[10px] text-muted font-bold uppercase tracking-wider">Citations:</span>
                             {msg.sources.map((src, sIdx) => (
-                              <span key={sIdx} className="px-2 py-0.5 rounded bg-[#11151D] border border-[#25262D] text-[10px] text-slate-400 font-semibold font-mono">
+                              <span key={sIdx} className="px-2 py-0.5 rounded bg-sand border border-line text-[10px] text-muted font-semibold font-mono">
                                 {src}
                               </span>
                             ))}
@@ -767,16 +767,16 @@ export const Resume: React.FC = () => {
               {/* Pending query animation */}
               {ragQueryMutation.isPending && (
                 <div className="flex justify-start">
-                  <div className="bg-[#111318] border border-[#25262D] rounded rounded-tl-none p-3.5 flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#55C8E8]" />
-                    <span className="text-[10px] text-slate-400 font-semibold">Retrieving facts...</span>
+                  <div className="bg-sand border border-line rounded rounded-tl-none p-3.5 flex items-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin text-mocha" />
+                    <span className="text-[10px] text-muted font-semibold">Retrieving facts...</span>
                   </div>
                 </div>
               )}
             </div>
 
             {/* Query Form Input */}
-            <form onSubmit={handleSendRagQuery} className="flex gap-2 border-t border-[#25262D] pt-4 bg-transparent">
+            <form onSubmit={handleSendRagQuery} className="flex gap-2 border-t border-line pt-4 bg-transparent">
               <input
                 type="text"
                 required
@@ -784,7 +784,7 @@ export const Resume: React.FC = () => {
                 placeholder={ragDocs.length === 0 ? "Index documents to enable context search..." : "Ask context documents..."}
                 value={ragQuery}
                 onChange={(e) => setRagQuery(e.target.value)}
-                className="flex-1 px-4 py-2 bg-[#111318] border border-[#25262D] rounded text-xs text-[#F4F4F5]"
+                className="flex-1 px-4 py-2 bg-sand border border-line rounded text-xs text-ink"
               />
               <button
                 type="submit"

@@ -182,7 +182,7 @@ export const Roadmaps: React.FC = () => {
     <div className="grid grid-cols-1 md:grid-cols-4 gap-8 min-h-[500px] items-start">
       
       {/* Sidebar - Roadmaps lists (Clean architectural list, Point 2) */}
-      <div className="bg-[#15161C] border border-[#25262D] p-4 rounded-lg flex flex-col h-full md:col-span-1 space-y-4">
+      <div className="bg-panel border border-line p-4 rounded-lg flex flex-col h-full md:col-span-1 space-y-4">
         <button
           onClick={() => { setIsCreating(true); setActiveRoadmapId(null); }}
           className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded text-xs font-bold transition-all cursor-pointer"
@@ -195,7 +195,7 @@ export const Roadmaps: React.FC = () => {
           {loadingList ? (
             <Loader2 className="w-5 h-5 animate-spin text-[var(--brand-primary)] mx-auto py-4" />
           ) : !roadmaps || roadmaps.length === 0 ? (
-            <p className="text-[11px] text-slate-500 text-center py-4">No roadmaps generated yet.</p>
+            <p className="text-[11px] text-muted text-center py-4">No roadmaps generated yet.</p>
           ) : (
             roadmaps.map((r: any) => (
               <div
@@ -204,8 +204,8 @@ export const Roadmaps: React.FC = () => {
                 className={`
                   flex items-center justify-between px-3 py-2.5 rounded text-xs font-semibold cursor-pointer border transition-all group
                   ${activeRoadmapId === r.id 
-                    ? 'bg-[#11151D] border-[#25262D] text-[#F4F4F5]' 
-                    : 'text-[#A1A1AA] bg-transparent border-transparent hover:text-[#F4F4F5] hover:bg-[#11151D]/40'}
+                    ? 'bg-sand border-line text-ink'
+                    : 'text-muted bg-transparent border-transparent hover:text-ink hover:bg-sand/40'}
                 `}
               >
                 <div className="flex items-center gap-2 truncate">
@@ -217,7 +217,7 @@ export const Roadmaps: React.FC = () => {
                     e.stopPropagation();
                     deleteRoadmapMutation.mutate(r.id);
                   }}
-                  className="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-[#FF6577] p-1 transition-opacity cursor-pointer"
+                  className="opacity-0 group-hover:opacity-100 text-muted hover:text-critical p-1 transition-opacity cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -234,8 +234,8 @@ export const Roadmaps: React.FC = () => {
           <div className="flex-1 flex flex-col justify-center max-w-md w-full py-8 space-y-6">
             <div className="space-y-2">
               <p className="eyebrow-text">Learning / 03</p>
-              <h3 className="text-2xl font-extrabold text-[#F4F4F5] tracking-tight">What do you want to learn?</h3>
-              <p className="text-xs text-[#A1A1AA] leading-relaxed">
+              <h3 className="text-2xl font-extrabold text-ink tracking-tight">What do you want to learn?</h3>
+              <p className="text-xs text-muted leading-relaxed">
                 Provide a career domain, technology stack, or target role. VertexPath will generate a week-by-week checksheet roadmap.
               </p>
             </div>
@@ -258,7 +258,7 @@ export const Roadmaps: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Target Stack / Domain</label>
+                  <label className="text-[10px] font-bold text-muted uppercase tracking-widest">Target Stack / Domain</label>
                   <input
                     type="text"
                     required
@@ -279,7 +279,7 @@ export const Roadmaps: React.FC = () => {
               </form>
             )}
             {generateRoadmapMutation.isError && (
-              <div className="flex items-start gap-2 p-3 bg-[#FF6577]/10 border border-[#FF6577]/20 text-[#FF6577] text-xs rounded max-w-md mt-4 animate-fade-in">
+              <div className="flex items-start gap-2 p-3 bg-critical/10 border border-critical/20 text-critical text-xs rounded max-w-md mt-4 animate-fade-in">
                 <span>
                   Error: {((generateRoadmapMutation.error as any)?.response?.data?.message) || 
                          ((generateRoadmapMutation.error as any)?.message) || 
@@ -291,11 +291,11 @@ export const Roadmaps: React.FC = () => {
         ) : !activeRoadmapId ? (
           /* Landing Empty View (Point 38) */
           <div className="flex-1 flex flex-col items-center justify-center text-center py-16 space-y-3">
-            <div className="p-3 bg-[#11151D] border border-[#25262D] rounded-lg">
+            <div className="p-3 bg-sand border border-line rounded-lg">
               <Map className="w-8 h-8 text-[var(--brand-primary)]" />
             </div>
-            <h4 className="text-base font-bold text-[#F4F4F5]">Select a Learning Path</h4>
-            <p className="text-xs text-[#A1A1AA] max-w-xs leading-normal">
+            <h4 className="text-base font-bold text-ink">Select a Learning Path</h4>
+            <p className="text-xs text-muted max-w-xs leading-normal">
               Select an existing roadmap from the sidebar or click 'New Path' to generate a curriculum checksheet.
             </p>
           </div>
@@ -303,22 +303,22 @@ export const Roadmaps: React.FC = () => {
           /* Loading Detail View */
           <div className="flex-1 flex flex-col items-center justify-center py-16 space-y-2">
             <Loader2 className="w-6 h-6 animate-spin text-[var(--brand-primary)]" />
-            <span className="text-xs text-slate-400">Loading syllabus data...</span>
+            <span className="text-xs text-muted">Loading syllabus data...</span>
           </div>
         ) : !roadmapDetails ? (
           <div className="flex-1 flex flex-col items-center justify-center py-16">
-            <p className="text-xs text-slate-400">Curriculum not found.</p>
+            <p className="text-xs text-muted">Curriculum not found.</p>
           </div>
         ) : (
           /* Detail Syllabus Panel (Point 29) */
           <div className="space-y-8 animate-fade-in">
             
             {/* Header Title / Description / Progress */}
-            <div className="space-y-4 pb-6 border-b border-[#25262D]">
+            <div className="space-y-4 pb-6 border-b border-line">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <p className="eyebrow-text">Syllabus Path</p>
-                  <h3 className="text-2xl font-extrabold text-white tracking-tight">{roadmapDetails.title}</h3>
+                  <h3 className="text-2xl font-extrabold text-espresso tracking-tight">{roadmapDetails.title}</h3>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -337,7 +337,7 @@ export const Roadmaps: React.FC = () => {
                       a.click();
                       URL.revokeObjectURL(url);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#11151D] hover:bg-[#1A202C] text-slate-300 text-xs font-bold rounded-md border border-[#25262D] transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-sand hover:bg-sand text-muted text-xs font-bold rounded-md border border-line transition-all cursor-pointer"
                     title="Export as Markdown"
                   >
                     <Download className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
@@ -355,15 +355,15 @@ export const Roadmaps: React.FC = () => {
                 </div>
               </div>
 
-              <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-2xl">{roadmapDetails.description}</p>
+              <p className="text-xs text-muted leading-relaxed max-w-2xl">{roadmapDetails.description}</p>
               
               {/* Progress indicator */}
               <div className="space-y-2 max-w-md pt-2">
                 <div className="flex justify-between text-[11px] font-semibold">
-                  <span className="text-[#A1A1AA]">Path Progress</span>
+                  <span className="text-muted">Path Progress</span>
                   <span className="text-[var(--brand-primary)]">{calculateProgress(roadmapDetails.nodes)}% Completed</span>
                 </div>
-                <div className="w-full h-1.5 bg-[#11151D] rounded overflow-hidden">
+                <div className="w-full h-1.5 bg-sand rounded overflow-hidden">
                   <div 
                     className="h-full bg-[var(--brand-primary)] transition-all duration-500" 
                     style={{ width: `${calculateProgress(roadmapDetails.nodes)}%` }}
@@ -373,7 +373,7 @@ export const Roadmaps: React.FC = () => {
             </div>
 
             {/* Chapter Timeline List (Point 29) */}
-            <div className="space-y-6">
+            <div className="syllabus-timeline space-y-6">
               {getNodesWithStatus(roadmapDetails.nodes).map((node: any, idx: number) => {
                 const isCurrent = node.status === 'current';
                 const isCompleted = node.status === 'completed';
@@ -389,31 +389,31 @@ export const Roadmaps: React.FC = () => {
                     onClick={() => setExpandedNodeId(isExpanded ? null : node.id)}
                     className={`p-5 rounded-lg border transition-all space-y-3 cursor-pointer
                       ${isCurrent 
-                        ? 'border-[var(--brand-primary)]/30 bg-[#15161C] border-l-2 border-l-[var(--brand-primary)]' 
-                        : 'border-[#25262D] bg-transparent text-slate-500'}`}
+                        ? 'border-[var(--brand-primary)]/30 bg-panel border-l-2 border-l-[var(--brand-primary)]'
+                        : 'border-line bg-transparent text-muted'}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className={`text-xs font-bold ${isCurrent ? 'text-[#F4F4F5]' : 'text-slate-500'}`}>
+                        <span className={`text-xs font-bold ${isCurrent ? 'text-ink' : 'text-muted'}`}>
                           {headingText}
                         </span>
                         <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                           isCompleted 
-                            ? 'bg-[#55D39A]/10 text-[#55D39A]' 
-                            : isCurrent ? 'bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]' : 'bg-slate-900 text-slate-600'
+                            ? 'bg-positive/10 text-positive'
+                            : isCurrent ? 'bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]' : 'bg-line text-muted'
                         }`}>
                           {isCompleted ? '✓ Completed' : isCurrent ? '◉ Current' : '○ Upcoming'}
                         </span>
                       </div>
                       
-                      <div className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+                      <div className="text-[10px] text-muted font-bold uppercase tracking-wider">
                         Week {node.weekNumber}
                       </div>
                     </div>
 
                     {isExpanded && (
-                      <div className="space-y-3 pt-3 border-t border-[#25262D]/60" onClick={(e) => e.stopPropagation()}>
-                        <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-xl">{node.description}</p>
+                      <div className="space-y-3 pt-3 border-t border-line/60" onClick={(e) => e.stopPropagation()}>
+                        <p className="text-xs text-muted leading-relaxed max-w-xl">{node.description}</p>
                         
                         {/* Tasks Checklist Sub-list (Point 29) */}
                         <div className="space-y-2 pt-2">
@@ -423,20 +423,20 @@ export const Roadmaps: React.FC = () => {
                               <div 
                                 key={task.id}
                                 onClick={() => toggleTaskMutation.mutate(task.id)}
-                                className="flex items-start justify-between p-2.5 rounded bg-[#11151D] border border-[#25262D] hover:border-[#25262D] text-xs cursor-pointer transition-all group"
+                                className="flex items-start justify-between p-2.5 rounded bg-sand border border-line hover:border-line text-xs cursor-pointer transition-all group"
                               >
                                 <div className="flex items-start gap-3 min-w-0 pr-4">
                                   {isTaskCompleted ? (
-                                    <CheckSquare className="w-4 h-4 text-[#55D39A] shrink-0 mt-0.5" />
+                                    <CheckSquare className="w-4 h-4 text-positive shrink-0 mt-0.5" />
                                   ) : (
-                                    <Square className="w-4 h-4 text-slate-500 group-hover:text-slate-400 shrink-0 mt-0.5" />
+                                    <Square className="w-4 h-4 text-muted group-hover:text-muted shrink-0 mt-0.5" />
                                   )}
-                                  <span className={`break-words whitespace-normal font-medium leading-normal ${isTaskCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}>
+                                  <span className={`break-words whitespace-normal font-medium leading-normal ${isTaskCompleted ? 'line-through text-muted' : 'text-muted'}`}>
                                     {task.title}
                                   </span>
                                 </div>
                                 
-                                <div className="flex items-center gap-1 text-[10px] text-slate-500 shrink-0 mt-0.5">
+                                <div className="flex items-center gap-1 text-[10px] text-muted shrink-0 mt-0.5">
                                   <Clock className="w-3.5 h-3.5" />
                                   <span>{task.estimatedHours}h</span>
                                 </div>

@@ -105,7 +105,7 @@ export const CodingChallenge: React.FC = () => {
     <div className="space-y-10">
       
       {/* Title */}
-      <div className="space-y-2">
+      <div className="tool-heading space-y-2">
         <p className="eyebrow-text">IDE / 08</p>
         <h3 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">Live Code Challenge & Complexity Analyzer</h3>
         <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-2xl">
@@ -114,9 +114,9 @@ export const CodingChallenge: React.FC = () => {
       </div>
 
       {/* Control Bar */}
-      <form onSubmit={handleGenerate} className="bg-[var(--card)] border border-[var(--border)]/80 p-4 rounded-2xl flex flex-wrap items-center gap-4 shadow-xl">
+      <form onSubmit={handleGenerate} className="bg-[var(--card)] border border-[var(--border)]/80 p-4 rounded-2xl flex flex-wrap items-center gap-4 shadow-panel">
         <div className="flex-1 min-w-[180px] space-y-1">
-          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Target Stack / Domain</label>
+          <label className="text-[10px] font-bold text-muted uppercase tracking-wider">Target Stack / Domain</label>
           <input
             type="text"
             value={stack}
@@ -127,7 +127,7 @@ export const CodingChallenge: React.FC = () => {
         </div>
 
         <div className="w-[140px] space-y-1">
-          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Difficulty</label>
+          <label className="text-[10px] font-bold text-muted uppercase tracking-wider">Difficulty</label>
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value)}
@@ -140,7 +140,7 @@ export const CodingChallenge: React.FC = () => {
         </div>
 
         <div className="flex-1 min-w-[260px] space-y-1">
-          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Topic</label>
+          <label className="text-[10px] font-bold text-muted uppercase tracking-wider">Topic</label>
           <select
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
@@ -158,7 +158,7 @@ export const CodingChallenge: React.FC = () => {
           <button
             type="submit"
             disabled={challengeMutation.isPending}
-            className="px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[var(--brand-primary)]/20"
+            className="px-6 py-2.5 bg-[var(--brand-primary)] hover:bg-[var(--brand-hover)] text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-panel shadow-[var(--brand-primary)]/20"
           >
             <Sparkles className="w-4 h-4" />
             <span>Generate Problem →</span>
@@ -182,8 +182,8 @@ export const CodingChallenge: React.FC = () => {
       )}
 
       {!challengeMutation.isPending && !challenge && (
-        <div className="bg-[var(--card)] border border-[var(--border)]/80 rounded-2xl p-16 flex flex-col items-center justify-center text-center space-y-3 min-h-[380px] shadow-xl">
-          <div className="p-3 bg-[#11151D] border border-[var(--border)] rounded-xl">
+        <div className="bg-[var(--card)] border border-[var(--border)]/80 rounded-2xl p-16 flex flex-col items-center justify-center text-center space-y-3 min-h-[380px] shadow-panel">
+          <div className="p-3 bg-sand border border-[var(--border)] rounded-xl">
             <Terminal className="w-8 h-8 text-[var(--brand-primary)]" />
           </div>
           <h5 className="text-base font-bold text-[var(--text-primary)]">No Coding Challenge Active</h5>
@@ -198,28 +198,28 @@ export const CodingChallenge: React.FC = () => {
           
           {/* Left Problem Spec */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[var(--card)] border border-[var(--border)]/80 p-6 rounded-2xl space-y-4 shadow-xl">
+            <div className="bg-[var(--card)] border border-[var(--border)]/80 p-6 rounded-2xl space-y-4 shadow-panel">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                 <span className="px-2.5 py-0.5 rounded text-[10px] font-bold font-mono bg-[var(--brand-primary)]/15 text-[var(--brand-primary)] border border-[var(--brand-primary)]/30">
                   {challenge.difficulty}
                 </span>
-                <span className="text-[10px] text-slate-500 font-mono">{challenge.category}</span>
+                <span className="text-[10px] text-muted font-mono">{challenge.category}</span>
               </div>
 
               <h4 className="text-lg font-bold text-[var(--text-primary)] font-display">{challenge.title}</h4>
               
-              <div className="text-xs text-slate-300 leading-relaxed font-sans whitespace-pre-line bg-[var(--surface)] p-4 rounded-xl border border-[var(--border)] select-text">
+              <div className="text-xs text-muted leading-relaxed font-sans whitespace-pre-line bg-[var(--surface)] p-4 rounded-xl border border-[var(--border)] select-text">
                 {challenge.description}
               </div>
 
               {/* Test Cases */}
               <div className="space-y-2">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Sample Test Cases</span>
+                <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Sample Test Cases</span>
                 <div className="space-y-2">
                   {challenge.test_cases?.map((tc: any, idx: number) => (
-                    <div key={idx} className="p-3 rounded-lg bg-[#11151D] border border-[var(--border)] text-[11px] font-mono space-y-1">
-                      <div className="text-slate-400"><span className="text-[var(--brand-primary)]">Input:</span> {tc.input}</div>
-                      <div className="text-[#55D39A]"><span className="text-slate-400">Expected:</span> {tc.expected}</div>
+                    <div key={idx} className="p-3 rounded-lg bg-sand border border-[var(--border)] text-[11px] font-mono space-y-1">
+                      <div className="text-muted"><span className="text-[var(--brand-primary)]">Input:</span> {tc.input}</div>
+                      <div className="text-positive"><span className="text-muted">Expected:</span> {tc.expected}</div>
                     </div>
                   ))}
                 </div>
@@ -228,8 +228,8 @@ export const CodingChallenge: React.FC = () => {
               {/* Hints */}
               {challenge.hints && (
                 <div className="space-y-1.5 pt-2">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-[#55C8E8]" />
+                  <span className="text-[10px] font-bold text-muted uppercase tracking-widest flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-mocha" />
                     Architectural Hints
                   </span>
                   <ul className="list-disc list-inside text-xs text-[var(--text-secondary)] space-y-1">
@@ -246,8 +246,8 @@ export const CodingChallenge: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Editor Box */}
-            <div className="bg-[var(--card)] border border-[var(--border)]/80 rounded-2xl overflow-hidden shadow-xl">
-              <div className="flex items-center justify-between px-4 py-3 bg-[#11151D] border-b border-[var(--border)]">
+            <div className="bg-[var(--card)] border border-[var(--border)]/80 rounded-2xl overflow-hidden shadow-panel">
+              <div className="flex items-center justify-between px-4 py-3 bg-sand border-b border-[var(--border)]">
                 <div className="flex items-center gap-2">
                   <Code2 className="w-4 h-4 text-[var(--brand-primary)]" />
                   <span className="text-xs font-bold text-[var(--text-primary)]">Solution Editor</span>
@@ -262,7 +262,7 @@ export const CodingChallenge: React.FC = () => {
                         setCode(challenge.starter_code[e.target.value]);
                       }
                     }}
-                    className="text-[11px] font-mono bg-[var(--surface)] border border-[var(--border)] text-slate-300 rounded px-2 py-1"
+                    className="text-[11px] font-mono bg-[var(--surface)] border border-[var(--border)] text-muted rounded px-2 py-1"
                   >
                     <option value="python">Python</option>
                     <option value="javascript">JavaScript</option>
@@ -276,7 +276,7 @@ export const CodingChallenge: React.FC = () => {
                       }
                     }}
                     title="Reset to starter template"
-                    className="p-1 text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                    className="p-1 text-muted hover:text-muted transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -290,17 +290,17 @@ export const CodingChallenge: React.FC = () => {
                   onChange={(e) => setCode(e.target.value)}
                   rows={14}
                   spellCheck={false}
-                  className="w-full bg-transparent border-none text-xs font-mono text-[#cbd5e1] leading-relaxed focus:outline-none focus:ring-0 resize-y"
+                  className="w-full bg-transparent border-none text-xs font-mono text-muted leading-relaxed focus:outline-none focus:ring-0 resize-y"
                   placeholder="// Type your solution here..."
                 />
               </div>
 
-              <div className="flex items-center justify-between px-4 py-3 bg-[#11151D] border-t border-[var(--border)]">
-                <span className="text-[10px] text-slate-500 font-mono">Lines: {code.split('\n').length} &bull; Chars: {code.length}</span>
+              <div className="flex items-center justify-between px-4 py-3 bg-sand border-t border-[var(--border)]">
+                <span className="text-[10px] text-muted font-mono">Lines: {code.split('\n').length} &bull; Chars: {code.length}</span>
                 <button
                   onClick={handleEvaluate}
                   disabled={evaluateMutation.isPending || !code.trim()}
-                  className="px-6 py-2 bg-[#55D39A] hover:bg-[#6ef0b4] text-[#111318] text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[#55D39A]/20"
+                  className="px-6 py-2 bg-positive hover:bg-positive text-white text-xs font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-panel shadow-positive/20"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Run & Audit Complexity →</span>
@@ -325,26 +325,26 @@ export const CodingChallenge: React.FC = () => {
 
             {/* Evaluation Results Box */}
             {!evaluateMutation.isPending && evaluation && (
-              <div className="bg-[var(--card)] border border-[var(--border)]/80 p-6 rounded-2xl space-y-6 shadow-xl animate-fade-in">
+              <div className="bg-[var(--card)] border border-[var(--border)]/80 p-6 rounded-2xl space-y-6 shadow-panel animate-fade-in">
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
                   <div className="flex items-center gap-2">
                     {evaluation.status === 'PASS' ? (
-                      <CheckCircle2 className="w-5 h-5 text-[#55D39A]" />
+                      <CheckCircle2 className="w-5 h-5 text-positive" />
                     ) : (
-                      <AlertCircle className="w-5 h-5 text-[#E9B84B]" />
+                      <AlertCircle className="w-5 h-5 text-caution" />
                     )}
                     <div>
                       <h5 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider">{evaluation.status}</h5>
-                      <p className="text-[11px] text-slate-500 font-mono">Algorithmic Grade: {evaluation.score}/100</p>
+                      <p className="text-[11px] text-muted font-mono">Algorithmic Grade: {evaluation.score}/100</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded bg-[#11151D] border border-[var(--border)] text-[11px] font-mono text-[var(--brand-primary)]">
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded bg-sand border border-[var(--border)] text-[11px] font-mono text-[var(--brand-primary)]">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{evaluation.time_complexity}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded bg-[#11151D] border border-[var(--border)] text-[11px] font-mono text-[#55C8E8]">
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded bg-sand border border-[var(--border)] text-[11px] font-mono text-mocha">
                       <HardDrive className="w-3.5 h-3.5" />
                       <span>{evaluation.space_complexity}</span>
                     </div>
@@ -352,26 +352,26 @@ export const CodingChallenge: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Architectural Critique</span>
-                  <p className="text-xs text-slate-300 leading-relaxed bg-[var(--surface)] p-4 rounded-xl border border-[var(--border)]">
+                  <span className="text-[10px] font-bold text-muted uppercase tracking-widest">Architectural Critique</span>
+                  <p className="text-xs text-muted leading-relaxed bg-[var(--surface)] p-4 rounded-xl border border-[var(--border)]">
                     {evaluation.analysis}
                   </p>
                 </div>
 
                 {/* Edge Cases */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-[#11151D] border border-[var(--border)] rounded-xl space-y-1.5">
-                    <span className="text-[10px] font-bold text-[#55D39A] uppercase tracking-widest block">Edge Cases Handled</span>
-                    <ul className="list-disc list-inside text-[11px] text-slate-400 space-y-0.5">
+                  <div className="p-3 bg-sand border border-[var(--border)] rounded-xl space-y-1.5">
+                    <span className="text-[10px] font-bold text-positive uppercase tracking-widest block">Edge Cases Handled</span>
+                    <ul className="list-disc list-inside text-[11px] text-muted space-y-0.5">
                       {evaluation.edge_cases_handled?.map((ec: string, i: number) => (
                         <li key={i}>{ec}</li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-3 bg-[#11151D] border border-[var(--border)] rounded-xl space-y-1.5">
-                    <span className="text-[10px] font-bold text-[#FF6577] uppercase tracking-widest block">Edge Cases Missed</span>
-                    <ul className="list-disc list-inside text-[11px] text-slate-400 space-y-0.5">
+                  <div className="p-3 bg-sand border border-[var(--border)] rounded-xl space-y-1.5">
+                    <span className="text-[10px] font-bold text-critical uppercase tracking-widest block">Edge Cases Missed</span>
+                    <ul className="list-disc list-inside text-[11px] text-muted space-y-0.5">
                       {evaluation.edge_cases_missed?.map((ec: string, i: number) => (
                         <li key={i}>{ec}</li>
                       ))}
@@ -383,7 +383,7 @@ export const CodingChallenge: React.FC = () => {
                 {evaluation.optimized_solution && (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">AI Optimized Production Code</span>
+                      <span className="text-[10px] font-bold text-muted uppercase tracking-widest">AI Optimized Production Code</span>
                       <button
                         onClick={() => {
                           navigator.clipboard.writeText(evaluation.optimized_solution);
@@ -392,11 +392,11 @@ export const CodingChallenge: React.FC = () => {
                         }}
                         className="flex items-center gap-1 text-[11px] text-[var(--brand-primary)] hover:underline cursor-pointer font-bold"
                       >
-                        {copiedCode ? <Check className="w-3 h-3 text-[#55D39A]" /> : <Copy className="w-3 h-3" />}
+                        {copiedCode ? <Check className="w-3 h-3 text-positive" /> : <Copy className="w-3 h-3" />}
                         <span>{copiedCode ? 'Copied' : 'Copy Code'}</span>
                       </button>
                     </div>
-                    <pre className="p-4 bg-[var(--surface)] border border-[var(--border)] rounded-xl overflow-x-auto text-xs font-mono text-[#cbd5e1] leading-relaxed custom-scrollbar">
+                    <pre className="p-4 bg-[var(--surface)] border border-[var(--border)] rounded-xl overflow-x-auto text-xs font-mono text-muted leading-relaxed custom-scrollbar">
                       <code>{evaluation.optimized_solution}</code>
                     </pre>
                   </div>

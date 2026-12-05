@@ -22,14 +22,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({ open, activeTab, onTabCh
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="legal-dialog-title"
-        className="flex max-h-[min(88vh,860px)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
+        className="flex max-h-[min(88vh,860px)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-panel shadow-panel"
       >
         <header className="flex items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-4 sm:px-7">
           <div>

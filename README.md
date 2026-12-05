@@ -5,14 +5,25 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/)
 
 VertexPath is an all-in-one, microservice-ready **AI Career Development Operating System** designed to bridge fragmented developer tools into a single cohesive journey — from foundational ATS resume benchmarking to live algorithmic complexity audits, voice-powered mock interviews, recruiter cold outreach, compensation negotiation, and public shareable portfolios.
 
+
+**Official website:** [Launch VertexPath](https://app.vertexpath.workers.dev/)
+
 ---
 
 ## 📸 Product Showcase
+
+### Cinematic Landing Page
+The Obsidian Luxury landing experience features a scroll-controlled glass staircase image sequence, dark surfaces, translucent navigation and blue accents.
+![Cinematic landing page](screenshots/landing.png)
+
+### Redesigned Authentication
+A split-screen sign-in experience with cinematic imagery, email authentication and Google and GitHub sign-in options displayed in the interface.
+![Sign-in interface](screenshots/login.png)
 
 ### 📊 Gamified Skill Dashboard & Career Route Tracker
 Real-time milestone tracking that synchronizes with your actual progress across roadmaps, project blueprints, coding challenges, and mock interviews.
@@ -80,7 +91,7 @@ Production-grade 6-digit numeric OTP authentication with token renewal and persi
 
 ```mermaid
 graph TD
-    Client[Browser Client - React 19 / Vite] -->|Vercel Host| ReactApp(Vite React UI + Outfit Font)
+    Client[Browser Client - React 19 / Vite] -->|Cloudflare Workers Host| ReactApp(Vite React UI + Outfit Font)
     ReactApp -->|REST API Calls HTTP/1.1| SpringBoot(Java Spring Boot 3 Core)
     SpringBoot -->|Neon Cloud| PostgresDB[(PostgreSQL Database)]
     SpringBoot -->|Internal REST Proxy| PythonAI(FastAPI Neural Engine)
@@ -89,10 +100,11 @@ graph TD
 ```
 
 - **Frontend**: React 19, Vite, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Axios, TanStack React Query.
+- **Landing Page & Motion**: Scroll-controlled image sequence, cinematic staircase imagery, Liquid Glass-inspired styling.
 - **Backend Core**: Spring Boot 3, Java 21, Spring Data JPA, Spring Security, JWT, PostgreSQL (Neon.tech).
 - **AI Microservice**: Python 3.12, FastAPI, LangChain, ChromaDB, Google Gemini API.
 - **Typography**: Google Fonts (`Outfit` + `Plus Jakarta Sans` + `Inter`).
-- **Orchestration & Hosting**: Docker, Docker Compose, Vercel, Render.
+- **Orchestration & Hosting**: Docker, Docker Compose, Cloudflare Workers, Render.
 
 ---
 
@@ -154,7 +166,7 @@ npm run dev
 
 | Component | Provider | Live URL |
 | :--- | :--- | :--- |
-| **Frontend Application** | Vercel | [https://pathpilot-ai-gilt.vercel.app](https://pathpilot-ai-gilt.vercel.app) |
+| **Frontend Application** | Cloudflare Workers | [https://app.vertexpath.workers.dev/](https://app.vertexpath.workers.dev/) |
 | **Backend Core REST API** | Render | [https://pathpilot-ai-1-lde3.onrender.com](https://pathpilot-ai-1-lde3.onrender.com) |
 | **AI Neural Microservice** | Render | [https://pathpilot-ai-engine.onrender.com](https://pathpilot-ai-engine.onrender.com) |
 | **Database** | Neon Cloud | PostgreSQL Serverless Perpetual |

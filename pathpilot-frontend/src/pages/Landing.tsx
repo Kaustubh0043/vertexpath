@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { LegalModal } from '../components/LegalModal';
-import { VertexPrism3D } from '../components/VertexPrism3D';
-import { Card3DTilt } from '../components/Card3DTilt';
-import { useNavigate } from 'react-router-dom';
+import { CinematicCanvas, ModuleLinks } from '../components/CinematicHero';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
   ArrowRight, 
@@ -20,16 +18,11 @@ import {
   DollarSign, 
   Compass, 
   Award, 
-  CheckCircle2, 
   ChevronDown, 
-  Sparkles, 
-  X, 
-  Check,
-  Menu
+  Check
 } from 'lucide-react';
-import logoImg from '../assets/logo.png';
-import { NeonLogo } from '../components/NeonLogo';
-import { Background3D } from '../components/Background3D';
+import { PublicNav } from '../components/PublicNav';
+import { Brand } from '../components/Brand';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,177 +31,41 @@ export const Landing: React.FC = () => {
   const { user } = useAuth();
   const landingRef = useRef<HTMLDivElement>(null);
 
+  const [activeSection, setActiveSection] = useState('home');
+
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = prefersReducedMotion
-      ? null
-      : new Lenis({
-          duration: 1.15,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
+    const sections = Array.from(landingRef.current?.querySelectorAll<HTMLElement>('section[id]') ?? []);
+    const updateSection = () => {
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        setActiveSection('contact');
+        return;
+      }
+      const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * .35).pop();
+      setActiveSection(current?.id ?? 'home');
+    };
+    const trigger = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: updateSection, onRefresh: updateSection });
+    return () => { trigger.kill(); };
+  }, []);
+
+  useEffect(() => {
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('#home section:not(.landing-hero) > .scroll-from-left, #home section:not(.landing-hero) > .scroll-from-right').forEach((section) => {
+        gsap.from(section, {
+          y: 12, duration: 0.5, ease: 'power2.out',
+          scrollTrigger: { trigger: section, start: 'top 96%', once: true },
         });
-    const tick = (time: number) => {
-      lenis?.raf(time * 1000);
-    };
-    if (lenis) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-    }
-
-    const ctx = gsap.context(() => {
-      const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
-      const revealDistance = prefersReducedMotion ? 18 : isMobileViewport ? 32 : 64;
-      const revealTilt = prefersReducedMotion ? 0 : 10;
-      const revealDuration = prefersReducedMotion ? 0.55 : isMobileViewport ? 0.85 : 1.15;
-      const revealStagger = prefersReducedMotion ? 0.06 : isMobileViewport ? 0.08 : 0.15;
-      const getRevealStart = () =>
-        window.matchMedia('(max-width: 767px)').matches ? 'top 105%' : 'top 90%';
-      const getRevealTargets = (element: HTMLElement) => {
-        const children = Array.from(element.children).filter(
-          (child): child is HTMLElement => child instanceof HTMLElement
-        );
-        return children.length > 1 ? children : [element];
-      };
-
-      gsap.utils.toArray<HTMLElement>('.scroll-from-left').forEach((el) => {
-        const targets = getRevealTargets(el);
-        gsap.fromTo(
-          targets,
-          {
-            opacity: 0,
-            x: -revealDistance,
-            rotateY: revealTilt,
-            transformPerspective: 1000,
-          },
-          {
-            opacity: 1,
-            x: 0,
-            rotateY: 0,
-            duration: revealDuration,
-            stagger: targets.length > 1 ? revealStagger : 0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: getRevealStart,
-              end: 'bottom 8%',
-              toggleActions: 'restart none restart reverse',
-            },
-          }
-        );
       });
-
-      gsap.utils.toArray<HTMLElement>('.scroll-from-right').forEach((el) => {
-        const targets = getRevealTargets(el);
-        gsap.fromTo(
-          targets,
-          {
-            opacity: 0,
-            x: revealDistance,
-            rotateY: -revealTilt,
-            transformPerspective: 1000,
-          },
-          {
-            opacity: 1,
-            x: 0,
-            rotateY: 0,
-            duration: revealDuration,
-            stagger: targets.length > 1 ? revealStagger : 0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: getRevealStart,
-              end: 'bottom 8%',
-              toggleActions: 'restart none restart reverse',
-            },
-          }
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>('.card-3d').forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          {
-            opacity: 0,
-            y: prefersReducedMotion ? 12 : 36,
-            rotateX: prefersReducedMotion ? 0 : -10,
-            transformPerspective: 1000,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            rotateX: 0,
-            duration: prefersReducedMotion ? 0.55 : isMobileViewport ? 0.8 : 1.05,
-            delay: (i % 3) * 0.1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: card,
-              start: getRevealStart,
-              end: 'bottom 8%',
-              toggleActions: 'restart none restart reverse',
-            },
-          }
-        );
-      });
-
-      // Word-by-word Tagline Reveal (SKILL.md B11)
-      const revealWords = gsap.utils.toArray<HTMLElement>('.tagline-word');
-      if (revealWords.length > 0) {
-        gsap.fromTo(
-          revealWords,
-          { opacity: 0.22 },
-          {
-            opacity: 1,
-            duration: prefersReducedMotion ? 0.55 : 1.15,
-            stagger: prefersReducedMotion ? 0.05 : 0.13,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '.tagline-reveal-section',
-              start: 'top 78%',
-              end: 'bottom 45%',
-              scrub: prefersReducedMotion ? false : 1.1,
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-      }
     }, landingRef);
-
-    return () => {
-      ctx.revert();
-      if (lenis) {
-        gsap.ticker.remove(tick);
-        lenis.destroy();
-      }
-    };
+    return () => motion.revert();
   }, []);
 
   // FAQ Accordion State
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
   useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    const desktopQuery = window.matchMedia('(min-width: 768px)');
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMobileMenuOpen(false);
-    };
-    const handleBreakpointChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setIsMobileMenuOpen(false);
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    desktopQuery.addEventListener('change', handleBreakpointChange);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-      desktopQuery.removeEventListener('change', handleBreakpointChange);
-    };
-  }, [isMobileMenuOpen]);
+    const hash = window.location.hash.slice(1);
+    if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   // Modals
   const [showTermsModal, setShowTermsModal] = useState(false);
@@ -239,19 +96,19 @@ export const Landing: React.FC = () => {
       features: [
         {
           title: 'Resume & ATS Optimizer',
-          desc: 'Audit your resume against high-bar ATS filters and generate metrics-driven Google XYZ bullet rewrites.',
+          desc: 'Request a role-specific resume review, inspect suggested skills and rewrite a bullet to explain the result you delivered.',
           icon: FileText,
           link: '/dashboard/resume'
         },
         {
           title: 'Learning Paths & Syllabi',
-          desc: 'Generate customized week-by-week curriculum roadmaps with estimated hours and 1-click printable PDF exports.',
+          desc: 'Choose a learning goal, work through a weekly syllabus and print your plan or export it as Markdown.',
           icon: Map,
           link: '/dashboard/roadmaps'
         },
         {
           title: 'Project Architect',
-          desc: 'Synthesize production-ready folder layouts, database relational schemas (SQL/NoSQL), and REST endpoint blueprints.',
+          desc: 'Describe a project and explore a proposed folder structure, data model and API endpoints before writing the implementation.',
           icon: Cpu,
           link: '/dashboard/projects'
         }
@@ -263,21 +120,27 @@ export const Landing: React.FC = () => {
       features: [
         {
           title: 'Live Code Challenge IDE',
-          desc: 'In-browser dark Monaco-style editor with automated Time O(N) and Space O(1) complexity audits and optimal refactors.',
+          desc: 'Write a solution in the browser and request feedback on its time complexity, space usage and edge cases.',
           icon: Terminal,
           link: '/dashboard/coding'
         },
         {
           title: 'Mock Voice Interviews',
-          desc: 'Practice technical screenings with Web Speech audio reading, live voice dictation, and strict architectural grading.',
+          desc: 'Practice technical screenings with Web Speech audio reading, live voice dictation, and feedback on the substance of your answer.',
           icon: UserCheck,
           link: '/dashboard/interviews'
         },
         {
           title: 'Daily Technical Drills',
-          desc: '5-minute scenario drills covering distributed caching, concurrency, and system architecture to boost XP and streaks.',
+          desc: 'Answer a short technical scenario on the dashboard, then review the explanation to see how the design decision works.',
           icon: Zap,
-          link: '/dashboard'
+          link: '/dashboard#daily-drill'
+        },
+        {
+          title: 'Career Coach',
+          desc: 'Start a conversation about a role or technical topic. Reopen the conversation to ask follow-up questions as your preparation develops.',
+          icon: Compass,
+          link: '/dashboard/chat'
         }
       ]
     },
@@ -293,13 +156,13 @@ export const Landing: React.FC = () => {
         },
         {
           title: 'Outreach Copilot',
-          desc: 'Instantly generate 3 targeted cold DMs for Recruiters, Engineering Managers, and Founders to maximize response rates.',
+          desc: 'Draft distinct messages for a recruiter, engineering manager or founder using a target role, company and tone.',
           icon: Mail,
           link: '/dashboard/outreach'
         },
         {
           title: 'Public Developer Portfolio',
-          desc: 'Showcase your verified skill profile, project blueprints, and roadmap certificates at a standalone public URL.',
+          desc: 'Open a public developer page by username and copy its shareable link. Visitors can view the page without signing in.',
           icon: Compass,
           link: '/p/developer'
         }
@@ -311,15 +174,21 @@ export const Landing: React.FC = () => {
       features: [
         {
           title: 'Salary & Negotiation Copilot',
-          desc: 'Benchmark 25th, 50th, 75th, and 90th percentile total compensation and generate tailored counter-offer email scripts.',
+          desc: 'Explore estimated compensation ranges by role and location. Use your offer details to draft a negotiation email.',
           icon: DollarSign,
           link: '/dashboard/compensation'
         },
         {
           title: 'Verified Career Badge',
-          desc: 'Earn dark-mode certified readiness badges with 1-click Markdown embed code for GitHub READMEs and LinkedIn sharing.',
+          desc: 'Open the career badge from your dashboard and copy the Markdown for a README.',
           icon: Award,
           link: '/dashboard'
+        },
+        {
+          title: 'Career Profile',
+          desc: 'Set your experience level, target role and skill gaps. Return here to update the focus of your preparation as your goals change.',
+          icon: UserCheck,
+          link: '/dashboard/profile'
         }
       ]
     }
@@ -332,139 +201,35 @@ export const Landing: React.FC = () => {
     },
     {
       q: 'How does the Google XYZ Resume Optimizer work?',
-      a: 'It restructures passive bullet points into the format: "Accomplished [X], as measured by [Y], by doing [Z]" to produce metric-driven, impact-focused statements favored by top tech hiring teams.'
+      a: 'It suggests ways to describe what you accomplished, how you measured it and what you did. Check the wording against your own work and keep only numbers you can support.'
     },
     {
-      q: 'Are the AI evaluations private and secure?',
-      a: 'Yes. Your uploaded resumes, mock interview transcripts, and code submissions are processed securely through dedicated enterprise AI pipelines and stored in your private account database.'
+      q: 'How should I use an AI assessment?',
+      a: 'Use feedback to choose what to practise or revise. A resume score is a coaching estimate. Each hiring team makes its own evaluation.'
     },
     {
       q: 'Can I share my public portfolio without forcing viewers to log in?',
-      a: 'Yes. Public portfolios (/p/:username) are fully open and indexable, allowing recruiters to review your verified skills and project blueprints with 1 click.'
+      a: 'Yes. Copy the public portfolio link and send it to a reader. The public page opens without a VertexPath account.'
     }
   ];
 
-  const navigationLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Features', href: '#features' },
-    { label: 'How It Works', href: '#journey' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <div id="home" ref={landingRef} className="relative min-h-screen text-[var(--text-primary)] flex flex-col transition-colors duration-200 overflow-x-hidden">
-      <Background3D variant="landing" />
+    <div id="home" ref={landingRef} className="relative min-h-screen text-[var(--text-primary)] flex flex-col transition-colors duration-200">
+      <CinematicCanvas />
 
-      {/* 1. Landing navigation */}
-      <header className="sticky top-3 z-40 w-full px-3 sm:px-6 pointer-events-none">
-        <div className="landing-header-inner relative max-w-5xl mx-auto px-0 sm:px-5 py-2 md:h-14 md:py-0 pointer-events-auto">
-        <div className="relative z-[60] flex h-10 items-center justify-between gap-1 sm:gap-2 md:h-full">
-          <div className="landing-brand flex shrink-0 items-center gap-1.5 sm:gap-2.5 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <NeonLogo className="w-7 h-7 sm:w-8 sm:h-8" />
-            <span className="landing-brand-wordmark text-[15px] sm:text-base font-bold tracking-tight text-[var(--text-primary)] font-display">VertexPath</span>
-            </div>
-            <div className="landing-header-actions flex shrink-0 items-center gap-1.5 sm:gap-3">
-              {user ? (
-                <button
-                  onClick={() => navigate('/dashboard')}
-                  className="btn-primary landing-auth-button"
-                >
-                  <span>Dashboard</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              ) : (
-                <>
-                  <button
-                    onClick={() => navigate('/auth')}
-                    className="landing-auth-button landing-sign-in"
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    onClick={() => navigate('/auth?mode=signup')}
-                    className="btn-primary landing-auth-button landing-sign-up"
-                  >
-                    <span>Get Started</span>
-                  </button>
-                </>
-              )}
-              <button
-                type="button"
-                className="landing-mobile-menu-toggle relative z-[60] md:hidden"
-                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="mobile-section-nav"
-                onClick={() => setIsMobileMenuOpen((open) => !open)}
-              >
-                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
+      <PublicNav active={"#" + activeSection} />
 
-          <nav
-            aria-label="Page sections"
-            className="landing-section-nav hidden items-center gap-5 text-sm font-medium text-[var(--text-secondary)] md:absolute md:left-1/2 md:top-1/2 md:flex md:w-auto md:-translate-x-1/2 md:-translate-y-1/2 md:gap-7"
-          >
-            {navigationLinks.map((link) => (
-              <a key={link.href} href={link.href} className="shrink-0 hover:text-[var(--brand-primary)] transition-colors">
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {isMobileMenuOpen && (
-            <nav
-              id="mobile-section-nav"
-              aria-label="Mobile page sections"
-              className="mobile-section-menu fixed inset-0 z-50 flex flex-col items-center justify-center gap-7 md:hidden"
-            >
-              {navigationLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="mobile-section-link text-xl font-semibold transition-colors"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          )}
-        </div>
-      </header>
-
-      {/* 2. Original 3D Interactive Career Constellation Hero */}
-      <section className="landing-hero relative w-full max-w-6xl mx-auto px-6 pt-8 pb-10 sm:pt-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 items-center overflow-visible">
-        {/* Ambient Blue Glow */}
-        <div className="absolute -top-20 left-1/4 w-[480px] h-[360px] rounded-full bg-[#3B82F6]/10 blur-3xl pointer-events-none" />
-
-        {/* Left Copy Column */}
-        <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-left relative z-10 scroll-from-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#DBEAFE] shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
-            <span className="text-xs font-semibold text-[#1D4ED8] tracking-wide">
-              VertexPath Career Operating System
-            </span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.04em] leading-[1.04] text-[#0F172A]">
-            Your career,{' '}
-            <span className="bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#0284C7] bg-clip-text text-transparent">
-              engineered in 3D.
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-lg">
-            One unified AI workspace for ATS resume audits, tailored 4-week roadmaps, full-stack project blueprints, live code complexity checks, and voice mock interviews.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
+      <section className="cinema-intro">
+        <div className="hero-copy">
+          <div className="hero-kicker"><span aria-hidden="true" />VertexPath Career Operating System</div>
+          <h1>Your future. <em>Engineered.</em></h1>
+          <p>One intelligent workspace to learn, build, prepare and advance your career.</p>
+          <div className="hero-actions flex flex-wrap gap-3">
             <button
               onClick={() => navigate(user ? '/dashboard' : '/auth?mode=signup')}
               className="btn-primary text-xs sm:text-sm py-3 px-6"
             >
-              <span>Launch Career OS</span>
+              <span>Launch Career OS</span><ArrowRight size={16} aria-hidden="true" />
             </button>
             <a
               href="#features"
@@ -474,26 +239,10 @@ export const Landing: React.FC = () => {
             </a>
           </div>
 
-          {/* Compact Trust Metrics */}
-          <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#E2E8F0] max-w-md">
-            <div>
-              <div className="text-lg font-extrabold text-[#0F172A]">94%</div>
-              <div className="text-[11px] text-[#64748B]">ATS Parse Accuracy</div>
-            </div>
-            <div>
-              <div className="text-lg font-extrabold text-[#2563EB]">8+</div>
-              <div className="text-[11px] text-[#64748B]">AI Career Engines</div>
-            </div>
-            <div>
-              <div className="text-lg font-extrabold text-[#0F172A]">Edge</div>
-              <div className="text-[11px] text-[#64748B]">Cloudflare Global</div>
-            </div>
-          </div>
         </div>
-
-        {/* Right Interactive 3D Glass Prism & Orbiting Career Satellites */}
-        <div className="lg:col-span-6 relative z-10 scroll-from-right">
-          <VertexPrism3D
+      </section>
+      <div className="module-dock">
+          <ModuleLinks
             onSelectNode={(id) => {
               const routeMap: Record<string, string> = {
                 resume: '/dashboard/resume',
@@ -506,21 +255,18 @@ export const Landing: React.FC = () => {
               navigate(user ? target : '/auth?mode=signup');
             }}
           />
-        </div>
-      </section>
+      </div>
 
       
-      {/* 2.5 Mandatory Word-by-Word Tagline Reveal */}
-      <section className="tagline-reveal-section relative z-10 w-full max-w-4xl mx-auto px-6 py-14 sm:py-20 text-center">
-        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.15] text-[#0F172A] max-w-[680px] mx-auto" style={{ textWrap: 'balance' }}>
-          {'Stop guessing what hiring teams want. Build verified skills, ship real systems, and walk into every interview ready.'
-            .split(' ')
-            .map((word, idx) => (
-              <span key={idx} className="tagline-word inline-block mr-[0.26em]">
-                {word}
-              </span>
-            ))}
-        </h2>
+      <section className="tagline-reveal-section audience-intro">
+        <p className="eyebrow-text">Why VertexPath</p>
+        <h2>Give your preparation a direction.</h2>
+        <p>A job description lists requirements. It rarely tells you what to do on Monday. Start with the role you want, identify a gap, then choose a lesson, a project or a practice question that lets you work on it.</p>
+        <dl>
+          <div><dt>For students</dt><dd>Turn a broad subject into a weekly syllabus and build a project you can discuss at your first interview.</dd></div>
+          <div><dt>For working developers</dt><dd>Choose a target role, practise its technical questions and explain the trade-offs in your code.</dd></div>
+          <div><dt>For job seekers</dt><dd>Compare your experience with a vacancy, revise a resume bullet and draft a message to the hiring team.</dd></div>
+        </dl>
       </section>
 
       {/* 2.6 Scroll-driven Career Journey */}
@@ -529,42 +275,27 @@ export const Landing: React.FC = () => {
         <div className="relative z-10 text-center space-y-3 max-w-2xl mx-auto scroll-from-left">
           <p className="eyebrow-text">Career Progression Lifecycle</p>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight font-display">
-            The Guided Path to Senior Engineering
+            From a target role to an interview
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-            Follow the guided journey track as you progress through each career milestone — turning scattered tutorials into verified hiring readiness.
+            Use the profile and dashboard to keep your goal in view. The following steps are a way to move through the tools, at your own pace.
           </p>
         </div>
 
-        <div className="career-journey-track relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 pt-4">
-          <div className="career-journey-spine" aria-hidden="true" />
+        <ol className="journey-sequence">
           {[
-            { step: '01', title: 'Audit & Benchmark', desc: 'Audit resume against FAANG ATS filters and rewrite bullets using Google XYZ formatting.', tag: 'Foundation' },
+            { step: '01', title: 'Audit & Benchmark', desc: 'Review the resume assessment for your target role. Rewrite a bullet around the work, its outcome and how you measured it.', tag: 'Foundation' },
             { step: '02', title: 'Architect & Build', desc: 'Synthesize production folder trees, relational schemas, and microservice blueprints.', tag: 'Architecture' },
-            { step: '03', title: 'Voice & Code Drills', desc: 'Practice live voice screenings with Web Speech dictation and in-browser O(N) complexity audits.', tag: 'Screening' },
-            { step: '04', title: 'Targeted Placement', desc: 'Diff resume keywords against real JDs and generate tailored cold recruiter DMs.', tag: 'Hired' }
-          ].map((item, idx) => (
-            <div key={item.step} className={`career-journey-step ${idx % 2 === 0 ? 'scroll-from-left' : 'scroll-from-right'}`}>
-              <div className="career-journey-node" aria-hidden="true">
-                <span>{item.step}</span>
-              </div>
-              <Card3DTilt className="career-journey-card flex flex-col justify-between space-y-3">
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">Stage {idx + 1}</span>
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]">{item.tag}</span>
-                  </div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)] font-display">{item.title}</h3>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
-                </div>
-                <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-semibold text-[var(--brand-primary)]">
-                  <span>Milestone {item.step}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
-              </Card3DTilt>
-            </div>
+            { step: '03', title: 'Voice & Code Drills', desc: 'Rehearse an interview answer aloud, then explain the time and memory costs of a solution in the code editor.', tag: 'Screening' },
+            { step: '04', title: 'Targeted Placement', desc: 'Paste a vacancy to find topics worth preparing. Draft outreach for its hiring team and rehearse a counter-offer.', tag: 'Applications' }
+          ].map(item => (
+            <li key={item.step}>
+              <span className="journey-index">Stage {item.step} · {item.tag}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* 3. Structured Feature Sections */}
@@ -576,55 +307,40 @@ export const Landing: React.FC = () => {
             Everything you need in one unified workspace.
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            Feature-rich without being visually busy. Organize your developer preparation into four disciplined stages.
+            Choose a tool by the decision you need to make next.
           </p>
         </div>
 
-        <div className="space-y-14">
-          {featureSections.map((sec, sIdx) => (
-            <div key={sIdx} className="space-y-4">
-              <div className="border-b border-[var(--border)] pb-2 scroll-from-left">
-                <span className="text-[11px] font-semibold text-[var(--brand-primary)] tracking-wide">
-                  {sec.category}
-                </span>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">{sec.tagline}</p>
+        <div className="feature-directory">
+          {featureSections.map(group => (
+            <div className="feature-group" key={group.category}>
+              <div className="feature-group-intro">
+                <h3>{group.category}</h3>
+                <p>{group.tagline}</p>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {sec.features.map((feat, fIdx) => {
-                  const Icon = feat.icon;
-                  return (
-                    <Card3DTilt
-                      key={fIdx}
-                      onClick={() => navigate(user ? feat.link : '/auth?mode=signup')}
-                      className={`landing-feature-card space-y-3 cursor-pointer group flex flex-col justify-between ${fIdx === 0 ? 'scroll-from-left' : fIdx === 2 ? 'scroll-from-right' : 'card-3d'}`}
-                    >
-                      <div className="space-y-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center text-[#2563EB] transition-colors">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <h3 className="text-sm font-semibold text-[var(--text-primary)] tracking-tight group-hover:text-[#2563EB] transition-colors">
-                          {feat.title}
-                        </h3>
-                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                          {feat.desc}
-                        </p>
+              <ul>
+                {group.features.map(({ title, desc, icon: Icon, link }) => (
+                  <li key={title}>
+                    <Link className="feature-entry" to={user ? link : '/auth?mode=signup'} aria-label={`View module: ${title}`}>
+                      <Icon aria-hidden="true" size={18} />
+                      <div><h4>{title}</h4><p>{desc}</p>
+                        <span className="feature-link-label">View module <ArrowRight size={13} aria-hidden="true" /></span>
                       </div>
-
-                      <div className="pt-2 flex items-center gap-1 text-[11px] font-semibold text-[#2563EB] transition-colors">
-                        <span>View module</span>
-                        <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </Card3DTilt>
-                  );
-                })}
-              </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
-
       </section>
 
+      <section className="tagline-reveal-section platform-notes">
+        <p className="eyebrow-text">Inside the workspace</p><h2>Keep the thread of your work.</h2>
+        <p>Your career profile records the target role and skills you want to develop. The dashboard brings your checklist, skill coverage and activity together. Use the command palette to jump to a tool, or return to a coaching conversation to ask a follow-up question.</p>
+        <p>The React and TypeScript interface connects to career services through an API. The Cloudflare implementation stores account and learning records in D1. Generative tools return drafts and assessments you can review, while voice practice uses the browser’s speech capabilities where available.</p>
+        <Link to="/about" className="about-link">Meet the creator <ArrowRight size={15} /></Link>
+      </section>
       {/* 4. FAQ Section */}
       <section id="faq" className="relative z-10 w-full max-w-4xl mx-auto px-6 py-16 space-y-6">
         <div className="text-center space-y-1 scroll-from-left">
@@ -665,8 +381,8 @@ export const Landing: React.FC = () => {
 
         <form onSubmit={handleContactSubmit} className="landing-contact-form space-y-3.5">
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)]">Your Name</label>
-            <input
+            <label htmlFor="contact-name" className="text-xs font-medium text-[var(--text-secondary)]">Your Name</label>
+            <input id="contact-name"
               type="text"
               placeholder="Alex Smith"
               value={contactName}
@@ -675,8 +391,8 @@ export const Landing: React.FC = () => {
             />
           </div>
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)]">Email Address</label>
-            <input
+            <label htmlFor="contact-email" className="text-xs font-medium text-[var(--text-secondary)]">Email Address</label>
+            <input id="contact-email"
               type="email"
               required
               placeholder="alex@example.com"
@@ -686,8 +402,8 @@ export const Landing: React.FC = () => {
             />
           </div>
           <div>
-            <label className="text-xs font-medium text-[var(--text-secondary)]">Message</label>
-            <textarea
+            <label htmlFor="contact-message" className="text-xs font-medium text-[var(--text-secondary)]">Message</label>
+            <textarea id="contact-message"
               required
               rows={3}
               placeholder="Tell us what you need help with..."
@@ -702,7 +418,7 @@ export const Landing: React.FC = () => {
           </button>
 
           {contactSuccess && (
-            <div className="p-2.5 bg-[#34D399]/10 border border-[#34D399]/30 rounded text-xs text-[#34D399] flex items-center gap-2">
+            <div className="p-2.5 bg-positive/10 border border-positive/30 rounded text-xs text-positive flex items-center gap-2">
               <Check className="w-3.5 h-3.5 shrink-0" />
               <span>Message received! We will get back to you shortly.</span>
             </div>
@@ -715,15 +431,15 @@ export const Landing: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
           <div className="flex flex-col gap-1 text-center sm:text-left">
             <div className="flex items-center gap-2 justify-center sm:justify-start">
-              <NeonLogo className="w-7 h-7" />
-              <span className="font-bold text-sm text-[var(--text-primary)] font-display">VertexPath</span>
+              <Brand showText size={28} />
             </div>
             <p className="text-[11px] text-[var(--text-muted)] font-medium">
               • Career Operating System for Developers
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/about">About Us</Link>
             <button 
               onClick={() => {
                 setActiveModalTab('terms');
