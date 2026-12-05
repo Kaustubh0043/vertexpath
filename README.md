@@ -5,13 +5,27 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
-[![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
+[![Cloudflare R2](https://img.shields.io/badge/Cloudflare_R2-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/r2/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 VertexPath is an all-in-one, microservice-ready **AI Career Development Operating System** designed to bridge fragmented developer tools into a single cohesive journey — from foundational ATS resume benchmarking to live algorithmic complexity audits, voice-powered mock interviews, recruiter cold outreach, compensation negotiation, and public shareable portfolios.
 
 
 **Official website:** [Launch VertexPath](https://app.vertexpath.workers.dev/)
+
+## Contents
+
+- [Product Showcase](#-product-showcase)
+- [Complete Feature Suite](#-complete-feature-suite)
+- [Shared Frontend Stack](#shared-frontend-stack)
+- [Production Architecture](#production-architecture--cloudflare)
+- [Local Development Architecture](#local-development-architecture)
+- [Getting Started](#-getting-started-local-development)
+- [Production Deployment](#production-deployment)
+- [Security and Configuration](#security-and-configuration)
+- [Development Status](#development-status)
 
 ---
 
@@ -87,24 +101,139 @@ Production-grade 6-digit numeric OTP authentication with token renewal and persi
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Shared Frontend Stack
+
+The React application is the common presentation layer for the cloud deployment and the local development environment. It provides public landing and authentication screens, authenticated career tools, navigation and reusable UI components.
+
+| Technology | Responsibility |
+| --- | --- |
+| React 19 | Component-based application UI and state-driven rendering |
+| TypeScript | Static typing for components, application data and API contracts |
+| Vite | Development server, module transformation and optimized production builds |
+| Tailwind CSS | Utility-based styling and responsive layouts |
+| Framer Motion | Interface transitions and motion effects |
+| Lucide React | Consistent interface iconography |
+| Axios | HTTP requests to REST services |
+| TanStack React Query | Server-state fetching, caching and synchronization |
+| Google Fonts | Outfit, Plus Jakarta Sans and Inter typography |
+| Browser Web Speech APIs | Speech synthesis and recognition for interview experiences, subject to browser support |
+
+### Visual design and motion
+
+- **Obsidian Luxury:** dark visual surfaces, high-contrast typography and restrained accent colors.
+- **Liquid Glass-inspired UI:** translucent surfaces, layered panels and glass-style navigation.
+- **Cinematic landing experience:** a scroll-controlled staircase image sequence that advances and reverses with page scrolling.
+- **Authentication redesign:** a split-screen layout with cinematic imagery and sign-in controls.
+- **Branding:** dedicated VertexPath logo, favicon and application identity assets.
+
+---
+
+## Production Architecture — Cloudflare
+
+The live deployment uses a Cloudflare-centered infrastructure rather than the local Java/Python service topology. The official public application is available at **[app.vertexpath.workers.dev](https://app.vertexpath.workers.dev/)**.
+
+### Production technology stack
+
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Web delivery | Cloudflare Pages | Frontend hosting and static web delivery within the production stack |
+| Application runtime | Cloudflare Workers | Serverless application execution and API handling |
+| Object storage | Cloudflare R2 | Storage and retrieval of application objects and files |
+| AI integration | AI APIs | External model capabilities for AI-assisted workflows |
+| Service communication | REST APIs | HTTP-based request and response contracts |
+| Source control | Git | Change tracking, commits and version history |
+| Repository | GitHub | Central source repository and collaboration |
+| Deployment tooling | Cloudflare Wrangler | Command-line deployment and Worker configuration |
+
+### Production architecture overview
 
 ```mermaid
 graph TD
-    Client[Browser Client - React 19 / Vite] -->|Cloudflare Workers Host| ReactApp(Vite React UI + Outfit Font)
-    ReactApp -->|REST API Calls HTTP/1.1| SpringBoot(Java Spring Boot 3 Core)
-    SpringBoot -->|Neon Cloud| PostgresDB[(PostgreSQL Database)]
-    SpringBoot -->|Internal REST Proxy| PythonAI(FastAPI Neural Engine)
-    PythonAI -->|LangChain / Google SDK| NeuralAPI[VertexPath Proprietary Intelligence Engine]
-    PythonAI -->|Local Vector Engine| ChromaDB[(ChromaDB Embeddings)]
+    User[Browser / React application] --> Live[Official workers.dev application]
+    subgraph Cloudflare[Cloudflare production stack]
+        Live --- Workers[Cloudflare Workers]
+        Pages[Cloudflare Pages]
+        R2[(Cloudflare R2 object storage)]
+    end
+    Workers -. REST integration .-> AI[AI APIs]
+    Workers -. Object access .-> R2
+    Git[Git / GitHub] -. Deployment workflow .-> Cloudflare
 ```
 
-- **Frontend**: React 19, Vite, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Axios, TanStack React Query.
-- **Landing Page & Motion**: Scroll-controlled image sequence, cinematic staircase imagery, Liquid Glass-inspired styling.
-- **Backend Core**: Spring Boot 3, Java 21, Spring Data JPA, Spring Security, JWT, PostgreSQL (Neon.tech).
-- **AI Microservice**: Python 3.12, FastAPI, LangChain, ChromaDB, Google Gemini API.
-- **Typography**: Google Fonts (`Outfit` + `Plus Jakarta Sans` + `Inter`).
-- **Orchestration & Hosting**: Docker, Docker Compose, Cloudflare Workers, Render.
+This is a conceptual infrastructure overview, not a binding-level deployment specification. The official endpoint is on Workers; the exact division of frontend delivery between Pages and Workers, API routes, R2 bindings and AI providers is governed by the actual deployment configuration. Dotted connections represent conceptual integrations rather than verified request paths.
+
+### Responsibilities and environment boundaries
+
+- **Pages and Workers:** provide the cloud web-delivery and execution capabilities. Workers can also serve built frontend assets; the public URL alone does not establish which assets are delivered by Pages.
+- **R2:** provides object storage. It is not a relational database and is not documented as a replacement for PostgreSQL's relational features.
+- **AI APIs:** provide model-backed capabilities. Production model names, provider credentials and quotas are deployment-specific and are not assumed here.
+- **REST APIs:** define the communication boundary between application interfaces and service logic.
+- **Git and GitHub:** maintain source history independently of the deployed runtime.
+
+### Live deployment
+
+| Component | Environment | Endpoint |
+| --- | --- | --- |
+| VertexPath application | Cloudflare production | [Launch VertexPath](https://app.vertexpath.workers.dev/) |
+| API runtime | Cloudflare Workers | Configured application routes |
+| Frontend delivery | Cloudflare Pages / Workers | See official application URL |
+| Object storage | Cloudflare R2 | Configured storage bindings; no public endpoint documented |
+| AI services | AI APIs | Provider-specific configuration |
+
+---
+
+## Local Development Architecture
+
+The repository retains its full-stack local development environment. Spring Boot and FastAPI remain available for local execution; their presence in the repository does not imply that those services are separately hosted in production.
+
+### Local technology stack
+
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Frontend | React 19, TypeScript, Vite | Local web application and development server |
+| Backend language | Java 21 | Java application runtime |
+| Backend framework | Spring Boot 3 | REST controllers, service logic and application configuration |
+| Persistence | Spring Data JPA | Relational entity mapping and repository abstractions |
+| Security | Spring Security, JWT | Authentication and authorization in the local backend architecture |
+| Relational database | PostgreSQL | Structured relational persistence in the documented local setup |
+| AI language | Python 3.12 | AI microservice runtime |
+| AI service framework | FastAPI | Python HTTP endpoints and interactive API documentation |
+| AI orchestration | LangChain | AI workflow integration and orchestration |
+| Model integration | Google Gemini API | Model access through the documented local AI configuration |
+| Vector storage dependency | ChromaDB 0.5.3 | Embedding storage and similarity-search capability; listed in requirements.txt, active usage not verified |
+| Containerization | Docker | Isolated service runtime environments |
+| Orchestration | Docker Compose | Coordinated local startup of frontend, backend, AI service and database |
+| Build tooling | Maven Wrapper, npm, pip | Java, JavaScript and Python dependency/build workflows |
+
+### Local architecture diagram
+
+```mermaid
+graph TD
+    Browser[Browser] --> React[React / Vite frontend]
+    React -->|REST API| Java[Java 21 / Spring Boot 3]
+    Java -->|Spring Data JPA| DB[(Local PostgreSQL)]
+    Java -->|Internal REST| Python[Python / FastAPI]
+    Python -->|AI integration| Gemini[Google Gemini API]
+    Python -. Optional vector dependency .-> Chroma[(ChromaDB 0.5.3)]
+```
+
+The diagram follows the documented local service design. ChromaDB is shown as a dependency rather than a confirmed active retrieval pipeline.
+
+### Repository organization
+
+```text
+vertexpath/
+├── README.md
+├── screenshots/                 # Product showcase images
+├── pathpilot-frontend/          # React and TypeScript application
+│   ├── public/                  # Static assets and animation frames
+│   └── src/                     # Pages, components and application logic
+├── pathpilot-backend/           # Spring Boot backend
+└── pathpilot-ai-service/        # FastAPI AI microservice
+    └── requirements.txt         # Python dependencies
+```
+
+The existing PathPilot directory names are retained for compatibility with the local setup.
 
 ---
 
@@ -162,14 +291,63 @@ npm run dev
 
 ---
 
-## ☁️ Live Cloud Deployments
+## Production Deployment
 
-| Component | Provider | Live URL |
-| :--- | :--- | :--- |
-| **Frontend Application** | Cloudflare Workers | [https://app.vertexpath.workers.dev/](https://app.vertexpath.workers.dev/) |
-| **Backend Core REST API** | Render | [https://pathpilot-ai-1-lde3.onrender.com](https://pathpilot-ai-1-lde3.onrender.com) |
-| **AI Neural Microservice** | Render | [https://pathpilot-ai-engine.onrender.com](https://pathpilot-ai-engine.onrender.com) |
-| **Database** | Neon Cloud | PostgreSQL Serverless Perpetual |
+The current production application is deployed using Cloudflare Wrangler. Run the following from the repository root, using the existing authenticated Cloudflare account and Worker configuration:
+
+```bash
+cd pathpilot-frontend
+npm run build
+npx wrangler deploy
+```
+
+The build command compiles TypeScript and produces the Vite production output. Wrangler deploys according to the project's existing configuration. Confirm the target Worker before deploying; do not create a replacement application unintentionally.
+
+### Release workflow
+
+1. Review the source changes and check for sensitive files.
+2. Run the production build and applicable tests.
+3. Stage the intended source files, documentation and required assets.
+4. Commit the changes and push to the repository's main branch.
+5. Deploy using the existing Wrangler configuration when application changes require it.
+6. Verify the official website, authentication, navigation and API-dependent features.
+
+```bash
+git status
+git diff --cached --stat
+git push origin main
+```
+
+A README-only commit does not require a manual application redeployment. GitHub integration may independently trigger builds if configured.
+
+## Security and Configuration
+
+- Keep API keys, tokens, passwords and local environment files out of Git history.
+- Store production credentials using the appropriate Cloudflare secret configuration rather than embedding them in browser code.
+- Treat R2 access policies and bindings as deployment configuration; avoid exposing private objects unintentionally.
+- Review public screenshots for personal information and credentials before committing them.
+- Keep local and production service configuration separate.
+- Verify authentication and authorization behavior in each environment independently; a successful frontend build does not establish security or end-to-end correctness.
+
+## Development Status
+
+### Recent updates
+
+- Cinematic scroll-controlled landing experience and refreshed authentication UI.
+- Obsidian Luxury and Liquid Glass-inspired styling.
+- Updated branding assets and public-facing navigation.
+- Cloudflare-centered production infrastructure documentation.
+- New landing and login screenshots alongside the existing feature showcase.
+- Successful local TypeScript and Vite production build for the recent frontend update.
+
+### Planned refinements
+
+- Evaluate the higher-frame-count animation sequence and optimize loading and scroll smoothness.
+- Refine navigation, public content and founder/About page presentation.
+- Refresh remaining product screenshots after the next UI update.
+- Continue verifying production feature behavior and responsive layouts.
+
+The feature descriptions above preserve the existing project documentation; individual production feature behavior and exact cloud bindings have not been independently audited for this README revision.
 
 ---
 
