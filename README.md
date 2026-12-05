@@ -39,22 +39,6 @@ The Obsidian Luxury landing experience features a scroll-controlled glass stairc
 A split-screen sign-in experience with cinematic imagery, email authentication and Google and GitHub sign-in options displayed in the interface.
 ![Sign-in interface](screenshots/login.png)
 
-### 📊 Gamified Skill Dashboard & Career Route Tracker
-Real-time milestone tracking that synchronizes with your actual progress across roadmaps, project blueprints, coding challenges, and mock interviews.
-![Dashboard](screenshots/dashboard.png)
-
-### 🗺️ AI-Generated Syllabus Roadmaps & Printable PDF Export
-Customized week-by-week curriculum roadmaps with estimated hours and 1-click Markdown or high-resolution PDF exports.
-![Syllabus Roadmap](screenshots/roadmap.png)
-
-### 🛠️ Developer Project Sandbox & Architecture Downloader
-Scaffolds copy-paste ready directory trees, PostgreSQL relational schemas, and REST endpoint blueprints.
-![Project Generator](screenshots/project_generator.png)
-
-### 🔑 Secure OTP Email Verification & Profile Security
-Production-grade 6-digit numeric OTP authentication with token renewal and persistent session security.
-![Authentication & Verification](screenshots/verification.png)
-
 ---
 
 ## 🌟 Complete Feature Suite
